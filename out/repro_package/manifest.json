@@ -1,0 +1,62 @@
+{
+  "study_id": "FAF-2026-01",
+  "created_at": "2026-08-05T16:45:52+00:00",
+  "source_commit": "5462e1af0c488813bef40662fe1f7c8cef00a5f7",
+  "source_dirty": true,
+  "python_version": "3.11.15",
+  "platform": "Linux-6.18.5-fc-v18-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.13.0+cu130",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "file_hashes": {
+    "analysis.json": "f81f38769f0067df6362fdfca19aaf98c82c48c9d4cb25fd3400a69672607ba3",
+    "blind_view.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "budget_match_report.json": "dd154c1c91bbc03d3bab71622d89ed97591f194c22ede77fbd7bd15e2a1803f8",
+    "datasets.json": "f92e99b496fac892ece5e4ba294313210d9d4c615d5dc53ade6bfc345868ca1f",
+    "docs/ARCH_BASELINES.md": "14cb07541714c5d1dc3105a248ff56e61d9ce21269c8d8023c33a4302ada3285",
+    "docs/ARCH_RHSN.md": "b791f5c40bdf1486d620ee2d9c397cf1c0c66a051e3790e26974c368bcf3a986",
+    "docs/BENCHMARK_NR10.md": "f8a7e31aba1c1bf9327995ab79c906f7373d0b02a86c7ae78cb2f1fb133c0e0e",
+    "docs/DATA_MODEL.md": "293027dd00df97c61f8dfb177dbcebc250ba914bc8a2048f44e9d30b8cc2f471",
+    "docs/PRD.md": "ee7334add21c16ff16f68a191024710dc6f053b68c5a81330c57275935b2e309",
+    "docs/PREREGISTRATION.md": "84fdf3116b473c6b5a6c8783ff124c48831cec77ad2dacfdcd2d9ab999e9f429",
+    "docs/PRINCIPLE_SCHEMA.md": "5edad4e5cf954e49a56f783dccb382a2e68f4c088e827c785277db006e7d1922",
+    "docs/RESULTS.md": "069beaf4b0ba04a1f0acdc0a073b8732f91221adefa4838d7f45f5f757491acf",
+    "docs/ROADMAP.md": "d59d0fd80eb8d3db46320dff143f0a4b4a8d2aee1ade6fcbfe83cce6d590370a",
+    "docs/SCIENTIFIC_PROTOCOL.md": "1e09dbea71586792dbca0060365ed4e2b3813d2b4c9e687fbb0ce42b49460df5",
+    "docs/STATISTICAL_ANALYSIS_PLAN.md": "9780d6a92d1d9cc792b260052d373d776b2820551e3af921f09335996e92c5d9",
+    "docs/SYSTEM_ARCHITECTURE.md": "fc8e3b970c803c9a6f9691b3301138724d7b9dbc1859a64a029d4eb118549964",
+    "principles.json": "1636f7b4ce6701b5618564c648b7d3b7a7f5bcb095d41e41178e46de71b51f46",
+    "requirements.lock.txt": "8956f3f59f29633ac72f2b794e4b21024a10f18cca983a877ae0914471c4f63c",
+    "runs.jsonl": "eca4aa363a6063b0b7dda5589e8e0d7f2ec9c23c00d554d8212e22e97a00ca47",
+    "seal_report.json": "8383eea2736108a8a21637c54d2a5a96553bddb74a8c7ab57fd7beb62ebde223",
+    "specs.json": "35c2f24de06b14cac9d6bbf4991e20ab802db90881ddee9ffdfb7a1dc6b33c29",
+    "study_config.json": "b8d750c247b11c9610b42c52a8715601b61aa35ab2e13cd0aa635731072fd45d"
+  },
+  "seal_report": {
+    "sealed": true,
+    "valid": false,
+    "created_at": "2026-08-05T06:08:52+00:00",
+    "preregistration_path": "docs/PREREGISTRATION.md",
+    "problems": [
+      "registry changed since sealing (added ['SCHEMA-138A79', 'SCHEMA-3E6286', 'SCHEMA-53AFB4', 'SCHEMA-80D861', 'SCHEMA-8BF111', 'SCHEMA-8EEB90', 'SCHEMA-E78BCE', 'SCHEMA-E8673C', 'SCHEMA-F4B961', 'SCHEMA-FF3276'], removed ['SCHEMA-15C65A', 'SCHEMA-2F71E1', 'SCHEMA-4C95E4', 'SCHEMA-573C72', 'SCHEMA-579DBC', 'SCHEMA-A09CE9', 'SCHEMA-BE33E5', 'SCHEMA-D74F38', 'SCHEMA-D783DB', 'SCHEMA-E2CC96'])"
+    ]
+  },
+  "run_counts": {
+    "tune": 45,
+    "main": 4,
+    "replicate": 0,
+    "sweep": 0
+  },
+  "failed_runs": [],
+  "limitations": [
+    "Scale: models are ~135k parameters trained for 1500 optimiser steps on 40-token contexts, on CPU. Nothing here licenses a claim about behaviour at larger scale; the small-scale conclusion is a conclusion about small scale.",
+    "Depth range: the out-of-distribution split extends one to two composition steps beyond training. This is not an asymptotic generalisation claim.",
+    "The state-space baseline runs at d_state=4, expand=1, smaller than the Mamba default, to fit the CPU budget. It is parameter-matched by width but is a weaker configuration than a GPU study would use.",
+    "Adaptive halting is per example over a dense batch, so halting does not save wall-clock or FLOPs in this implementation. It is evaluated as an inductive bias, not as a compute saving.",
+    "Hyper-parameter search covers three learning rates at one tuning seed per architecture. Equal across architectures, but small in absolute terms; a wider search could change the ordering.",
+    "The primary benchmark mitigates but cannot fully eliminate the correlation between nesting depth and sequence length. The measured length overlap is published with the results; the planning replication removes the confound entirely by holding token count constant.",
+    "Two of the four benchmark tracks named in the protocol (memory, continual learning) are specified but not run in this phase."
+  ]
+}

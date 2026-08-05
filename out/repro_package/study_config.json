@@ -1,0 +1,57 @@
+{
+  "data_seed": 17,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "tuning_seeds": [
+    900
+  ],
+  "tuning_lrs": [
+    0.00075,
+    0.0015,
+    0.003
+  ],
+  "replication_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sweep_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "sweep_steps": [
+    1,
+    2,
+    3,
+    6,
+    8
+  ],
+  "train_steps": 1500,
+  "batch_size": 32,
+  "split_sizes": {
+    "train": 20000,
+    "val_id": 1000,
+    "test_id": 1500,
+    "test_ood_deep": 1500,
+    "test_ood_wide": 1500
+  },
+  "planning_split_sizes": {
+    "train": 20000,
+    "val_id": 1000,
+    "test_id": 1500,
+    "test_ood_far": 1500
+  },
+  "max_seq_len": 40
+}

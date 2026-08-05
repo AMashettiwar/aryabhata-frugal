@@ -56,10 +56,13 @@
     "The task needs exact long-range pairwise lookup that summaries destroy",
     "Block boundaries cut across the task's natural units"
   ],
-  "review_status": "challenged",
+  "review_status": "draft",
   "reviewer_challenges": [
-    "Reviewer A (textual studies): reject as a principle extraction. The abstraction is driven by the diagram's appearance, and the operator it proposes is standard hierarchical sparse attention that was developed without reference to any of this. Attribution here would be decorative.",
-    "Reviewer C (architecture): concur. The operator may still be worth testing, but it must be tested as itself, with the related-methods list as its baseline, and must not be reported as a textual finding."
+    "SELF-CRITIQUE (author, not an independent reviewer) — textual-studies angle: reject as a principle extraction. The abstraction is driven by the diagram's appearance, and the operator it proposes is standard hierarchical sparse attention that was developed without reference to any of this. Attribution here would be decorative.",
+    "SELF-CRITIQUE (author, not an independent reviewer) — architecture angle: The operator may still be worth testing, but it must be tested as itself, with the related-methods list as its baseline, and must not be reported as a textual finding."
   ],
-  "schema_version": "1.0.0"
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
 }

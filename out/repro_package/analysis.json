@@ -1,0 +1,690 @@
+{
+  "study_id": "FAF-2026-01",
+  "primary_metric": "test_ood_deep_accuracy",
+  "criteria": {
+    "alpha": 0.05,
+    "minimum_effect_absolute": 5.0,
+    "minimum_cliffs_delta": 0.474,
+    "minimum_seeds": 8,
+    "require_ci_excludes_zero": true,
+    "require_replication_task_families": 2,
+    "require_ablation_support": true
+  },
+  "stages_present": {
+    "tune": 45,
+    "main": 4,
+    "replicate": 0,
+    "sweep": 0
+  },
+  "selected_learning_rates": {
+    "rhsn": 0.0015,
+    "transformer_param_matched": 0.0015,
+    "transformer_flop_matched": 0.0015,
+    "memory_transformer": 0.003,
+    "token_mixer": 0.003,
+    "universal_transformer": 0.0015,
+    "rhsn_no_recursion": 0.0015,
+    "rhsn_no_halting": 0.003,
+    "rhsn_no_episode": 0.00075,
+    "rhsn_no_consistency": 0.0015,
+    "rhsn_random_segments": 0.003,
+    "rhsn_strided_segments": 0.0015,
+    "ssm": 0.003,
+    "universal_transformer_param_matched": 0.00075,
+    "rhsn_no_reset": 0.0015
+  },
+  "tuning_grid": [
+    0.00075,
+    0.0015,
+    0.003
+  ],
+  "undertuned_architectures": [],
+  "untuned_architectures": [],
+  "exclusions": {
+    "excluded": {},
+    "n_kept": {
+      "rhsn": 4
+    },
+    "seeds_kept": {
+      "rhsn": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "unreliable": []
+  },
+  "architectures": {
+    "rhsn": {
+      "primary": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "test_id": {
+        "n": 4,
+        "mean": 48.44999983906746,
+        "median": 48.79999905824661,
+        "std": 1.2839455913454125,
+        "ci_low": 47.40000069141388,
+        "ci_high": 49.433332681655884,
+        "values": [
+          49.46666657924652,
+          49.39999878406525,
+          48.19999933242798,
+          46.73333466053009
+        ]
+      },
+      "test_ood_wide": {
+        "n": 4,
+        "mean": 52.133333683013916,
+        "median": 52.30000019073486,
+        "std": 1.0022192785497677,
+        "ci_low": 51.25000178813934,
+        "ci_high": 52.86666750907898,
+        "values": [
+          53.1333327293396,
+          51.99999809265137,
+          52.60000228881836,
+          50.80000162124634
+        ]
+      },
+      "budget": {
+        "params": 134603,
+        "train_flops_per_step": 1837400064,
+        "train_flops_total": 2756100096000,
+        "inference_flops_per_example": 19139584
+      },
+      "accuracy_per_train_tflop": 11.453381848329153,
+      "mean_expected_depth": 2.0505000948905945
+    }
+  },
+  "confirmatory_family": [
+    {
+      "name": "rhsn_vs_transformer_param_matched",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "rhsn",
+      "b_name": "transformer_param_matched",
+      "a": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=4 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "rhsn_vs_transformer_flop_matched",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "rhsn",
+      "b_name": "transformer_flop_matched",
+      "a": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=4 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "rhsn_vs_ssm",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "rhsn",
+      "b_name": "ssm",
+      "a": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=4 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "rhsn_vs_memory_transformer",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "rhsn",
+      "b_name": "memory_transformer",
+      "a": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=4 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "rhsn_vs_token_mixer",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "rhsn",
+      "b_name": "token_mixer",
+      "a": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=4 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "rhsn_vs_universal_transformer_param_matched",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "rhsn",
+      "b_name": "universal_transformer_param_matched",
+      "a": {
+        "n": 4,
+        "mean": 31.566666811704636,
+        "median": 31.933332979679108,
+        "std": 1.5129067960696558,
+        "ci_low": 30.1833339035511,
+        "ci_high": 32.633332908153534,
+        "values": [
+          32.93333351612091,
+          32.33333230018616,
+          31.533333659172058,
+          29.466667771339417
+        ]
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=4 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "universal_transformer_param_matched_vs_transformer_param_matched",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "universal_transformer_param_matched",
+      "b_name": "transformer_param_matched",
+      "a": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=0 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "universal_transformer_param_matched_vs_transformer_flop_matched",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "universal_transformer_param_matched",
+      "b_name": "transformer_flop_matched",
+      "a": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=0 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "universal_transformer_param_matched_vs_ssm",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "universal_transformer_param_matched",
+      "b_name": "ssm",
+      "a": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=0 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "universal_transformer_param_matched_vs_memory_transformer",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "universal_transformer_param_matched",
+      "b_name": "memory_transformer",
+      "a": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=0 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    },
+    {
+      "name": "universal_transformer_param_matched_vs_token_mixer",
+      "metric": "test_ood_deep_accuracy",
+      "a_name": "universal_transformer_param_matched",
+      "b_name": "token_mixer",
+      "a": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "b": {
+        "n": 0,
+        "mean": NaN,
+        "median": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "values": []
+      },
+      "absolute_difference": NaN,
+      "diff_ci_low": NaN,
+      "diff_ci_high": NaN,
+      "cohens_d": NaN,
+      "cliffs_delta": NaN,
+      "p_value": NaN,
+      "test": "insufficient_seeds",
+      "mannwhitney_p": NaN,
+      "p_corrected": NaN,
+      "correction": "holm(m=11)",
+      "item_level": null,
+      "notes": [
+        "fewer than five seeds in a group (n=0 vs n=0); the protocol's minimum is not met and this comparison is descriptive only"
+      ]
+    }
+  ],
+  "replication": {
+    "status": "not_run"
+  },
+  "attribution": {
+    "rhsn": {
+      "comparisons": [
+        {
+          "variant": "rhsn_no_recursion",
+          "status": "not_run"
+        },
+        {
+          "variant": "rhsn_no_halting",
+          "status": "not_run"
+        },
+        {
+          "variant": "universal_transformer",
+          "status": "not_run"
+        },
+        {
+          "variant": "rhsn_no_consistency",
+          "status": "not_run"
+        },
+        {
+          "variant": "rhsn_no_episode",
+          "status": "not_run"
+        },
+        {
+          "variant": "rhsn_no_reset",
+          "status": "not_run"
+        },
+        {
+          "variant": "rhsn_random_segments",
+          "status": "not_run"
+        },
+        {
+          "variant": "rhsn_strided_segments",
+          "status": "not_run"
+        }
+      ]
+    }
+  },
+  "strength_sweep": {
+    "status": "not_run"
+  },
+  "interventions": {
+    "rhsn": {
+      "by_forced_depth": {
+        "intervention_T1_accuracy": 28.749999403953552,
+        "intervention_T2_accuracy": 8.76666670665145,
+        "intervention_T4_accuracy": 13.583332858979702,
+        "intervention_T8_accuracy": 13.766666688024998
+      },
+      "baseline_primary": 31.566666811704636,
+      "drop_at_T1_pp": 2.8166674077510834,
+      "depth_sensitive": true
+    }
+  },
+  "verdicts": {
+    "rhsn": {
+      "checks": {
+        "corrected_p_below_alpha": false,
+        "ci_excludes_zero": false,
+        "meets_minimum_effect": false,
+        "meets_effect_size": false,
+        "enough_seeds": false,
+        "replicated_across_families": false,
+        "ablation_supports_mechanism": false,
+        "no_budget_advantage": false
+      },
+      "failed": [
+        "ablation_supports_mechanism",
+        "ci_excludes_zero",
+        "corrected_p_below_alpha",
+        "enough_seeds",
+        "meets_effect_size",
+        "meets_minimum_effect",
+        "no_budget_advantage",
+        "replicated_across_families"
+      ],
+      "verdict": "not_supported",
+      "criteria": {
+        "alpha": 0.05,
+        "minimum_effect_absolute": 5.0,
+        "minimum_cliffs_delta": 0.474,
+        "minimum_seeds": 8,
+        "require_ci_excludes_zero": true,
+        "require_replication_task_families": 2,
+        "require_ablation_support": true
+      },
+      "primary_comparison": "rhsn_vs_transformer_param_matched",
+      "compute_gate_delta_pp": NaN
+    },
+    "universal_transformer_param_matched": {
+      "checks": {
+        "corrected_p_below_alpha": false,
+        "ci_excludes_zero": false,
+        "meets_minimum_effect": false,
+        "meets_effect_size": false,
+        "enough_seeds": false,
+        "replicated_across_families": false,
+        "ablation_supports_mechanism": false,
+        "no_budget_advantage": false
+      },
+      "failed": [
+        "ablation_supports_mechanism",
+        "ci_excludes_zero",
+        "corrected_p_below_alpha",
+        "enough_seeds",
+        "meets_effect_size",
+        "meets_minimum_effect",
+        "no_budget_advantage",
+        "replicated_across_families"
+      ],
+      "verdict": "not_supported",
+      "criteria": {
+        "alpha": 0.05,
+        "minimum_effect_absolute": 5.0,
+        "minimum_cliffs_delta": 0.474,
+        "minimum_seeds": 8,
+        "require_ci_excludes_zero": true,
+        "require_replication_task_families": 2,
+        "require_ablation_support": true
+      },
+      "primary_comparison": "universal_transformer_param_matched_vs_transformer_param_matched",
+      "compute_gate_delta_pp": NaN
+    }
+  },
+  "overall_verdict": "not_supported"
+}

@@ -1,0 +1,10 @@
+reproduce command:
+  pip install -e ".[foundry]"
+  PYTHONPATH=. python3 -m foundry.cli run --stage tune      --shard 0 --n-shards 4   # x4 shards
+  PYTHONPATH=. python3 -m foundry.cli run --stage main      --shard 0 --n-shards 4   # x4 shards
+  PYTHONPATH=. python3 -m foundry.cli run --stage replicate --shard 0 --n-shards 4   # x4 shards
+  PYTHONPATH=. python3 -m foundry.cli run --stage sweep     --shard 0 --n-shards 4   # x4 shards
+  PYTHONPATH=. python3 -m foundry.cli analyse
+  PYTHONPATH=. python3 -m foundry.experiments.report
+Or, with barriers between stages:
+  bash scripts/run_stages.sh <shard> 4 tune main replicate sweep

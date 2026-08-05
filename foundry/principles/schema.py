@@ -256,7 +256,16 @@ class FormalPrinciple:
     # --- review ----------------------------------------------------------
     review_status: ReviewStatus = ReviewStatus.DRAFT
     reviewer_challenges: List[str] = field(default_factory=list)
-    schema_version: str = "1.0.0"
+    #: Named identity of the qualified independent reviewer who approved this
+    #: record, and the documented process under which they did so. Both are
+    #: required for APPROVED status — see validate(). Empty means unreviewed,
+    #: and unreviewed records must not claim approval.
+    reviewer_identity: str = ""
+    review_process: str = ""
+    #: Who wrote the record. Distinct from who reviewed it; an author cannot
+    #: serve as their own independent reviewer.
+    authored_by: str = ""
+    schema_version: str = "1.1.0"
 
     # ------------------------------------------------------------------
     # validation
@@ -314,6 +323,21 @@ class FormalPrinciple:
             raise PrincipleValidationError(
                 f"{pid}: no_advantage_conditions is required — state when the "
                 f"principle should provide no benefit")
+
+        # Approval is a claim about a *person and a process*, not a flag an
+        # author can set on their own work. Without both, the record cannot
+        # claim approved status.
+        if self.review_status is ReviewStatus.APPROVED:
+            if not self.reviewer_identity.strip() or not self.review_process.strip():
+                raise PrincipleValidationError(
+                    f"{pid}: review_status=approved requires both "
+                    f"reviewer_identity and review_process; an unreviewed record "
+                    f"must not claim approval")
+            if (self.authored_by.strip()
+                    and self.authored_by.strip() == self.reviewer_identity.strip()):
+                raise PrincipleValidationError(
+                    f"{pid}: reviewer_identity is the same as authored_by; an "
+                    f"author cannot be their own independent reviewer")
 
         leaks = self.check_source_independence()
         if leaks:
@@ -377,7 +401,10 @@ class FormalPrinciple:
             no_advantage_conditions=list(d["no_advantage_conditions"]),
             review_status=ReviewStatus(d.get("review_status", "draft")),
             reviewer_challenges=list(d.get("reviewer_challenges", [])),
-            schema_version=d.get("schema_version", "1.0.0"),
+            reviewer_identity=d.get("reviewer_identity", ""),
+            review_process=d.get("review_process", ""),
+            authored_by=d.get("authored_by", ""),
+            schema_version=d.get("schema_version", "1.1.0"),
         )
 
     # ------------------------------------------------------------------

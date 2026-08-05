@@ -39,6 +39,12 @@ from foundry.principles.schema import (
 
 # Editions used throughout. All are long out of copyright; the modern secondary
 # literature cited in `held_by` is referenced, never reproduced.
+AUTHOR = (
+    "Claude (Anthropic model) acting as the automated Textual Formalization "
+    "Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual "
+    "scholar."
+)
+
 _BOHTLINGK = dict(
     edition="O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
     editor_or_translator="Otto Böhtlingk (ed.)",
@@ -161,7 +167,8 @@ def build() -> PrincipleRegistry:
             "Exceptions are frequent enough that a soft mixture models them well",
             "Hard selection destroys gradient signal at the scale being trained",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -256,7 +263,8 @@ def build() -> PrincipleRegistry:
             "The task requires cascading updates that stratification forbids",
             "A learned model recovers the same ordering without being told it",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -345,7 +353,8 @@ def build() -> PrincipleRegistry:
             "The number of groups is small enough that free masks are cheap",
             "Group structure changes across tasks faster than the order can adapt",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -443,7 +452,8 @@ def build() -> PrincipleRegistry:
             "Required depth is small enough to unroll directly",
             "Depth varies per token in a way a global gate ladder cannot express",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -541,9 +551,10 @@ def build() -> PrincipleRegistry:
             "Global attention already recovers order without local redundancy",
             "Redundancy is spent on the wrong window template for the corruption",
         ],
-        review_status=ReviewStatus.UNDER_REVIEW,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
         reviewer_challenges=[
-            "Reviewer B: the error-correction framing risks reading a modern "
+            "SELF-CRITIQUE (author, not an independent reviewer): the error-correction framing risks reading a modern "
             "engineering goal into a practice the sources describe differently. "
             "Retain as LOW confidence and do not use it to motivate a headline "
             "claim until the functional reading is defended from primary sources.",
@@ -642,13 +653,14 @@ def build() -> PrincipleRegistry:
             "The task needs exact long-range pairwise lookup that summaries destroy",
             "Block boundaries cut across the task's natural units",
         ],
-        review_status=ReviewStatus.CHALLENGED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
         reviewer_challenges=[
-            "Reviewer A (textual studies): reject as a principle extraction. The "
+            "SELF-CRITIQUE (author, not an independent reviewer) — textual-studies angle: reject as a principle extraction. The "
             "abstraction is driven by the diagram's appearance, and the operator it "
             "proposes is standard hierarchical sparse attention that was developed "
             "without reference to any of this. Attribution here would be decorative.",
-            "Reviewer C (architecture): concur. The operator may still be worth "
+            "SELF-CRITIQUE (author, not an independent reviewer) — architecture angle: The operator may still be worth "
             "testing, but it must be tested as itself, with the related-methods "
             "list as its baseline, and must not be reported as a textual finding.",
         ],
@@ -741,7 +753,8 @@ def build() -> PrincipleRegistry:
             "Required positional resolution exceeds the innermost period",
             "The model can learn absolute positions directly within the range used",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -833,7 +846,8 @@ def build() -> PrincipleRegistry:
             "Level boundaries misalign with the task's natural constituents",
             "Depth of nesting never exceeds what a flat model already handles",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -920,7 +934,8 @@ def build() -> PrincipleRegistry:
             "Scope boundaries are unlearnable from the observable signal",
             "The context fits in the attention window anyway",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     # ------------------------------------------------------------------
@@ -1018,7 +1033,8 @@ def build() -> PrincipleRegistry:
             "Required iteration count is constant across inputs",
             "Test depth never exceeds training depth, removing the extrapolation gap",
         ],
-        review_status=ReviewStatus.APPROVED,
+        review_status=ReviewStatus.DRAFT,
+        authored_by=AUTHOR,
     ))
 
     return PrincipleRegistry(P)

@@ -55,9 +55,12 @@
     "Global attention already recovers order without local redundancy",
     "Redundancy is spent on the wrong window template for the corruption"
   ],
-  "review_status": "under_review",
+  "review_status": "draft",
   "reviewer_challenges": [
-    "Reviewer B: the error-correction framing risks reading a modern engineering goal into a practice the sources describe differently. Retain as LOW confidence and do not use it to motivate a headline claim until the functional reading is defended from primary sources."
+    "SELF-CRITIQUE (author, not an independent reviewer): the error-correction framing risks reading a modern engineering goal into a practice the sources describe differently. Retain as LOW confidence and do not use it to motivate a headline claim until the functional reading is defended from primary sources."
   ],
-  "schema_version": "1.0.0"
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
 }

@@ -1,0 +1,1100 @@
+{
+  "memory_transformer": {
+    "name": "memory_transformer",
+    "kind": "memory_transformer",
+    "role": "baseline",
+    "dims": {
+      "d_model": 52,
+      "ff_mult": 4,
+      "n_layers": 4,
+      "n_heads": 4,
+      "n_memory": 8
+    },
+    "hparams": {},
+    "components": [],
+    "principle_ids": [],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Memory-augmented transformer with learned persistent slots, width searched to match proposal parameters.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn": {
+    "name": "rhsn",
+    "kind": "rhsn",
+    "role": "proposal",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "contiguous",
+      "episode_reset": true
+    },
+    "components": [
+      {
+        "kind": "embedding",
+        "name": "embed",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      },
+      {
+        "kind": "hierarchical_state_stack",
+        "name": "levels",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "levels": [
+            "token",
+            "segment",
+            "episode"
+          ]
+        },
+        "principle_ids": [
+          "FP-008"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "scoped_episode_state",
+        "name": "episode",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "reset_gate": true
+        },
+        "principle_ids": [
+          "FP-009"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "recursive_refinement",
+        "name": "phi",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "tied": true,
+          "halting": "act"
+        },
+        "principle_ids": [
+          "FP-010"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "classifier",
+        "name": "readout",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "C"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      }
+    ],
+    "principle_ids": [
+      "FP-008",
+      "FP-009",
+      "FP-010"
+    ],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Recursive hierarchical state network: three state levels, one weight-tied refinement operator applied with adaptive halting, and a cross-level consistency objective.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_T1": {
+    "name": "rhsn_T1",
+    "kind": "rhsn",
+    "role": "proposal",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 1,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "contiguous",
+      "episode_reset": true
+    },
+    "components": [
+      {
+        "kind": "embedding",
+        "name": "embed",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      },
+      {
+        "kind": "hierarchical_state_stack",
+        "name": "levels",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "levels": [
+            "token",
+            "segment",
+            "episode"
+          ]
+        },
+        "principle_ids": [
+          "FP-008"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "scoped_episode_state",
+        "name": "episode",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "reset_gate": true
+        },
+        "principle_ids": [
+          "FP-009"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "recursive_refinement",
+        "name": "phi",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "tied": true,
+          "halting": "act"
+        },
+        "principle_ids": [
+          "FP-010"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "classifier",
+        "name": "readout",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "C"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      }
+    ],
+    "principle_ids": [
+      "FP-008",
+      "FP-009",
+      "FP-010"
+    ],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Proposal with 1 applied refinement steps.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_T2": {
+    "name": "rhsn_T2",
+    "kind": "rhsn",
+    "role": "proposal",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 2,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "contiguous",
+      "episode_reset": true
+    },
+    "components": [
+      {
+        "kind": "embedding",
+        "name": "embed",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      },
+      {
+        "kind": "hierarchical_state_stack",
+        "name": "levels",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "levels": [
+            "token",
+            "segment",
+            "episode"
+          ]
+        },
+        "principle_ids": [
+          "FP-008"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "scoped_episode_state",
+        "name": "episode",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "reset_gate": true
+        },
+        "principle_ids": [
+          "FP-009"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "recursive_refinement",
+        "name": "phi",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "tied": true,
+          "halting": "act"
+        },
+        "principle_ids": [
+          "FP-010"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "classifier",
+        "name": "readout",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "C"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      }
+    ],
+    "principle_ids": [
+      "FP-008",
+      "FP-009",
+      "FP-010"
+    ],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Proposal with 2 applied refinement steps.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_T3": {
+    "name": "rhsn_T3",
+    "kind": "rhsn",
+    "role": "proposal",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 3,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "contiguous",
+      "episode_reset": true
+    },
+    "components": [
+      {
+        "kind": "embedding",
+        "name": "embed",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      },
+      {
+        "kind": "hierarchical_state_stack",
+        "name": "levels",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "levels": [
+            "token",
+            "segment",
+            "episode"
+          ]
+        },
+        "principle_ids": [
+          "FP-008"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "scoped_episode_state",
+        "name": "episode",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "reset_gate": true
+        },
+        "principle_ids": [
+          "FP-009"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "recursive_refinement",
+        "name": "phi",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "tied": true,
+          "halting": "act"
+        },
+        "principle_ids": [
+          "FP-010"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "classifier",
+        "name": "readout",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "C"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      }
+    ],
+    "principle_ids": [
+      "FP-008",
+      "FP-009",
+      "FP-010"
+    ],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Proposal with 3 applied refinement steps.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_T6": {
+    "name": "rhsn_T6",
+    "kind": "rhsn",
+    "role": "proposal",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 6,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "contiguous",
+      "episode_reset": true
+    },
+    "components": [
+      {
+        "kind": "embedding",
+        "name": "embed",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      },
+      {
+        "kind": "hierarchical_state_stack",
+        "name": "levels",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "levels": [
+            "token",
+            "segment",
+            "episode"
+          ]
+        },
+        "principle_ids": [
+          "FP-008"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "scoped_episode_state",
+        "name": "episode",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "reset_gate": true
+        },
+        "principle_ids": [
+          "FP-009"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "recursive_refinement",
+        "name": "phi",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "tied": true,
+          "halting": "act"
+        },
+        "principle_ids": [
+          "FP-010"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "classifier",
+        "name": "readout",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "C"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      }
+    ],
+    "principle_ids": [
+      "FP-008",
+      "FP-009",
+      "FP-010"
+    ],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Proposal with 6 applied refinement steps.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_T8": {
+    "name": "rhsn_T8",
+    "kind": "rhsn",
+    "role": "proposal",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 8,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "contiguous",
+      "episode_reset": true
+    },
+    "components": [
+      {
+        "kind": "embedding",
+        "name": "embed",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      },
+      {
+        "kind": "hierarchical_state_stack",
+        "name": "levels",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "levels": [
+            "token",
+            "segment",
+            "episode"
+          ]
+        },
+        "principle_ids": [
+          "FP-008"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "scoped_episode_state",
+        "name": "episode",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "reset_gate": true
+        },
+        "principle_ids": [
+          "FP-009"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "recursive_refinement",
+        "name": "phi",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "config": {
+          "tied": true,
+          "halting": "act"
+        },
+        "principle_ids": [
+          "FP-010"
+        ],
+        "is_principle_carrier": true
+      },
+      {
+        "kind": "classifier",
+        "name": "readout",
+        "inputs": [
+          "B",
+          "N",
+          "d"
+        ],
+        "outputs": [
+          "B",
+          "C"
+        ],
+        "config": {},
+        "principle_ids": [],
+        "is_principle_carrier": false
+      }
+    ],
+    "principle_ids": [
+      "FP-008",
+      "FP-009",
+      "FP-010"
+    ],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Proposal with 8 applied refinement steps.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_no_consistency": {
+    "name": "rhsn_no_consistency",
+    "kind": "rhsn",
+    "role": "ablation",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.0
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": "FP-008",
+    "description": "Cross-level consistency objective removed (weight set to zero).",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_no_episode": {
+    "name": "rhsn_no_episode",
+    "kind": "rhsn",
+    "role": "ablation",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 2
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": "FP-009",
+    "description": "Episode level removed: token and segment levels only.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_no_halting": {
+    "name": "rhsn_no_halting",
+    "kind": "rhsn",
+    "role": "ablation",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": false,
+      "consistency_weight": 0.1
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": "FP-010",
+    "description": "Quiescence halting removed: a fixed four steps for every input.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_no_recursion": {
+    "name": "rhsn_no_recursion",
+    "kind": "rhsn",
+    "role": "ablation",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": false,
+      "halting": true,
+      "consistency_weight": 0.1
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": "FP-010",
+    "description": "Shared operator removed: Phi is untied across the four steps. Identical structure and identical FLOPs, more parameters.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_no_reset": {
+    "name": "rhsn_no_reset",
+    "kind": "rhsn",
+    "role": "ablation",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "episode_reset": false
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": "FP-009",
+    "description": "Scope termination removed: the episode state is updated but never reset toward its initial value.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_random_segments": {
+    "name": "rhsn_random_segments",
+    "kind": "rhsn",
+    "role": "random_structure_control",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "random"
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": null,
+    "description": "Structure randomised: a fixed random position-to-segment map replaces contiguous grouping. Identical parameters and FLOPs; the hierarchy no longer corresponds to anything in the input.",
+    "spec_version": "1.0.0"
+  },
+  "rhsn_strided_segments": {
+    "name": "rhsn_strided_segments",
+    "kind": "rhsn",
+    "role": "lesion_control",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 3
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.1,
+      "segment_mode": "strided"
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": null,
+    "description": "Wrong but equally complex structure: neighbouring positions are assigned to different segments by interleaving.",
+    "spec_version": "1.0.0"
+  },
+  "ssm": {
+    "name": "ssm",
+    "kind": "ssm",
+    "role": "baseline",
+    "dims": {
+      "d_model": 56,
+      "ff_mult": 4,
+      "n_layers": 4,
+      "d_state": 4,
+      "expand": 1,
+      "d_conv": 4
+    },
+    "hparams": {},
+    "components": [],
+    "principle_ids": [],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Bidirectional selective state-space (Mamba-family) baseline, width searched to match proposal parameters.",
+    "spec_version": "1.0.0"
+  },
+  "token_mixer": {
+    "name": "token_mixer",
+    "kind": "token_mixer",
+    "role": "baseline",
+    "dims": {
+      "d_model": 60,
+      "ff_mult": 4,
+      "n_layers": 4,
+      "token_mult": 2
+    },
+    "hparams": {},
+    "components": [],
+    "principle_ids": [],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Parameter-matched neutral all-MLP architecture: no attention, no recurrence, no hierarchy.",
+    "spec_version": "1.0.0"
+  },
+  "transformer_flop_matched": {
+    "name": "transformer_flop_matched",
+    "kind": "transformer",
+    "role": "compute_matched_control",
+    "dims": {
+      "d_model": 72,
+      "ff_mult": 4,
+      "n_layers": 4,
+      "n_heads": 4
+    },
+    "hparams": {},
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": null,
+    "description": "Same measured training FLOPs as the proposal with no weight tying, no hierarchy and no halting: the equal-compute, no-principle control.",
+    "spec_version": "1.0.0"
+  },
+  "transformer_param_matched": {
+    "name": "transformer_param_matched",
+    "kind": "transformer",
+    "role": "baseline",
+    "dims": {
+      "d_model": 52,
+      "ff_mult": 4,
+      "n_layers": 4,
+      "n_heads": 4
+    },
+    "hparams": {},
+    "components": [],
+    "principle_ids": [],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Standard pre-LN transformer, width searched to match proposal parameters.",
+    "spec_version": "1.0.0"
+  },
+  "universal_transformer": {
+    "name": "universal_transformer",
+    "kind": "rhsn",
+    "role": "ablation",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 1
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.0
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": "rhsn",
+    "removes_principle": "FP-008",
+    "description": "Hierarchy removed: a single flat token level with the tied operator and halting retained. This configuration is exactly the Universal Transformer, so it serves simultaneously as the required recurrent-transformer baseline and as the FP-008 ablation.",
+    "spec_version": "1.0.0"
+  },
+  "universal_transformer_param_matched": {
+    "name": "universal_transformer_param_matched",
+    "kind": "rhsn",
+    "role": "baseline",
+    "dims": {
+      "d_model": 104,
+      "n_heads": 4,
+      "n_steps": 4,
+      "segment_size": 8,
+      "ff_mult": 4,
+      "n_levels": 1
+    },
+    "hparams": {
+      "tie_weights": true,
+      "halting": true,
+      "consistency_weight": 0.0
+    },
+    "components": [],
+    "principle_ids": [],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "The flat recurrent transformer widened until it has as many parameters as the proposal. Removing hierarchy also removes parameters, so the narrow ablation alone cannot separate 'hierarchy helps' from 'more parameters help'; this spec closes that gap.",
+    "spec_version": "1.0.0"
+  }
+}

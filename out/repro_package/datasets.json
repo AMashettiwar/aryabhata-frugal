@@ -1,0 +1,196 @@
+{
+  "nested_reduction": {
+    "meta": {
+      "name": "nested_reduction_10",
+      "task_family": "reasoning",
+      "vocab_size": 17,
+      "max_seq_len": 40,
+      "n_classes": 10,
+      "pad_id": 0,
+      "cls_id": 1,
+      "description": "Evaluate a nested MIN/MAX/SUM-mod-10 expression over digits. Complexity axis is nesting depth; depths 4-5 are held out."
+    },
+    "data_seed": 17,
+    "split_sizes": {
+      "test_id": 1500,
+      "test_ood_deep": 1500,
+      "test_ood_wide": 1500,
+      "train": 20000,
+      "val_id": 1000
+    },
+    "majority_class_rate": {
+      "test_id": 0.14733333333333334,
+      "test_ood_deep": 0.12733333333333333,
+      "test_ood_wide": 0.24733333333333332,
+      "train": 0.1614,
+      "val_id": 0.166
+    },
+    "overlap_report": {
+      "train_lengths": {
+        "min": 6.0,
+        "p05": 7.0,
+        "mean": 14.577099800109863,
+        "p95": 23.0,
+        "max": 26.0
+      },
+      "train_difficulty": [
+        1,
+        2,
+        3
+      ],
+      "splits": {
+        "test_id": {
+          "lengths": {
+            "min": 6.0,
+            "p05": 6.0,
+            "mean": 14.279333114624023,
+            "p95": 23.0,
+            "max": 26.0
+          },
+          "difficulty": [
+            1,
+            2,
+            3
+          ],
+          "fraction_within_train_length_range": 1.0,
+          "is_ood": false
+        },
+        "test_ood_deep": {
+          "lengths": {
+            "min": 18.0,
+            "p05": 19.0,
+            "mean": 22.191333770751953,
+            "p95": 26.0,
+            "max": 27.0
+          },
+          "difficulty": [
+            4,
+            5
+          ],
+          "fraction_within_train_length_range": 0.984,
+          "is_ood": true
+        },
+        "test_ood_wide": {
+          "lengths": {
+            "min": 20.0,
+            "p05": 20.0,
+            "mean": 27.016000747680664,
+            "p95": 34.0,
+            "max": 35.0
+          },
+          "difficulty": [
+            2,
+            3
+          ],
+          "fraction_within_train_length_range": 0.5,
+          "is_ood": true
+        },
+        "val_id": {
+          "lengths": {
+            "min": 6.0,
+            "p05": 6.0,
+            "mean": 14.067000389099121,
+            "p95": 23.0,
+            "max": 26.0
+          },
+          "difficulty": [
+            1,
+            2,
+            3
+          ],
+          "fraction_within_train_length_range": 1.0,
+          "is_ood": false
+        }
+      }
+    }
+  },
+  "path_planning": {
+    "meta": {
+      "name": "graph_path_planning_12",
+      "task_family": "planning",
+      "vocab_size": 15,
+      "max_seq_len": 32,
+      "n_classes": 12,
+      "pad_id": 0,
+      "cls_id": 1,
+      "description": "Predict the next node on a shortest path in a graph given as a shuffled edge list. Complexity axis is path distance; distances 4-6 are held out. All items have identical token length."
+    },
+    "data_seed": 17,
+    "split_sizes": {
+      "test_id": 1500,
+      "test_ood_far": 1500,
+      "train": 20000,
+      "val_id": 1000
+    },
+    "majority_class_rate": {
+      "test_id": 0.102,
+      "test_ood_far": 0.108,
+      "train": 0.092,
+      "val_id": 0.105
+    },
+    "overlap_report": {
+      "train_lengths": {
+        "min": 32.0,
+        "p05": 32.0,
+        "mean": 32.0,
+        "p95": 32.0,
+        "max": 32.0
+      },
+      "train_difficulty": [
+        1,
+        2,
+        3
+      ],
+      "splits": {
+        "test_id": {
+          "lengths": {
+            "min": 32.0,
+            "p05": 32.0,
+            "mean": 32.0,
+            "p95": 32.0,
+            "max": 32.0
+          },
+          "difficulty": [
+            1,
+            2,
+            3
+          ],
+          "fraction_within_train_length_range": 1.0,
+          "is_ood": false
+        },
+        "test_ood_far": {
+          "lengths": {
+            "min": 32.0,
+            "p05": 32.0,
+            "mean": 32.0,
+            "p95": 32.0,
+            "max": 32.0
+          },
+          "difficulty": [
+            4,
+            5,
+            6
+          ],
+          "fraction_within_train_length_range": 1.0,
+          "is_ood": true
+        },
+        "val_id": {
+          "lengths": {
+            "min": 32.0,
+            "p05": 32.0,
+            "mean": 32.0,
+            "p95": 32.0,
+            "max": 32.0
+          },
+          "difficulty": [
+            1,
+            2,
+            3
+          ],
+          "fraction_within_train_length_range": 1.0,
+          "is_ood": false
+        }
+      }
+    }
+  }
+}

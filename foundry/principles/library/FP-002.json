@@ -55,7 +55,10 @@
     "The task requires cascading updates that stratification forbids",
     "A learned model recovers the same ordering without being told it"
   ],
-  "review_status": "approved",
+  "review_status": "draft",
   "reviewer_challenges": [],
-  "schema_version": "1.0.0"
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
 }

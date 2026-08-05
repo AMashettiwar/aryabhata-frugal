@@ -145,11 +145,39 @@ class TestRegistry:
         assert "FP-005" not in approved   # under review
         assert len(reg.blind_view()) == len(approved) < len(reg)
 
-    def test_challenged_record_keeps_its_reviewer_objections(self):
+    def test_no_shipped_record_claims_approval(self):
+        """No qualified independent scholar reviewed any of these records."""
+        for p in PrincipleRegistry.load():
+            assert p.review_status is ReviewStatus.DRAFT, p.principle_id
+            assert p.reviewer_identity == "", p.principle_id
+            assert p.authored_by, f"{p.principle_id} must name its author"
+
+    def test_speculative_record_keeps_its_recorded_objections(self):
         reg = PrincipleRegistry.load()
         fp006 = reg.get("FP-006")
-        assert fp006.review_status is ReviewStatus.CHALLENGED
         assert len(fp006.reviewer_challenges) >= 1
+        # The objections were written by the author, not by an independent
+        # reviewer, and must say so on their face.
+        assert all("SELF-CRITIQUE" in c for c in fp006.reviewer_challenges)
+
+    def test_approval_requires_a_named_reviewer_and_process(self):
+        with pytest.raises(PrincipleValidationError, match="must not claim approval"):
+            _principle(review_status=ReviewStatus.APPROVED).validate()
+        with pytest.raises(PrincipleValidationError, match="must not claim approval"):
+            _principle(review_status=ReviewStatus.APPROVED,
+                       reviewer_identity="Dr X").validate()
+        _principle(review_status=ReviewStatus.APPROVED, reviewer_identity="Dr X",
+                   review_process="FAF review protocol v1, 2026-08").validate()
+
+    def test_an_author_cannot_review_their_own_record(self):
+        with pytest.raises(PrincipleValidationError, match="own independent reviewer"):
+            _principle(review_status=ReviewStatus.APPROVED, authored_by="Dr X",
+                       reviewer_identity="Dr X",
+                       review_process="FAF review protocol v1").validate()
+
+    def test_unreviewed_records_never_cross_the_blind(self):
+        """With nothing approved, the Architecture Team sees nothing."""
+        assert PrincipleRegistry.load().blind_view(only_approved=True) == []
 
     def test_codenames_are_stable_and_content_derived(self):
         a = PrincipleRegistry.load().codename_map()
@@ -180,5 +208,12 @@ class TestRegistry:
         with pytest.raises(SealError):
             reg.reveal(next(iter(reg.codename_map().values())))
 
-    def test_shipped_seal_is_intact(self):
-        assert PrincipleRegistry.load().check_seal()["valid"]
+    def test_shipped_seal_reports_the_post_seal_registry_change(self):
+        """The registry was edited after sealing, to strip false approval
+        claims. The seal must report that rather than silently accept it —
+        this is the tamper-detection path firing on a real edit."""
+        report = PrincipleRegistry.load().check_seal()
+        assert report["sealed"]
+        assert not report["valid"]
+        assert any("registry changed since sealing" in p
+                   for p in report["problems"])
