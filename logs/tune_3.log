@@ -1,0 +1,10 @@
+stage=tune shard 3/4: 11/45 jobs
+/home/user/aryabhata-frugal/foundry/experiments/runner.py:244: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  "train_loss": float(task_loss),
+[tune_3] 1/11 transformer_param_matched seed=900 lr=0.00075 id=0.506 ood=0.349 84s elapsed=1.4m
+[tune_3] 2/11 transformer_flop_matched seed=900 lr=0.0015 id=0.578 ood=0.425 103s elapsed=3.1m
+stage=tune shard 3/4: 11/45 jobs
+/home/user/aryabhata-frugal/foundry/experiments/runner.py:244: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  "train_loss": float(task_loss),

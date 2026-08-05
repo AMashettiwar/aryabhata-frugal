@@ -22,16 +22,29 @@ dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "pytest-cov>=4.0", "black>=23.0", "ruff>=0.1.0", "build>=1.0"]
+# The research platform. Kept optional so the lightweight numeric package
+# installs without pulling in a deep-learning stack.
+foundry = ["torch>=2.1", "scipy>=1.10"]
+
+[project.scripts]
+foundry = "foundry.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/YOUR_USERNAME/aryabhata-frugal"
 
 [tool.hatch.build.targets.wheel]
-packages = ["aryabhata_frugal"]
+packages = ["aryabhata_frugal", "foundry"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"foundry/principles/library" = "foundry/principles/library"
+"foundry/principles/seal.json" = "foundry/principles/seal.json"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts   = "-v"
+markers = [
+  "slow: exercises the full budget-matching search; excluded with -m 'not slow'",
+]
 
 [tool.black]
 line-length = 88

@@ -241,7 +241,7 @@ def run_experiment(spec: ArchSpec, benchmark: Benchmark, splits: Dict[str, Split
             val = evaluate(model, splits["val_id"])
             history.append({
                 "step": step + 1,
-                "train_loss": float(task_loss),
+                "train_loss": float(task_loss.detach()),
                 "train_acc_running": running_correct / max(running_seen, 1),
                 "val_id_accuracy": val["accuracy"],
             })
