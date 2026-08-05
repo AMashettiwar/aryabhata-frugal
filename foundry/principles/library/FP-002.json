@@ -1,0 +1,61 @@
+{
+  "principle_id": "FP-002",
+  "neutral_name": "Stratified computation with delayed visibility between strata",
+  "provenance": {
+    "work_title": "Aṣṭādhyāyī",
+    "passage_ref": "8.2.1 (pūrvatrāsiddham), governing the final three quarters",
+    "tradition": "Vyākaraṇa (grammatical science)",
+    "source_language": "Sanskrit",
+    "edition": "O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
+    "editor_or_translator": "Otto Böhtlingk (ed.)",
+    "approximate_date": "c. 5th–4th century BCE (conventional dating; contested)",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": "pūrvatrāsiddham",
+    "notes": "The scope of this sūtra — which rules are invisible to which — is itself a subject of commentarial dispute."
+  },
+  "scholarly_interpretation": {
+    "summary": "Operations performed by rules in the final section are treated as not having taken effect from the standpoint of rules stated earlier. The earlier block therefore computes against the input as if the later block's edits did not exist.",
+    "held_by": "Standard description in G. Cardona, Pāṇini: A Survey of Research (1976) and in the commentarial tradition.",
+    "is_contested": true,
+    "dissent": "Whether what is suspended is the rule's application or only its result is distinguished in the tradition and read differently by different commentators."
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "Suspension is of the result rather than of the operation, so the later block's edit exists but is not visible as a trigger condition for earlier rules.",
+      "held_by": "Reading tied to the separate treatment of asiddhavat at 6.4.22; see discussion in Cardona (1976).",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "high",
+  "mathematical_definition": "Partition an update sequence into ordered strata B_1..B_M. Stratum B_m reads the state produced by B_1..B_{m-1} but not by B_{m'} for m' >= m. Formally, with s_0 the input, s_m = B_m(s_{m-1}) and every trigger predicate inside B_m is evaluated on s_{m-1}, never on the partially updated state. Feedback from later to earlier strata is blocked in both the forward and backward pass.",
+  "invariance_or_constraint": "Acyclicity of visibility: the dependency graph between strata is a chain, so no update inside a stratum can trigger a cascade back into an earlier stratum within the same pass.",
+  "computational_operator": "Stratified block execution with masked feedback and stop-gradient at stratum boundaries.",
+  "expected_inductive_bias": "Prevents late, local corrections from perturbing the features that earlier general computation conditions on, stabilising which rule fires when many edits interact.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_on_interacting_edit_items",
+    "direction": "increase",
+    "versus": "an identical model with all strata mutually visible",
+    "minimum_effect": 4.0,
+    "condition": "items require two or more edits whose trigger conditions overlap",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "reasoning"
+  ],
+  "related_modern_methods": [
+    "Stratified negation in Datalog",
+    "Level ordering in Lexical Phonology",
+    "Stop-gradient boundaries in staged training",
+    "Two-phase commit / double buffering of state updates"
+  ],
+  "no_advantage_conditions": [
+    "Edits never interact, so visibility is irrelevant",
+    "The task requires cascading updates that stratification forbids",
+    "A learned model recovers the same ordering without being told it"
+  ],
+  "review_status": "approved",
+  "reviewer_challenges": [],
+  "schema_version": "1.0.0"
+}

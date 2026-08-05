@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-08-05T06:08:52+00:00",
+  "registry_hash": "d2de8edf3ca25fa5b3189168dca0b9140fb927d187b577229efbd581e7c93af3",
+  "preregistration_path": "docs/PREREGISTRATION.md",
+  "preregistration_hash": "84fdf3116b473c6b5a6c8783ff124c48831cec77ad2dacfdcd2d9ab999e9f429",
+  "codenames": {
+    "SCHEMA-4C95E4": "4c95e414ab59e6636e8ab7309602ff4198cc619c9734df27cf8d8c8e5c5a0d7d",
+    "SCHEMA-573C72": "573c7232e3cfcb18a6ffe49cc5a93ba7ab05dea0f15a6c1f71de7095fff765d7",
+    "SCHEMA-A09CE9": "a09ce9251e896f0a02880b6a5db68ab975d1e66ddb81d07c0267ac84ab5401c0",
+    "SCHEMA-D783DB": "d783db2d19c10d71e9a36b48c18624ab71073203ef70e75af8363b35d7a3a6b0",
+    "SCHEMA-BE33E5": "be33e540b12fee05bdf2f5aedf9b6c5974d57bb8ace7b0369bcc5c3994321f5f",
+    "SCHEMA-2F71E1": "2f71e1d9e585fca8d072cd4c98fbef3fd51ba175d5572cf3758f745fc8351837",
+    "SCHEMA-15C65A": "15c65a3d64e3cd3bf6a79edb1bf277435e533b136f3e5ade00de3f914dc24af2",
+    "SCHEMA-579DBC": "579dbc9f6892f2bcdc1511d0f5cbc0a71c0490b4bb76fd148a4653c481e20f73",
+    "SCHEMA-E2CC96": "e2cc961f27ed4e0ee8828e66217b4ceb14ed842f5508b28e1c3be6b4b6bc6eee",
+    "SCHEMA-D74F38": "d74f38202f064035a18258729da8f243e91896837ed2c64fab6ceb993619a5b0"
+  },
+  "note": "Study FAF-2026-01. Codenames fixed and provenance sealed against the frozen preregistration before any confirmatory run."
+}
