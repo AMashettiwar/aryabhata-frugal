@@ -1,0 +1,35 @@
+{
+  "study_id": "FAF-2026-01",
+  "primary_metric": "test_ood_deep_accuracy",
+  "criteria": {
+    "alpha": 0.05,
+    "minimum_effect_absolute": 5.0,
+    "minimum_cliffs_delta": 0.474,
+    "minimum_seeds": 8,
+    "require_ci_excludes_zero": true,
+    "require_replication_task_families": 2,
+    "require_ablation_support": true
+  },
+  "stages_present": {
+    "tune": 13,
+    "main": 0,
+    "replicate": 0,
+    "sweep": 0
+  },
+  "selected_learning_rates": {
+    "rhsn": 0.0015,
+    "transformer_param_matched": 0.0015,
+    "transformer_flop_matched": 0.0015,
+    "memory_transformer": 0.00075,
+    "token_mixer": 0.0015,
+    "universal_transformer": 0.003,
+    "rhsn_no_recursion": 0.00075
+  },
+  "tuning_grid": [
+    0.00075,
+    0.0015,
+    0.003
+  ],
+  "verdict": "not_run",
+  "note": "The primary stage produced no records. No conclusion is available; this is reported as an incomplete study, not as a null result."
+}
