@@ -2,16 +2,18 @@
 platform linux -- Python 3.11.15, pytest-9.1.1, pluggy-1.6.0
 rootdir: /home/user/aryabhata-frugal
 configfile: pyproject.toml
-collected 242 items
+collected 308 items
 
-tests/test_cyclic_model.py ............................                  [ 11%]
-tests/test_foundry_analysis.py ..........                                [ 15%]
-tests/test_foundry_benchmarks.py ............                            [ 20%]
-tests/test_foundry_models.py ................................            [ 33%]
-tests/test_foundry_principles.py .........................               [ 44%]
-tests/test_foundry_stats.py .........................                    [ 54%]
-tests/test_series_approx.py ............................................ [ 72%]
-....................................                                     [ 87%]
+tests/test_cyclic_model.py ............................                  [  9%]
+tests/test_foundry_analysis.py ..........                                [ 12%]
+tests/test_foundry_benchmarks.py ............                            [ 16%]
+tests/test_foundry_models.py ................................            [ 26%]
+tests/test_foundry_principles.py .........................               [ 34%]
+tests/test_foundry_provenance.py .................................       [ 45%]
+tests/test_foundry_stats.py .........................                    [ 53%]
+tests/test_foundry_tracks.py .................................           [ 64%]
+tests/test_series_approx.py ............................................ [ 78%]
+....................................                                     [ 90%]
 tests/test_trig_approx.py ..............................                 [100%]
 
 =============================== warnings summary ===============================
@@ -25,7 +27,7 @@ tests/test_foundry_benchmarks.py::TestGraphPathPlanning::test_every_item_has_ide
     fixturefunc = resolve_fixture_function(fixturedef, request)
 
 tests/test_foundry_models.py::TestBaselines::test_all_registered_kinds_build_and_run[rhsn]
-  /home/user/aryabhata-frugal/tests/test_foundry_models.py:175: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  /home/user/aryabhata-frugal/tests/test_foundry_models.py:177: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
   Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
     assert float(out.ponder_cost) >= 0.0
 
@@ -34,4 +36,4 @@ tests/test_foundry_stats.py::TestComparison::test_uses_welch_not_pooled_variance
     res = hypotest_fun_out(*samples, **kwds)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 242 passed, 4 warnings in 27.35s =======================
+======================= 308 passed, 4 warnings in 34.06s =======================

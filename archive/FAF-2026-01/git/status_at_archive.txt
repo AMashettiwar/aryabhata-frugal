@@ -1,2 +1,64 @@
-?? archive/
-?? scripts/archive_faf_2026_01.py
+ D archive/FAF-2026-01/INVENTORY.json
+ D archive/FAF-2026-01/PROTOCOL_DEVIATIONS.md
+ D archive/FAF-2026-01/README.md
+ D archive/FAF-2026-01/RESULTS.md
+ D archive/FAF-2026-01/STATUS.json
+ M archive/FAF-2026-01/git/HEAD_commit.txt
+ M archive/FAF-2026-01/git/log_full.txt
+ M archive/FAF-2026-01/git/log_oneline.txt
+ D archive/FAF-2026-01/git/repo.bundle
+ D archive/FAF-2026-01/git/status_at_archive.txt
+ D archive/FAF-2026-01/preregistration/PREREGISTRATION.md
+ D archive/FAF-2026-01/preregistration/PREREGISTRATION.sha256
+ D archive/FAF-2026-01/preregistration/seal.json
+ D archive/FAF-2026-01/preregistration/seal_report.json
+ D archive/FAF-2026-01/principles/after_correction.json
+ D archive/FAF-2026-01/principles/before_correction/FP-001.json
+ D archive/FAF-2026-01/principles/before_correction/FP-002.json
+ D archive/FAF-2026-01/principles/before_correction/FP-003.json
+ D archive/FAF-2026-01/principles/before_correction/FP-004.json
+ D archive/FAF-2026-01/principles/before_correction/FP-005.json
+ D archive/FAF-2026-01/principles/before_correction/FP-006.json
+ D archive/FAF-2026-01/principles/before_correction/FP-007.json
+ D archive/FAF-2026-01/principles/before_correction/FP-008.json
+ D archive/FAF-2026-01/principles/before_correction/FP-009.json
+ D archive/FAF-2026-01/principles/before_correction/FP-010.json
+ D archive/FAF-2026-01/principles/correction_commit.txt
+ D archive/FAF-2026-01/quality/mypy.txt
+ D archive/FAF-2026-01/quality/pytest.txt
+ D archive/FAF-2026-01/quality/pytest_inventory.txt
+ D archive/FAF-2026-01/quality/ruff.txt
+ D archive/FAF-2026-01/repository/scripts/archive_faf_2026_01.py
+ M archive/FAF-2026-01/repository/scripts/run_stages.sh
+ D archive/FAF-2026-01/runs/all_runs.csv
+ D archive/FAF-2026-01/runs/all_runs.jsonl
+ D archive/FAF-2026-01/runs/analysis.json
+ D archive/FAF-2026-01/runs/dataset_split_hashes.json
+ D archive/FAF-2026-01/runs/field_availability.json
+ D archive/FAF-2026-01/runs/main_0.jsonl
+ D archive/FAF-2026-01/runs/main_0_items.npz
+ D archive/FAF-2026-01/runs/main_1.jsonl
+ D archive/FAF-2026-01/runs/main_1_items.npz
+ D archive/FAF-2026-01/runs/main_2.jsonl
+ D archive/FAF-2026-01/runs/main_2_items.npz
+ D archive/FAF-2026-01/runs/main_3.jsonl
+ D archive/FAF-2026-01/runs/main_3_items.npz
+ D archive/FAF-2026-01/runs/principle_records_full.json
+ D archive/FAF-2026-01/runs/status_report.json
+ D archive/FAF-2026-01/runs/tune_0.jsonl
+ D archive/FAF-2026-01/runs/tune_0_items.npz
+ D archive/FAF-2026-01/runs/tune_1.jsonl
+ D archive/FAF-2026-01/runs/tune_1_items.npz
+ D archive/FAF-2026-01/runs/tune_2.jsonl
+ D archive/FAF-2026-01/runs/tune_2_items.npz
+ D archive/FAF-2026-01/runs/tune_3.jsonl
+ D archive/FAF-2026-01/runs/tune_3_items.npz
+ M docs/ENGINEERING_REMEDIATION.md
+ M docs/QUALITY_GATE.md
+ M docs/ROADMAP_V2.md
+ M docs/SYSTEM_ARCHITECTURE_V2.md
+ M scripts/archive_faf_2026_01.py
+?? archive/FAF-2026-01/repository/.github/
+?? archive/FAF-2026-01/repository/CHANGELOG.md
+?? archive/FAF-2026-01/repository/_SNAPSHOT_COMMIT.txt
+?? archive/FAF-2026-01/repository/results/

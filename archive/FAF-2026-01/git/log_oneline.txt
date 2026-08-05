@@ -1,3 +1,6 @@
+b1a165e docs: recovery and FAF-2026-02 planning documents
+bb03f8d feat: Track A review schema, Track B neutral catalogue, external benchmarks
+cdb8b01 feat(provenance): repair the research infrastructure (Phase 2)
 7f6d1c4 chore: ignore out/ build outputs
 be07e23 fix(principles): no record may claim approval without a named reviewer
 5462e1a chore(results): tuning stage complete (45/45 runs, 0 divergent)

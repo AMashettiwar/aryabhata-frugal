@@ -1,0 +1,3 @@
+7f6d1c409da12c0a427eb2f273940ba4cd67c5a4
+
+This tree is the repository as it stood when FAF-2026-01 was closed. Repairs made afterwards are NOT here; they are in the working repository and in git/repo.bundle.

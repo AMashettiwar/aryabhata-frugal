@@ -85,8 +85,8 @@ files a fatal deviation for anything that moved.
 failure. Current state:
 
 ```
-  [PASS] unit and integration tests              341 passed
-  [PASS] test collection                         341 tests collected
+  [PASS] unit and integration tests              308 passed
+  [PASS] test collection                         308 tests collected
   [PASS] linter (configured ruleset)             All checks passed!
   [PASS] type checker                            no issues in 39 source files
   [PASS] import check                            37 modules import cleanly

@@ -31,6 +31,12 @@ STUDY_ID = "FAF-2026-01"
 LABEL = "EXPLORATORY — INCOMPLETE — NOT VALID FOR CONFIRMATORY CLAIMS"
 OUT = Path("archive") / STUDY_ID
 
+#: The commit at which the study was closed. ``repository/`` is extracted from
+#: this tree, not from the working tree: repairs made *after* the study closed
+#: must not appear inside its archive, or the archive misrepresents what the
+#: study actually ran on.
+STUDY_CLOSE_COMMIT = "7f6d1c409da12c0a427eb2f273940ba4cd67c5a4"
+
 #: The commit that stripped the false approval claims. Everything at or before
 #: its parent still carries them, which is the point.
 CORRECTION_COMMIT_SUBJECT = "no record may claim approval without a named reviewer"
@@ -66,9 +72,21 @@ def main() -> int:
     # ── 1. repository state and git history ────────────────────────────
     repo = OUT / "repository"
     repo.mkdir()
-    for item in ("foundry", "aryabhata_frugal", "tests", "docs", "scripts",
-                 "pyproject.toml", "README.md", "LICENSE", ".gitignore"):
-        copy_into(Path(item), repo)
+    # Extract the tree as it stood when the study closed.
+    tar = subprocess.run(
+        ["git", "archive", "--format=tar", STUDY_CLOSE_COMMIT],
+        capture_output=True)
+    if tar.returncode == 0:
+        subprocess.run(["tar", "-x", "-C", str(repo)], input=tar.stdout,
+                       capture_output=True)
+        (repo / "_SNAPSHOT_COMMIT.txt").write_text(
+            f"{STUDY_CLOSE_COMMIT}\n\nThis tree is the repository as it stood "
+            f"when FAF-2026-01 was closed. Repairs made afterwards are NOT here; "
+            f"they are in the working repository and in git/repo.bundle.\n")
+    else:  # pragma: no cover - only if the commit is missing
+        for item in ("foundry", "aryabhata_frugal", "tests", "docs", "scripts",
+                     "pyproject.toml", "README.md", "LICENSE", ".gitignore"):
+            copy_into(Path(item), repo)
 
     git = OUT / "git"
     git.mkdir()
@@ -187,7 +205,9 @@ def main() -> int:
             "textual-review protocol was not satisfied."),
         "valid_for_confirmatory_claims": False,
         "frozen_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "commit": sh("git", "rev-parse", "HEAD"),
+        "study_close_commit": STUDY_CLOSE_COMMIT,
+        "archive_created_at_commit": sh("git", "rev-parse", "HEAD"),
+        "repository_snapshot_is_from": "study_close_commit",
         "branch": sh("git", "rev-parse", "--abbrev-ref", "HEAD"),
         "correction_commit": correction_commit,
         "run_manifest_sha256": run_manifest_sha,
@@ -216,7 +236,8 @@ def main() -> int:
     print(f"files           : {len(inventory_rows)}")
     print(f"run records     : {n_records}")
     print(f"run-manifest sha: {run_manifest_sha}")
-    print(f"commit          : {status['commit']}")
+    print(f"study-close cmt : {status['study_close_commit']}")
+    print(f"archived at cmt : {status['archive_created_at_commit']}")
     print(f"seal valid      : {status['seal_valid']}")
     print(f"tests           : {status['test_summary']}")
     return 0

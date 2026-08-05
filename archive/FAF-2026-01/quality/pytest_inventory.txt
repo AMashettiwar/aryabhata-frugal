@@ -2,7 +2,7 @@
 platform linux -- Python 3.11.15, pytest-9.1.1, pluggy-1.6.0
 rootdir: /home/user/aryabhata-frugal
 configfile: pyproject.toml
-collected 242 items
+collected 308 items
 
 <Dir aryabhata-frugal>
   <Package tests>
@@ -135,6 +135,49 @@ collected 242 items
         <Function test_reveal_refuses_without_a_seal>
         <Function test_seal_detects_a_preregistration_edited_after_sealing>
         <Function test_shipped_seal_reports_the_post_seal_registry_change>
+    <Module test_foundry_provenance.py>
+      <Class TestHashing>
+        <Function test_key_order_does_not_change_the_hash>
+        <Function test_json_round_trip_preserves_the_hash>
+        <Function test_hash_excludes_the_hash_field_itself>
+        <Function test_content_change_changes_the_hash>
+        <Function test_tensor_hash_separates_dtype_and_shape>
+        <Function test_directory_hash_covers_structure>
+        <Function test_canonical_json_is_stable_and_compact>
+      <Class TestRecordStore>
+        <Function test_append_seals_the_record>
+        <Function test_identical_reappend_is_idempotent>
+        <Function test_a_failed_run_cannot_be_silently_replaced>
+        <Function test_a_record_with_no_job_key_is_refused>
+        <Function test_resume_skips_completed_jobs>
+      <Class TestVerification>
+        <Function test_clean_store_verifies>
+        <Function test_post_hoc_edit_is_detected>
+        <Function test_unsealed_legacy_records_are_not_reported_as_tampering>
+        <Function test_a_truncated_final_line_is_counted_as_corrupt>
+      <Class TestInterruptionRecovery>
+        <Function test_records_survive_a_killed_worker_and_the_stage_resumes>
+        <Function test_scheduler_state_round_trips>
+        <Function test_scheduler_shape>
+      <Class TestDeviations>
+        <Function test_recording_and_summarising>
+        <Function test_fatal_kinds_cannot_be_downgraded_by_the_author>
+        <Function test_every_fatal_kind_is_enforced>
+        <Function test_log_is_append_only>
+      <Class TestFreeze>
+        <Function test_intact_when_nothing_moved>
+        <Function test_preregistration_edit_is_detected>
+        <Function test_a_changed_input_files_a_fatal_deviation>
+        <Function test_freeze_round_trips_through_disk>
+        <Function test_real_freeze_covers_every_declared_input>
+      <Class TestEnvironmentAndMemory>
+        <Function test_environment_capture_is_populated>
+        <Function test_memory_tracker_reports_three_named_figures>
+      <Class TestBenchmarkSplitHashes>
+        <Function test_hashes_are_stored_at_generation_time>
+        <Function test_a_different_data_seed_changes_the_hash>
+      <Class TestCompletionStatus>
+        <Function test_only_completed_is_a_clean_terminal_state>
     <Module test_foundry_stats.py>
       <Class TestDescriptive>
         <Function test_bootstrap_interval_brackets_the_mean>
@@ -168,6 +211,43 @@ collected 242 items
         <Function test_failure_to_replicate_disqualifies>
         <Function test_unsupported_ablations_disqualify>
         <Function test_a_win_in_the_wrong_direction_is_not_a_win>
+    <Module test_foundry_tracks.py>
+      <Class TestScholarlyReview>
+        <Function test_a_complete_review_validates>
+        <Function test_every_required_field_is_required[reviewer_name]>
+        <Function test_every_required_field_is_required[reviewer_affiliation]>
+        <Function test_every_required_field_is_required[qualification_evidence]>
+        <Function test_every_required_field_is_required[review_date]>
+        <Function test_every_required_field_is_required[rationale]>
+        <Function test_every_required_field_is_required[author_response]>
+        <Function test_every_required_field_is_required[conflicts_of_interest]>
+        <Function test_qualifications_cannot_be_empty>
+        <Function test_procedure_must_be_the_documented_one>
+        <Function test_sources_must_have_been_inspected>
+        <Function test_an_author_cannot_review_their_own_record>
+        <Function test_an_ai_system_cannot_be_the_reviewer[Claude (Anthropic)]>
+        <Function test_an_ai_system_cannot_be_the_reviewer[GPT-4]>
+        <Function test_an_ai_system_cannot_be_the_reviewer[an automated pipeline]>
+        <Function test_an_ai_system_cannot_be_the_reviewer[Anthropic language model]>
+        <Function test_an_ai_system_cannot_be_the_reviewer[LLM reviewer]>
+        <Function test_disagreement_survives_approval>
+        <Function test_abstraction_only_approval_is_not_full_approval>
+        <Function test_unreviewed_is_an_explicit_none>
+        <Function test_round_trip>
+      <Class TestNeutralCatalogue>
+        <Function test_catalogue_is_populated_and_hashable>
+        <Function test_no_entry_requires_textual_review>
+        <Function test_every_entry_declares_prior_art_and_null_conditions>
+        <Function test_entries_carry_no_provenance_vocabulary>
+        <Function test_lookup_rejects_unknown_ids>
+        <Function test_track_b_does_not_import_track_a>
+      <Class TestExternalAdapters>
+        <Function test_scan_metadata_is_complete>
+        <Function test_every_registered_adapter_declares_full_metadata>
+        <Function test_scan_sources_are_pinned_by_content_hash>
+        <Function test_a_changed_upstream_file_is_refused>
+        <Function test_scan_reproduces_the_published_split_properties>
+        <Function test_scan_is_declared_not_yet_runnable>
     <Module test_series_approx.py>
       <Class TestSqrt>
         <Function test_known[0-0]>
@@ -293,4 +373,4 @@ collected 242 items
         <Function test_negative_angle>
         <Function test_quadratic_better_than_linear>
 
-========================= 242 tests collected in 3.39s =========================
+========================= 308 tests collected in 2.25s =========================

@@ -16,6 +16,57 @@
     "replicate": 0,
     "sweep": 0
   },
+  "record_integrity": {
+    "tune": {
+      "n_valid": 0,
+      "n_hash_mismatch": 0,
+      "n_unsealed": 45,
+      "n_corrupt_lines": 0,
+      "n_duplicate_job_keys": 0,
+      "hash_mismatch_job_keys": [],
+      "corrupt_lines": [],
+      "duplicate_job_keys": [],
+      "clean": true,
+      "fully_sealed": false
+    },
+    "main": {
+      "n_valid": 0,
+      "n_hash_mismatch": 0,
+      "n_unsealed": 4,
+      "n_corrupt_lines": 0,
+      "n_duplicate_job_keys": 0,
+      "hash_mismatch_job_keys": [],
+      "corrupt_lines": [],
+      "duplicate_job_keys": [],
+      "clean": true,
+      "fully_sealed": false
+    },
+    "replicate": {
+      "n_valid": 0,
+      "n_hash_mismatch": 0,
+      "n_unsealed": 0,
+      "n_corrupt_lines": 0,
+      "n_duplicate_job_keys": 0,
+      "hash_mismatch_job_keys": [],
+      "corrupt_lines": [],
+      "duplicate_job_keys": [],
+      "clean": true,
+      "fully_sealed": true
+    },
+    "sweep": {
+      "n_valid": 0,
+      "n_hash_mismatch": 0,
+      "n_unsealed": 0,
+      "n_corrupt_lines": 0,
+      "n_duplicate_job_keys": 0,
+      "hash_mismatch_job_keys": [],
+      "corrupt_lines": [],
+      "duplicate_job_keys": [],
+      "clean": true,
+      "fully_sealed": true
+    }
+  },
+  "all_records_hash_valid": true,
   "selected_learning_rates": {
     "rhsn": 0.0015,
     "transformer_param_matched": 0.0015,

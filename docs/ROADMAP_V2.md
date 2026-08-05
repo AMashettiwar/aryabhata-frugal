@@ -15,7 +15,7 @@ Status: **[done]** shipped and verifiable · **[next]** specified, not built ·
 | Memory, checkpoint, hash, optimiser, scheduler, hardware, FLOP-methodology instrumentation | done |
 | Immutable hash-sealed records; analysis admits only verified records | done |
 | Protocol-deviation registry; 11-input study freeze with drift detection | done |
-| Quality gate; 341 tests | done |
+| Quality gate; 308 tests | done |
 
 **Exit criterion (met):** `scripts/quality_gate.py` exits 0.
 

@@ -1,3 +1,305 @@
+commit b1a165e1406d34829c893b38afbd81f1b50f8fe6
+Author: Claude <noreply@anthropic.com>
+Date:   2026-08-05 20:45:35 +0000
+
+    docs: recovery and FAF-2026-02 planning documents
+    
+    - ENGINEERING_REMEDIATION.md: all 15 required fixes with verification commands,
+      plus what was deliberately not done and why
+    - REVIEW_SCHEMA.md: corrected review requirements; records the field-by-field
+      gap analysis showing which requirements the current library does not meet
+    - BLIND_THREAT_MODEL.md: 12 threats; 2 named as uncontrolled (single operator
+      holding both roles, and the unimplemented access log)
+    - PRIOR_ART_MATRIX.md: recursion and halting recorded as reimplementations of
+      Universal Transformer and ACT; the contribution is a study design, not an
+      architecture
+    - FAF-2026-02/PILOT_PROTOCOL.md: exploratory/ isolation, disjoint seed ranges,
+      val_id-only inspection, binding power analysis
+    - FAF-2026-02/PREREGISTRATION_DRAFT.md: Track B only, with a preregistered
+      scope-limit clause forbidding generalisation past NR-10 and GPP-12; six of
+      seven freeze gates currently unmet
+    - EXTERNAL_BENCHMARKS.md: measured host reachability; SCAN integrated and
+      pinned but not runnable; no track currently entitled to a claim
+    - DATA_MODEL_V2.md, SYSTEM_ARCHITECTURE_V2.md, QUALITY_GATE.md, ROADMAP_V2.md
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_017unwbZSYgbgtm7buJgAm2m
+
+ docs/BLIND_THREAT_MODEL.md                | 178 +++++++++++++++++++++
+ docs/DATA_MODEL_V2.md                     | 254 ++++++++++++++++++++++++++++++
+ docs/ENGINEERING_REMEDIATION.md           | 137 ++++++++++++++++
+ docs/EXTERNAL_BENCHMARKS.md               | 150 ++++++++++++++++++
+ docs/FAF-2026-02/PILOT_PROTOCOL.md        | 114 ++++++++++++++
+ docs/FAF-2026-02/PREREGISTRATION_DRAFT.md | 206 ++++++++++++++++++++++++
+ docs/PRIOR_ART_MATRIX.md                  |  97 ++++++++++++
+ docs/QUALITY_GATE.md                      | 106 +++++++++++++
+ docs/REVIEW_SCHEMA.md                     | 133 ++++++++++++++++
+ docs/ROADMAP_V2.md                        | 116 ++++++++++++++
+ docs/SYSTEM_ARCHITECTURE_V2.md            | 139 ++++++++++++++++
+ results/quality_gate.json                 |  22 +--
+ 12 files changed, 1641 insertions(+), 11 deletions(-)
+
+commit bb03f8d0c62ad1e594c5c38f332ad7beb208a220
+Author: Claude <noreply@anthropic.com>
+Date:   2026-08-05 20:37:13 +0000
+
+    feat: Track A review schema, Track B neutral catalogue, external benchmarks
+    
+    Track A (foundry/principles/review.py): a ScholarlyReview carrying reviewer
+    identity, affiliation, qualifications and evidence for them, ISO review date,
+    a cited documented procedure, declared conflicts, decision, author response,
+    sources actually inspected, and preserved material disagreement. Validation
+    refuses a review by the record's own author, and refuses one whose reviewer is
+    an automated system — an AI may organise but cannot grant the approval that
+    gates the blind boundary.
+    
+    Track B (foundry/principles/neutral.py): eight source-neutral operators stating
+    the same mathematics with no textual claim, no provenance and no review
+    requirement. requires_textual_review is False by construction and a test
+    asserts Track B imports nothing from Track A, so the research programme
+    survives rejection of every extraction.
+    
+    External benchmarks (foundry/benchmarks/external.py): adapter base requiring
+    source, version, licence, split definition, contamination notes, metric,
+    baseline reproduction check and dataset hash. First adapter is SCAN's length
+    split (Lake & Baroni 2018, BSD), pinned by file content hash rather than URL,
+    and verified to reproduce the published split properties: 16990/3920 examples,
+    max train action length 22, min test 24, disjoint, zero command overlap. It
+    declares itself not yet runnable — the suite has no seq2seq decoder, and
+    reporting a distorted variant under SCAN's name would be worse than reporting
+    nothing.
+    
+    341 tests passing; ruff and mypy clean across 39 source files.
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_017unwbZSYgbgtm7buJgAm2m
+
+ .gitignore                     |   2 +
+ foundry/benchmarks/external.py | 281 ++++++++++++++++++++++++++++++++++++++
+ foundry/principles/neutral.py  | 298 +++++++++++++++++++++++++++++++++++++++++
+ foundry/principles/review.py   | 155 +++++++++++++++++++++
+ tests/test_foundry_tracks.py   | 171 +++++++++++++++++++++++
+ 5 files changed, 907 insertions(+)
+
+commit cdb8b012f907313dce46ca74ad24cf4891b1ee1a
+Author: Claude <noreply@anthropic.com>
+Date:   2026-08-05 20:31:43 +0000
+
+    feat(provenance): repair the research infrastructure (Phase 2)
+    
+    Adds foundry.provenance and rebuilds the runner around it, closing the audit
+    gaps that made FAF-2026-01 unverifiable.
+    
+    Instrumentation:
+    - environment capture: CPU model, thread counts, affinity, accelerator,
+      numerical precision, determinism flags, library versions
+    - three separately-named memory figures, because ru_maxrss is a process
+      high-water mark and reporting it as a per-run peak would be false
+    - best-validation checkpoints written to disk and SHA-256 hashed
+    - optimizer config and a real scheduler object with serialisable state
+    - dataset-split hashes computed at generation time, not recomputed later
+    - one documented FLOP methodology recorded verbatim in every run
+    
+    Integrity:
+    - run records are hash-sealed and append-only; re-appending a different record
+      under an existing job key raises, so a failed run cannot be silently replaced
+    - verify_records distinguishes tampered from merely unsealed legacy records
+    - analysis admits only records whose hash verifies, and publishes the integrity
+      report either way
+    - protocol-deviation registry with fatal kinds that cannot be downgraded
+    - study freeze hashing eleven inputs (commit, registry, specs, benchmarks,
+      splits, config, analysis, models, runner, lockfile, preregistration) with
+      post-seal drift detection that files a fatal deviation
+    
+    Quality:
+    - project ruff and mypy configuration; whole repo now lint-clean and
+      type-clean (36 source files)
+    - scripts/quality_gate.py: all-or-nothing gate over tests, collection, lint,
+      types, imports, the seven named test suites, record integrity, freeze drift,
+      and the blind boundary
+    - 275 tests passing, including 33 new provenance tests covering interruption
+      recovery, tamper detection, and immutability
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_017unwbZSYgbgtm7buJgAm2m
+
+ archive/FAF-2026-01/INVENTORY.json                 |  840 ++++++++++++++++
+ archive/FAF-2026-01/PROTOCOL_DEVIATIONS.md         |   49 +
+ archive/FAF-2026-01/README.md                      |   39 +
+ archive/FAF-2026-01/RESULTS.md                     |   11 +
+ archive/FAF-2026-01/STATUS.json                    |   68 ++
+ archive/FAF-2026-01/git/HEAD_commit.txt            |    1 +
+ archive/FAF-2026-01/git/branch.txt                 |    1 +
+ archive/FAF-2026-01/git/log_full.txt               |  480 +++++++++
+ archive/FAF-2026-01/git/log_oneline.txt            |   17 +
+ archive/FAF-2026-01/git/repo.bundle                |  Bin 0 -> 331098 bytes
+ archive/FAF-2026-01/git/status_at_archive.txt      |    2 +
+ .../FAF-2026-01/preregistration/PREREGISTRATION.md |  224 +++++
+ .../preregistration/PREREGISTRATION.sha256         |    1 +
+ archive/FAF-2026-01/preregistration/seal.json      |   19 +
+ .../FAF-2026-01/preregistration/seal_report.json   |    9 +
+ .../FAF-2026-01/principles/after_correction.json   |  664 ++++++++++++
+ .../principles/before_correction/FP-001.json       |   68 ++
+ .../principles/before_correction/FP-002.json       |   61 ++
+ .../principles/before_correction/FP-003.json       |   62 ++
+ .../principles/before_correction/FP-004.json       |   62 ++
+ .../principles/before_correction/FP-005.json       |   63 ++
+ .../principles/before_correction/FP-006.json       |   65 ++
+ .../principles/before_correction/FP-007.json       |   62 ++
+ .../principles/before_correction/FP-008.json       |   63 ++
+ .../principles/before_correction/FP-009.json       |   63 ++
+ .../principles/before_correction/FP-010.json       |   63 ++
+ .../FAF-2026-01/principles/correction_commit.txt   |    3 +
+ archive/FAF-2026-01/quality/mypy.txt               |   33 +
+ archive/FAF-2026-01/quality/pytest.txt             |   37 +
+ archive/FAF-2026-01/quality/pytest_inventory.txt   |  296 ++++++
+ archive/FAF-2026-01/quality/ruff.txt               |  418 ++++++++
+ archive/FAF-2026-01/repository/.gitignore          |   15 +
+ archive/FAF-2026-01/repository/LICENSE             |   21 +
+ archive/FAF-2026-01/repository/README.md           |  125 +++
+ .../repository/aryabhata_frugal/__init__.py        |   13 +
+ .../repository/aryabhata_frugal/cyclic_model.py    |  148 +++
+ .../repository/aryabhata_frugal/series_approx.py   |  162 +++
+ .../repository/aryabhata_frugal/trig_approx.py     |   82 ++
+ .../FAF-2026-01/repository/docs/ARCH_BASELINES.md  |  124 +++
+ archive/FAF-2026-01/repository/docs/ARCH_RHSN.md   |  152 +++
+ .../FAF-2026-01/repository/docs/BENCHMARK_NR10.md  |  111 ++
+ archive/FAF-2026-01/repository/docs/DATA_MODEL.md  |  313 ++++++
+ archive/FAF-2026-01/repository/docs/PRD.md         |  147 +++
+ .../FAF-2026-01/repository/docs/PREREGISTRATION.md |  224 +++++
+ .../repository/docs/PRINCIPLE_SCHEMA.md            |  125 +++
+ archive/FAF-2026-01/repository/docs/RESULTS.md     |   11 +
+ archive/FAF-2026-01/repository/docs/ROADMAP.md     |   86 ++
+ .../repository/docs/SCIENTIFIC_PROTOCOL.md         |  158 +++
+ .../repository/docs/STATISTICAL_ANALYSIS_PLAN.md   |  137 +++
+ .../repository/docs/SYSTEM_ARCHITECTURE.md         |  131 +++
+ archive/FAF-2026-01/repository/foundry/__init__.py |   20 +
+ .../repository/foundry/archspec/__init__.py        |    0
+ .../repository/foundry/archspec/compiler.py        |   61 ++
+ .../repository/foundry/archspec/estimator.py       |  197 ++++
+ .../repository/foundry/archspec/library.py         |  321 ++++++
+ .../repository/foundry/archspec/spec.py            |  237 +++++
+ .../repository/foundry/benchmarks/__init__.py      |    0
+ .../repository/foundry/benchmarks/base.py          |  130 +++
+ .../foundry/benchmarks/nested_reduction.py         |  206 ++++
+ .../repository/foundry/benchmarks/path_planning.py |  247 +++++
+ archive/FAF-2026-01/repository/foundry/cli.py      |  176 ++++
+ .../repository/foundry/experiments/__init__.py     |    0
+ .../repository/foundry/experiments/analyse.py      |  395 ++++++++
+ .../repository/foundry/experiments/report.py       |  308 ++++++
+ .../repository/foundry/experiments/runner.py       |  324 ++++++
+ .../repository/foundry/experiments/study.py        |  294 ++++++
+ .../repository/foundry/models/__init__.py          |   12 +
+ .../repository/foundry/models/baselines.py         |  239 +++++
+ .../repository/foundry/models/builders.py          |   56 ++
+ .../repository/foundry/models/common.py            |  203 ++++
+ .../FAF-2026-01/repository/foundry/models/rhsn.py  |  356 +++++++
+ .../repository/foundry/principles/__init__.py      |    0
+ .../foundry/principles/library/FP-001.json         |   71 ++
+ .../foundry/principles/library/FP-002.json         |   64 ++
+ .../foundry/principles/library/FP-003.json         |   65 ++
+ .../foundry/principles/library/FP-004.json         |   65 ++
+ .../foundry/principles/library/FP-005.json         |   66 ++
+ .../foundry/principles/library/FP-006.json         |   68 ++
+ .../foundry/principles/library/FP-007.json         |   65 ++
+ .../foundry/principles/library/FP-008.json         |   66 ++
+ .../foundry/principles/library/FP-009.json         |   66 ++
+ .../foundry/principles/library/FP-010.json         |   66 ++
+ .../repository/foundry/principles/registry.py      |  275 +++++
+ .../repository/foundry/principles/schema.py        |  444 ++++++++
+ .../repository/foundry/principles/seal.json        |   19 +
+ .../repository/foundry/principles/seed_library.py  | 1058 ++++++++++++++++++++
+ .../repository/foundry/repro/__init__.py           |    0
+ .../repository/foundry/repro/package.py            |  206 ++++
+ .../repository/foundry/stats/__init__.py           |    0
+ .../repository/foundry/stats/analysis.py           |  303 ++++++
+ archive/FAF-2026-01/repository/pyproject.toml      |   51 +
+ .../repository/scripts/archive_faf_2026_01.py      |  321 ++++++
+ .../FAF-2026-01/repository/scripts/export_runs.py  |  100 ++
+ .../FAF-2026-01/repository/scripts/run_stages.sh   |   82 ++
+ .../repository/scripts/status_report.py            |   73 ++
+ archive/FAF-2026-01/repository/tests/__init__.py   |    0
+ .../repository/tests/test_cyclic_model.py          |  109 ++
+ .../repository/tests/test_foundry_analysis.py      |  169 ++++
+ .../repository/tests/test_foundry_benchmarks.py    |  202 ++++
+ .../repository/tests/test_foundry_models.py        |  253 +++++
+ .../repository/tests/test_foundry_principles.py    |  219 ++++
+ .../repository/tests/test_foundry_stats.py         |  205 ++++
+ .../repository/tests/test_series_approx.py         |  142 +++
+ .../repository/tests/test_trig_approx.py           |   85 ++
+ archive/FAF-2026-01/runs/all_runs.csv              |   50 +
+ archive/FAF-2026-01/runs/all_runs.jsonl            |   49 +
+ archive/FAF-2026-01/runs/analysis.json             |  690 +++++++++++++
+ archive/FAF-2026-01/runs/dataset_split_hashes.json |   11 +
+ archive/FAF-2026-01/runs/field_availability.json   |   65 ++
+ archive/FAF-2026-01/runs/main_0.jsonl              |    1 +
+ archive/FAF-2026-01/runs/main_0_items.npz          |  Bin 0 -> 5773 bytes
+ archive/FAF-2026-01/runs/main_1.jsonl              |    1 +
+ archive/FAF-2026-01/runs/main_1_items.npz          |  Bin 0 -> 5818 bytes
+ archive/FAF-2026-01/runs/main_2.jsonl              |    1 +
+ archive/FAF-2026-01/runs/main_2_items.npz          |  Bin 0 -> 5781 bytes
+ archive/FAF-2026-01/runs/main_3.jsonl              |    1 +
+ archive/FAF-2026-01/runs/main_3_items.npz          |  Bin 0 -> 5817 bytes
+ .../FAF-2026-01/runs/principle_records_full.json   |  664 ++++++++++++
+ archive/FAF-2026-01/runs/status_report.json        |   57 ++
+ archive/FAF-2026-01/runs/tune_0.jsonl              |   12 +
+ archive/FAF-2026-01/runs/tune_0_items.npz          |  Bin 0 -> 70876 bytes
+ archive/FAF-2026-01/runs/tune_1.jsonl              |   11 +
+ archive/FAF-2026-01/runs/tune_1_items.npz          |  Bin 0 -> 65068 bytes
+ archive/FAF-2026-01/runs/tune_2.jsonl              |   11 +
+ archive/FAF-2026-01/runs/tune_2_items.npz          |  Bin 0 -> 64936 bytes
+ archive/FAF-2026-01/runs/tune_3.jsonl              |   11 +
+ archive/FAF-2026-01/runs/tune_3_items.npz          |  Bin 0 -> 65279 bytes
+ aryabhata_frugal/__init__.py                       |   19 +-
+ aryabhata_frugal/cyclic_model.py                   |    7 +-
+ aryabhata_frugal/series_approx.py                  |    3 +-
+ aryabhata_frugal/trig_approx.py                    |    1 +
+ foundry/archspec/compiler.py                       |    8 +-
+ foundry/archspec/estimator.py                      |   18 +-
+ foundry/archspec/library.py                        |   30 +-
+ foundry/archspec/spec.py                           |   54 +-
+ foundry/benchmarks/base.py                         |   53 +-
+ foundry/benchmarks/nested_reduction.py             |   30 +-
+ foundry/benchmarks/path_planning.py                |   25 +-
+ foundry/cli.py                                     |    8 +-
+ foundry/experiments/analyse.py                     |  116 ++-
+ foundry/experiments/report.py                      |   21 +-
+ foundry/experiments/runner.py                      |  475 +++++----
+ foundry/experiments/scheduler.py                   |   63 ++
+ foundry/experiments/study.py                       |  123 +--
+ foundry/models/__init__.py                         |   23 +-
+ foundry/models/baselines.py                        |   16 +-
+ foundry/models/builders.py                         |    6 +-
+ foundry/models/common.py                           |   26 +-
+ foundry/models/rhsn.py                             |   22 +-
+ foundry/principles/registry.py                     |   41 +-
+ foundry/principles/schema.py                       |   36 +-
+ foundry/principles/seed_library.py                 |   16 +-
+ foundry/provenance/__init__.py                     |   62 ++
+ foundry/provenance/deviations.py                   |  124 +++
+ foundry/provenance/environment.py                  |  191 ++++
+ foundry/provenance/freeze.py                       |  213 ++++
+ foundry/provenance/hashing.py                      |   94 ++
+ foundry/provenance/records.py                      |  193 ++++
+ foundry/repro/package.py                           |   35 +-
+ foundry/stats/analysis.py                          |   60 +-
+ pyproject.toml                                     |   73 ++
+ results/analysis.json                              |   51 +
+ results/quality_gate.json                          |   96 ++
+ scripts/archive_faf_2026_01.py                     |  319 ++++++
+ scripts/export_runs.py                             |  247 +++--
+ scripts/quality_gate.py                            |  164 +++
+ scripts/status_report.py                           |   25 +-
+ tests/test_cyclic_model.py                         |    7 +-
+ tests/test_foundry_analysis.py                     |    2 +-
+ tests/test_foundry_benchmarks.py                   |    6 +-
+ tests/test_foundry_models.py                       |   10 +-
+ tests/test_foundry_principles.py                   |   32 +-
+ tests/test_foundry_provenance.py                   |  307 ++++++
+ tests/test_series_approx.py                        |    9 +-
+ tests/test_trig_approx.py                          |    2 +
+ 175 files changed, 19418 insertions(+), 668 deletions(-)
+
 commit 7f6d1c409da12c0a427eb2f273940ba4cd67c5a4
 Author: Claude <noreply@anthropic.com>
 Date:   2026-08-05 16:47:47 +0000

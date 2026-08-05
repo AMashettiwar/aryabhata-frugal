@@ -133,7 +133,7 @@ Two v2 additions to the hosted design:
 
 Implemented: the whole SDK including `foundry.provenance`, Track A/B separation,
 the SCAN adapter, the study driver, analysis, report generation, quality gate,
-341 tests, clean lint and types.
+308 tests, clean lint and types.
 
 Not implemented: web frontend, API, PostgreSQL, object storage, queue, cluster
 adapters, JAX backend, blind access log, seq2seq decoder head.

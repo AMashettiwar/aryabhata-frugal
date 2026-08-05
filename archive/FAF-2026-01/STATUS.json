@@ -4,8 +4,10 @@
   "classification": "C",
   "classification_text": "Inconclusive because the study is incomplete and the original textual-review protocol was not satisfied.",
   "valid_for_confirmatory_claims": false,
-  "frozen_at_utc": "2026-08-05T16:55:01+00:00",
-  "commit": "7f6d1c409da12c0a427eb2f273940ba4cd67c5a4",
+  "frozen_at_utc": "2026-08-05T20:49:46+00:00",
+  "study_close_commit": "7f6d1c409da12c0a427eb2f273940ba4cd67c5a4",
+  "archive_created_at_commit": "b1a165e1406d34829c893b38afbd81f1b50f8fe6",
+  "repository_snapshot_is_from": "study_close_commit",
   "branch": "claude/awesome-ramanujan-re4o6c",
   "correction_commit": "be07e238cc58016b9b90e5c5fbb20e04afc2d125",
   "run_manifest_sha256": "badc7483451202df40c3250dc8d7fb831fe2e01d5bd3f1fd769b1fd14cd19f0a",
@@ -63,6 +65,6 @@
   "independent_scholarly_review": false,
   "external_timestamp": false,
   "external_timestamp_reason": "git push and the GitHub API both return HTTP 403 in this environment; the history is preserved locally only.",
-  "n_archive_files": 167,
-  "test_summary": "======================= 242 passed, 4 warnings in 27.35s ======================="
+  "n_archive_files": 166,
+  "test_summary": "======================= 308 passed, 4 warnings in 34.06s ======================="
 }
