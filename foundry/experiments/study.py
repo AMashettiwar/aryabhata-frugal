@@ -115,13 +115,22 @@ def make_jobs(stage: str, cfg: StudyConfig,
     nr_task = NestedReduction(max_seq_len=cfg.max_seq_len).meta
     specs, _ = build_study_specs(nr_task)
 
+    fallback = sorted(cfg.tuning_lrs)[len(cfg.tuning_lrs) // 2]
+
     def lr_for(name: str) -> float:
         if selected_lr is None:
             raise ValueError(
                 f"stage {stage!r} requires tuning results; run the tune stage "
                 f"first and pass its selection")
         if name not in selected_lr:
-            raise KeyError(f"no tuned learning rate recorded for {name!r}")
+            # Tuning did not cover this architecture. Fall back to the middle of
+            # the declared grid rather than dropping it from the study — a
+            # missing architecture is a silent change to the comparison set,
+            # whereas an untuned one is visible and reportable. Which
+            # architectures fell back is recorded by the analysis.
+            print(f"warning: no tuned learning rate for {name!r}; falling back "
+                  f"to {fallback:g}", flush=True)
+            return fallback
         return selected_lr[name]
 
     jobs: List[Job] = []

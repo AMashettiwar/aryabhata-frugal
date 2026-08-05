@@ -13,3 +13,4 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 [tune_0] 5/12 token_mixer seed=900 lr=0.0015 id=0.571 ood=0.447 78s elapsed=3.3m
 [tune_0] 6/12 universal_transformer seed=900 lr=0.003 id=0.496 ood=0.327 135s elapsed=5.6m
 [tune_0] 7/12 rhsn_no_recursion seed=900 lr=0.00075 id=0.428 ood=0.279 241s elapsed=9.6m
+[tune_0] 8/12 rhsn_no_halting seed=900 lr=0.0015 id=0.315 ood=0.233 191s elapsed=12.8m

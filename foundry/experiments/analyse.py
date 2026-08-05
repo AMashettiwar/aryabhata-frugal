@@ -182,6 +182,16 @@ def analyse(results_dir: Path = Path("results"),
     out["selected_learning_rates"] = lr_by_spec
     if tune:
         out["tuning_grid"] = sorted({r["lr"] for r in tune})
+        expected = len(cfg.tuning_lrs) * len(cfg.tuning_seeds)
+        # Architectures whose tuning was incomplete used a fallback learning
+        # rate. That is a real asymmetry in the comparison and is published.
+        counts: Dict[str, int] = defaultdict(int)
+        for r in tune:
+            counts[r["spec_name"]] += 1
+        out["undertuned_architectures"] = sorted(
+            name for name, spec_runs in counts.items() if spec_runs < expected)
+        out["untuned_architectures"] = sorted(
+            {r["spec_name"] for r in main} - set(counts))
 
     if not main:
         out["verdict"] = "not_run"

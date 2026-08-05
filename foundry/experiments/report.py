@@ -262,6 +262,18 @@ def render(analysis: Dict[str, Any]) -> str:
     if lrs:
         picks = ", ".join(f"`{k}`={v:g}" for k, v in sorted(lrs.items()))
         L.append(f"- Selected: {picks}")
+    under = A.get("undertuned_architectures") or []
+    untuned = A.get("untuned_architectures") or []
+    if under or untuned:
+        L.append(f"- **Asymmetric tuning.** Architectures with an incomplete "
+                 f"learning-rate sweep: {', '.join('`' + s + '`' for s in under) or 'none'}. "
+                 f"Architectures with no tuning run at all, which fell back to the "
+                 f"middle of the grid: {', '.join('`' + s + '`' for s in untuned) or 'none'}. "
+                 f"This is a real asymmetry in the comparison and is reported "
+                 f"rather than corrected for.")
+    else:
+        L.append("- Every architecture completed the full tuning grid; no "
+                 "architecture ran on a fallback learning rate.")
     L.append(f"- Primary comparator: `{PRIMARY_COMPARATOR}`. "
              f"Compute gate: `{COMPUTE_GATE_COMPARATOR}`.")
     L.append("- Baseline widths were searched to hold **at least** the proposal's "
