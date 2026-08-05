@@ -6,18 +6,17 @@ regenerate it from the same records and get the same text.
 """
 from __future__ import annotations
 
-__all__ = ["render", "main"]
+__all__ = ["main", "render"]
 
 import argparse
 import json
 import math
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any
 
 from foundry.experiments.analyse import (
     COMPUTE_GATE_COMPARATOR,
-    H1_ARCH,
-    H2_ARCH,
     PRIMARY_COMPARATOR,
 )
 
@@ -41,7 +40,7 @@ def _p(x: Any) -> str:
     return "<0.001" if v < 0.001 else f"{v:.3f}"
 
 
-def _verdict_line(name: str, v: Dict[str, Any]) -> str:
+def _verdict_line(name: str, v: dict[str, Any]) -> str:
     if v.get("verdict") == "not_run":
         return f"- **{name}** — not run."
     failed = v.get("failed", [])
@@ -50,8 +49,8 @@ def _verdict_line(name: str, v: Dict[str, Any]) -> str:
     return f"- **{name}** — {mark}.{tail}"
 
 
-def render(analysis: Dict[str, Any]) -> str:
-    L: List[str] = []
+def render(analysis: dict[str, Any]) -> str:
+    L: list[str] = []
     A = analysis
 
     L.append("# Results — Study FAF-2026-01")
@@ -61,10 +60,10 @@ def render(analysis: Dict[str, Any]) -> str:
              "records; nothing here is written by hand.*")
     L.append("")
     L.append(f"- Primary metric: `{A['primary_metric']}` (percentage points)")
-    L.append(f"- Preregistration: [`docs/PREREGISTRATION.md`](PREREGISTRATION.md), "
-             f"frozen and hashed before any confirmatory run")
+    L.append("- Preregistration: [`docs/PREREGISTRATION.md`](PREREGISTRATION.md), "
+             "frozen and hashed before any confirmatory run")
     stages = A.get("stages_present", {})
-    L.append(f"- Runs: " + ", ".join(f"{k} {v}" for k, v in stages.items()))
+    L.append("- Runs: " + ", ".join(f"{k} {v}" for k, v in stages.items()))
     L.append("")
 
     if A.get("verdict") == "not_run":
@@ -289,7 +288,7 @@ def render(analysis: Dict[str, Any]) -> str:
     return "\n".join(L) + "\n"
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Render the results report")
     ap.add_argument("--analysis", type=Path, default=Path("results/analysis.json"))
     ap.add_argument("--out", type=Path, default=Path("docs/RESULTS.md"))

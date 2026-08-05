@@ -14,9 +14,9 @@ import torch
 from foundry.benchmarks.nested_reduction import (
     CLOSE_ID,
     DIGIT_BASE,
-    OPEN_ID,
     OP_BASE,
     OP_NAMES,
+    OPEN_ID,
     PAD_ID,
     NestedReduction,
 )
@@ -51,7 +51,7 @@ class TestNestedReduction:
              "test_ood_deep": 500, "test_ood_wide": 500}, data_seed=17)
 
     def test_labels_match_an_independent_evaluator(self, splits):
-        bench, sp = splits
+        _bench, sp = splits
         for name, split in sp.items():
             for i in range(0, len(split), 37):
                 toks = [t for t in split.x[i].tolist() if t != PAD_ID][1:]  # drop CLS
@@ -114,7 +114,7 @@ class TestGraphPathPlanning:
     def test_every_item_has_identical_length(self, splits):
         """This benchmark removes the length confound entirely, by construction."""
         bench, sp = splits
-        for name, split in sp.items():
+        for _name, split in sp.items():
             assert split.x.shape[1] == bench.seq_len
             assert int(split.lengths.min()) == int(split.lengths.max()) == bench.seq_len
 

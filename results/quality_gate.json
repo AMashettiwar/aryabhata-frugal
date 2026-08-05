@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "blocking_failures": [],
+  "checks": [
+    {
+      "name": "unit and integration tests",
+      "passed": true,
+      "detail": "======================= 275 passed, 4 warnings in 33.88s =======================",
+      "blocking": true
+    },
+    {
+      "name": "test collection",
+      "passed": true,
+      "detail": "========================= 275 tests collected in 2.27s =========================",
+      "blocking": true
+    },
+    {
+      "name": "linter (configured ruleset)",
+      "passed": true,
+      "detail": "All checks passed!",
+      "blocking": true
+    },
+    {
+      "name": "type checker",
+      "passed": true,
+      "detail": "Success: no issues found in 36 source files",
+      "blocking": true
+    },
+    {
+      "name": "import check",
+      "passed": true,
+      "detail": "35 modules import cleanly",
+      "blocking": true
+    },
+    {
+      "name": "determinism tests",
+      "passed": true,
+      "detail": "====================== 2 passed, 273 deselected in 2.52s =======================",
+      "blocking": true
+    },
+    {
+      "name": "leakage tests",
+      "passed": true,
+      "detail": "================= 7 passed, 268 deselected, 1 warning in 2.50s =================",
+      "blocking": true
+    },
+    {
+      "name": "split-integrity tests",
+      "passed": true,
+      "detail": "================= 7 passed, 268 deselected, 1 warning in 2.37s =================",
+      "blocking": true
+    },
+    {
+      "name": "checkpoint-recovery tests",
+      "passed": true,
+      "detail": "====================== 4 passed, 271 deselected in 2.30s =======================",
+      "blocking": true
+    },
+    {
+      "name": "artifact-hash tests",
+      "passed": true,
+      "detail": "====================== 15 passed, 260 deselected in 2.25s ======================",
+      "blocking": true
+    },
+    {
+      "name": "statistical-analysis tests",
+      "passed": true,
+      "detail": "====================== 16 passed, 259 deselected in 2.45s ======================",
+      "blocking": true
+    },
+    {
+      "name": "preregistration-seal test",
+      "passed": true,
+      "detail": "====================== 5 passed, 270 deselected in 2.31s =======================",
+      "blocking": true
+    },
+    {
+      "name": "run-record integrity",
+      "passed": true,
+      "detail": "0 valid, 0 tampered, 49 unsealed(legacy), 0 corrupt, 0 duplicate",
+      "blocking": true
+    },
+    {
+      "name": "study freeze intact",
+      "passed": true,
+      "detail": "no freeze recorded yet (not blocking pre-seal)",
+      "blocking": false
+    },
+    {
+      "name": "no unreviewed record crosses the blind",
+      "passed": true,
+      "detail": "0 approved, 0 exposed to the architecture team",
+      "blocking": true
+    }
+  ]
+}

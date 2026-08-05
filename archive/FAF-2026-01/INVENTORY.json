@@ -1,0 +1,840 @@
+{
+  "files": [
+    {
+      "path": "PROTOCOL_DEVIATIONS.md",
+      "bytes": 2556,
+      "sha256": "88b42da7e26ace8973693d4a4b58e355387b6df3b7f03f09c85f34dc534e82b5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1787,
+      "sha256": "0bc69d2a0db5a5cfe96170b362e56b07129e0fee6ab40e496c3d55fea82c563d"
+    },
+    {
+      "path": "RESULTS.md",
+      "bytes": 575,
+      "sha256": "069beaf4b0ba04a1f0acdc0a073b8732f91221adefa4838d7f45f5f757491acf"
+    },
+    {
+      "path": "git/HEAD_commit.txt",
+      "bytes": 41,
+      "sha256": "6177f3de4318cf18647d942172d289d0af729c7226c422cd559bdb69b0d8305a"
+    },
+    {
+      "path": "git/branch.txt",
+      "bytes": 32,
+      "sha256": "0d625d29d0be96ee172374ebb9cf47b58b945633376b9e984bf5b7567c33262a"
+    },
+    {
+      "path": "git/log_full.txt",
+      "bytes": 23354,
+      "sha256": "c973b70a86fbe63d25ac3624ccdd8495300949cd29efb5717e5bd548d2ef3c67"
+    },
+    {
+      "path": "git/log_oneline.txt",
+      "bytes": 1142,
+      "sha256": "8cd4de0ffb569e5cd587e5879dc4f473de07b6c25cd12f784832ee287e6a3987"
+    },
+    {
+      "path": "git/repo.bundle",
+      "bytes": 331098,
+      "sha256": "a168bc0dc78f82a8f48a722265a2f29243dc4995263a56cc982d1600b25c3eeb"
+    },
+    {
+      "path": "git/status_at_archive.txt",
+      "bytes": 45,
+      "sha256": "40361435f90e676a71a457955f3da0dcd25c11e4c7b5c91bbc42182d26454aee"
+    },
+    {
+      "path": "preregistration/PREREGISTRATION.md",
+      "bytes": 11656,
+      "sha256": "84fdf3116b473c6b5a6c8783ff124c48831cec77ad2dacfdcd2d9ab999e9f429"
+    },
+    {
+      "path": "preregistration/PREREGISTRATION.sha256",
+      "bytes": 65,
+      "sha256": "53931137d6f5e4333d9eb5f893710067bc6f0b1f4bb815cd8895cf04607accbc"
+    },
+    {
+      "path": "preregistration/seal.json",
+      "bytes": 1327,
+      "sha256": "dc8fb54bd6836fd3cb323592e5e974ec840516dfbce063fb03408770f15b4abf"
+    },
+    {
+      "path": "preregistration/seal_report.json",
+      "bytes": 553,
+      "sha256": "8383eea2736108a8a21637c54d2a5a96553bddb74a8c7ab57fd7beb62ebde223"
+    },
+    {
+      "path": "principles/after_correction.json",
+      "bytes": 44138,
+      "sha256": "1636f7b4ce6701b5618564c648b7d3b7a7f5bcb095d41e41178e46de71b51f46"
+    },
+    {
+      "path": "principles/before_correction/FP-001.json",
+      "bytes": 4724,
+      "sha256": "1c615930c263d0793cc7957ebc61567500171a726880209829fbd37326409e3b"
+    },
+    {
+      "path": "principles/before_correction/FP-002.json",
+      "bytes": 3716,
+      "sha256": "c60c951fb5d300785c46f34981e5131ceee02d40d2a9a027849cab1b60ea3f32"
+    },
+    {
+      "path": "principles/before_correction/FP-003.json",
+      "bytes": 3954,
+      "sha256": "847e63a751bd8a606566e39537ed07056b647158a5f0af2bbadbaac8e4353c0f"
+    },
+    {
+      "path": "principles/before_correction/FP-004.json",
+      "bytes": 3948,
+      "sha256": "f2e65a693b1291c13cbc777a7a0877fdd54d9795d43b96bf375826fa7c8b6586"
+    },
+    {
+      "path": "principles/before_correction/FP-005.json",
+      "bytes": 4313,
+      "sha256": "8cf21702d291732f6807ec0c2aac54f03ed737e17946dcf6b33f977659190b06"
+    },
+    {
+      "path": "principles/before_correction/FP-006.json",
+      "bytes": 4397,
+      "sha256": "2cda9912877fd434bd18b9448b95224ef88dacae8f1a79788cecda3d556178f7"
+    },
+    {
+      "path": "principles/before_correction/FP-007.json",
+      "bytes": 3672,
+      "sha256": "6bf75026e6ae1b447c6a0734a7de18b2a8c12d8d30de487f31a5b081d593ac68"
+    },
+    {
+      "path": "principles/before_correction/FP-008.json",
+      "bytes": 3821,
+      "sha256": "c07b50d1ed0b8bb0e051a177c4a4e909987c8d2bc6d022e5669b881ba9e780cb"
+    },
+    {
+      "path": "principles/before_correction/FP-009.json",
+      "bytes": 3652,
+      "sha256": "ce1f13136bf32719aa288fc15312f9351bcdd40690a3c580212e2290e810099b"
+    },
+    {
+      "path": "principles/before_correction/FP-010.json",
+      "bytes": 4180,
+      "sha256": "a37f3e12b3c5c679694c539f7db871d82c64763eefe465e2b40b5feb2dcd6c7f"
+    },
+    {
+      "path": "principles/correction_commit.txt",
+      "bytes": 287,
+      "sha256": "47672e49347e34c691a8dee4a0a2c68c02bd25d42bd855cbffe9138040a0bae0"
+    },
+    {
+      "path": "quality/mypy.txt",
+      "bytes": 5891,
+      "sha256": "f8023efa26db688066b9148a22372ba0953d2b0ea1d2fa56026d8a08dddebf6f"
+    },
+    {
+      "path": "quality/pytest.txt",
+      "bytes": 2742,
+      "sha256": "3583ec034abe64ecf04108e58e375475f2d8e1d81e18e6d394cda006f0a08cd6"
+    },
+    {
+      "path": "quality/pytest_inventory.txt",
+      "bytes": 13121,
+      "sha256": "824fc04a370003cf86a60b0c8a520918ace55fe9701cfc25031c2917452a7eef"
+    },
+    {
+      "path": "quality/ruff.txt",
+      "bytes": 36978,
+      "sha256": "65bf7a5d50a3a9dff094487fc7e1fac72417ba1f183d05bacd354afca9e28ef6"
+    },
+    {
+      "path": "repository/.gitignore",
+      "bytes": 294,
+      "sha256": "4c0c6f0f85b7594d6c5c3ff2627655920a8eb60ad15aaae58590447e27472bc4"
+    },
+    {
+      "path": "repository/LICENSE",
+      "bytes": 1075,
+      "sha256": "8cf6ce4651a644e86b719d2366020e82a484a4bbfc9cdff51c60eadd8116f490"
+    },
+    {
+      "path": "repository/README.md",
+      "bytes": 5689,
+      "sha256": "1a3e2ca4365edaca558cecfd03ea87c41cd6df7444e51143cb6133e389587442"
+    },
+    {
+      "path": "repository/aryabhata_frugal/__init__.py",
+      "bytes": 481,
+      "sha256": "bab81ab26b890a5ec1df70d712dba543df1f1964cc49f282858867a9e2797141"
+    },
+    {
+      "path": "repository/aryabhata_frugal/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 795,
+      "sha256": "8c988698927244493bdcfbcb0872e5e8967e417d7e093640f0f1060ddcf521f4"
+    },
+    {
+      "path": "repository/aryabhata_frugal/__pycache__/cyclic_model.cpython-311.pyc",
+      "bytes": 11784,
+      "sha256": "3b96aef7f805af9431e1fbb3fae099b9b456f2ec564c40d7ec507fa3764a3681"
+    },
+    {
+      "path": "repository/aryabhata_frugal/__pycache__/series_approx.cpython-311.pyc",
+      "bytes": 9181,
+      "sha256": "ac686ab69263cea57e9af20eb9d0952422eb69d4fb3d923243234cfe8167bafb"
+    },
+    {
+      "path": "repository/aryabhata_frugal/__pycache__/trig_approx.cpython-311.pyc",
+      "bytes": 6280,
+      "sha256": "fd32e80f0186e1544107858bbcb1fe2817859d0f4d5a5bce8fbd4bcb8bb2e924"
+    },
+    {
+      "path": "repository/aryabhata_frugal/cyclic_model.py",
+      "bytes": 6158,
+      "sha256": "658ea606916855b4e29587f0d5e4e3f57a658464dc0b0dd734ed9195c79d5597"
+    },
+    {
+      "path": "repository/aryabhata_frugal/series_approx.py",
+      "bytes": 4917,
+      "sha256": "ca6b3887ea088cb26e7043df077727cb2323c8adf49a7124236d1da40a4057a5"
+    },
+    {
+      "path": "repository/aryabhata_frugal/trig_approx.py",
+      "bytes": 3277,
+      "sha256": "6fd57b3ae2ef8da0f683f7fd0bb7dfbeb79ffc2afa0a9782be8f3e25c7658443"
+    },
+    {
+      "path": "repository/docs/ARCH_BASELINES.md",
+      "bytes": 6495,
+      "sha256": "14cb07541714c5d1dc3105a248ff56e61d9ce21269c8d8023c33a4302ada3285"
+    },
+    {
+      "path": "repository/docs/ARCH_RHSN.md",
+      "bytes": 7097,
+      "sha256": "b791f5c40bdf1486d620ee2d9c397cf1c0c66a051e3790e26974c368bcf3a986"
+    },
+    {
+      "path": "repository/docs/BENCHMARK_NR10.md",
+      "bytes": 5009,
+      "sha256": "f8a7e31aba1c1bf9327995ab79c906f7373d0b02a86c7ae78cb2f1fb133c0e0e"
+    },
+    {
+      "path": "repository/docs/DATA_MODEL.md",
+      "bytes": 13032,
+      "sha256": "293027dd00df97c61f8dfb177dbcebc250ba914bc8a2048f44e9d30b8cc2f471"
+    },
+    {
+      "path": "repository/docs/PRD.md",
+      "bytes": 7958,
+      "sha256": "ee7334add21c16ff16f68a191024710dc6f053b68c5a81330c57275935b2e309"
+    },
+    {
+      "path": "repository/docs/PREREGISTRATION.md",
+      "bytes": 11656,
+      "sha256": "84fdf3116b473c6b5a6c8783ff124c48831cec77ad2dacfdcd2d9ab999e9f429"
+    },
+    {
+      "path": "repository/docs/PRINCIPLE_SCHEMA.md",
+      "bytes": 6619,
+      "sha256": "5edad4e5cf954e49a56f783dccb382a2e68f4c088e827c785277db006e7d1922"
+    },
+    {
+      "path": "repository/docs/RESULTS.md",
+      "bytes": 575,
+      "sha256": "069beaf4b0ba04a1f0acdc0a073b8732f91221adefa4838d7f45f5f757491acf"
+    },
+    {
+      "path": "repository/docs/ROADMAP.md",
+      "bytes": 5646,
+      "sha256": "d59d0fd80eb8d3db46320dff143f0a4b4a8d2aee1ade6fcbfe83cce6d590370a"
+    },
+    {
+      "path": "repository/docs/SCIENTIFIC_PROTOCOL.md",
+      "bytes": 7617,
+      "sha256": "1e09dbea71586792dbca0060365ed4e2b3813d2b4c9e687fbb0ce42b49460df5"
+    },
+    {
+      "path": "repository/docs/STATISTICAL_ANALYSIS_PLAN.md",
+      "bytes": 6853,
+      "sha256": "9780d6a92d1d9cc792b260052d373d776b2820551e3af921f09335996e92c5d9"
+    },
+    {
+      "path": "repository/docs/SYSTEM_ARCHITECTURE.md",
+      "bytes": 7311,
+      "sha256": "fc8e3b970c803c9a6f9691b3301138724d7b9dbc1859a64a029d4eb118549964"
+    },
+    {
+      "path": "repository/foundry/__init__.py",
+      "bytes": 1003,
+      "sha256": "34e6459b4c74118dac5cacca971fdeb860b0d62c2e4f67fe0fefee91fed141d0"
+    },
+    {
+      "path": "repository/foundry/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 1179,
+      "sha256": "096b8208e0fb5946def4ad1ec08f3e4107e2f5d1f3dead164d62b7602c5c1955"
+    },
+    {
+      "path": "repository/foundry/__pycache__/cli.cpython-311.pyc",
+      "bytes": 13898,
+      "sha256": "2dc0abd4ac89560e42fbc9eb32213a2dae31152e96cd2e57c94c479232ae2675"
+    },
+    {
+      "path": "repository/foundry/archspec/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/foundry/archspec/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 165,
+      "sha256": "3e16371ebd8f811855e9da2ba223e164ec23386dd724fe0688b15696fce609ca"
+    },
+    {
+      "path": "repository/foundry/archspec/__pycache__/compiler.cpython-311.pyc",
+      "bytes": 3631,
+      "sha256": "babd32b7923519799ad4ff58a68b4ad61a0d2bbf0e0194f5244556e790ff30ab"
+    },
+    {
+      "path": "repository/foundry/archspec/__pycache__/estimator.cpython-311.pyc",
+      "bytes": 11237,
+      "sha256": "3a560cca6aff86c88261e4cbd6e8f754fb81717b29d2190714d07f0c6d4f3f65"
+    },
+    {
+      "path": "repository/foundry/archspec/__pycache__/library.cpython-311.pyc",
+      "bytes": 16957,
+      "sha256": "4cd63456f84d99bd7b856c7020bafbe174d638795bbef7b0d3ffde57c5dca78d"
+    },
+    {
+      "path": "repository/foundry/archspec/__pycache__/spec.cpython-311.pyc",
+      "bytes": 14694,
+      "sha256": "436b60cf5e30d7721b106cc4ffb86e0ef390a6564b5e6f7f6ee1c6b5e26d1b1d"
+    },
+    {
+      "path": "repository/foundry/archspec/compiler.py",
+      "bytes": 2249,
+      "sha256": "756edf1838f119501d2838c56b7a172eceff5059aa4a00a2f346014b5f9f0092"
+    },
+    {
+      "path": "repository/foundry/archspec/estimator.py",
+      "bytes": 7161,
+      "sha256": "8ab431e97816574ed8b748064adfdc3ca8142ad795eafd9fe7e6952d7e862e5a"
+    },
+    {
+      "path": "repository/foundry/archspec/library.py",
+      "bytes": 14783,
+      "sha256": "b9a6dc14e4c664b67b2516f2760627fe4184c7bb4011845fb1251e0015c81070"
+    },
+    {
+      "path": "repository/foundry/archspec/spec.py",
+      "bytes": 10092,
+      "sha256": "d6428ee5a5938bd0ccebbdc2b365c415b63961d0305c2c2d82912528b686b26f"
+    },
+    {
+      "path": "repository/foundry/benchmarks/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/foundry/benchmarks/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 167,
+      "sha256": "acc2a0a183dfbf270cdc91d46875ae2cdb21d5a6873d28d328ed967aea359da4"
+    },
+    {
+      "path": "repository/foundry/benchmarks/__pycache__/base.cpython-311.pyc",
+      "bytes": 8507,
+      "sha256": "4c41460498fdb8506561fde56c112885162b6da346ca6a520eeab7369537bbf1"
+    },
+    {
+      "path": "repository/foundry/benchmarks/__pycache__/nested_reduction.cpython-311.pyc",
+      "bytes": 11345,
+      "sha256": "861f6fcb8e44026a58c45241972a0afd8f0661308428f245beeff9c805ba9dc5"
+    },
+    {
+      "path": "repository/foundry/benchmarks/__pycache__/path_planning.cpython-311.pyc",
+      "bytes": 15293,
+      "sha256": "5d81babe09c22ce5448e274ef91b03d1cee19086b589c2dae94096e93c2b36ba"
+    },
+    {
+      "path": "repository/foundry/benchmarks/base.py",
+      "bytes": 5278,
+      "sha256": "16c4801bbd319dc95daa735adbba4d1b4229e059736567c983212f8ea94d420b"
+    },
+    {
+      "path": "repository/foundry/benchmarks/nested_reduction.py",
+      "bytes": 7960,
+      "sha256": "a7945c78e23c82940db2cd82407c4d3653c749c143f9a5087318254deb65280c"
+    },
+    {
+      "path": "repository/foundry/benchmarks/path_planning.py",
+      "bytes": 10156,
+      "sha256": "884fab86c32da2613fd08161e53ad73a4bd5ab34e78974baf4dc76f6cb2f8553"
+    },
+    {
+      "path": "repository/foundry/cli.py",
+      "bytes": 7278,
+      "sha256": "3b047f04f2b2a1698a4e8822fb307a73c131e0e8a71287897c72d9522ede3433"
+    },
+    {
+      "path": "repository/foundry/experiments/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/foundry/experiments/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 168,
+      "sha256": "3d62f6f477b308c95bf9e5a1f69ef7051ec9dba76d15b61b7b53f8a7448db5c0"
+    },
+    {
+      "path": "repository/foundry/experiments/__pycache__/analyse.cpython-311.pyc",
+      "bytes": 26328,
+      "sha256": "c97e3e270b5cfa9c691bcdb6a60cde7bebcaa6557138d32abb4de985b90bdadd"
+    },
+    {
+      "path": "repository/foundry/experiments/__pycache__/report.cpython-311.pyc",
+      "bytes": 26153,
+      "sha256": "a5d9b0111a1a60eca56943a419668cbfe21423ee7adc86e17e607f95a3779beb"
+    },
+    {
+      "path": "repository/foundry/experiments/__pycache__/runner.cpython-311.pyc",
+      "bytes": 20836,
+      "sha256": "d3107f241cdcc222a8e3f66499f83abfeb7aba5b41bf31c7eca381b947d37394"
+    },
+    {
+      "path": "repository/foundry/experiments/__pycache__/study.cpython-311.pyc",
+      "bytes": 19485,
+      "sha256": "f2c223e8de2caced212791ad62988f900b91d2008250f7c222543c4277e1c8f6"
+    },
+    {
+      "path": "repository/foundry/experiments/analyse.py",
+      "bytes": 17993,
+      "sha256": "f7edd0ea5e6db4e3e4a1975530222b0d81abf8c40e7b081103fe0526daca6dae"
+    },
+    {
+      "path": "repository/foundry/experiments/report.py",
+      "bytes": 14829,
+      "sha256": "5dcdf950790cba9c415f396c4df1a70ee6571b615175ad0d5cb7f51af47490a6"
+    },
+    {
+      "path": "repository/foundry/experiments/runner.py",
+      "bytes": 13029,
+      "sha256": "419b4c1fd840bc58701e66149ca3c2178e7752573752a933ec14b72c83f9c4d1"
+    },
+    {
+      "path": "repository/foundry/experiments/study.py",
+      "bytes": 12108,
+      "sha256": "038dcd8cdcd74f625c7d0baae29da6c00ca9c3e79b04dc1c6741fc5316c17745"
+    },
+    {
+      "path": "repository/foundry/models/__init__.py",
+      "bytes": 529,
+      "sha256": "e074d4519857072533fe8913a901739edc9a8ec330419699e1232e1db7f8ad93"
+    },
+    {
+      "path": "repository/foundry/models/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 747,
+      "sha256": "7c09fca4365ec8e884f5ec41997aea75af55b77faa0aaa3c862a3527353a7bfc"
+    },
+    {
+      "path": "repository/foundry/models/__pycache__/baselines.cpython-311.pyc",
+      "bytes": 21898,
+      "sha256": "6bf1ee10e77e292999c6a17df204135a715468119d3b4992642ec6c910023ef6"
+    },
+    {
+      "path": "repository/foundry/models/__pycache__/builders.cpython-311.pyc",
+      "bytes": 2830,
+      "sha256": "baf6319ce43be3e3e28bcf50585819f032809cff0aae4d60159ca3ba8c049c6d"
+    },
+    {
+      "path": "repository/foundry/models/__pycache__/common.cpython-311.pyc",
+      "bytes": 14491,
+      "sha256": "cc0c55014cbc18de032cad022f0c9137c8d918d3cbe8a785a437802bf643d82f"
+    },
+    {
+      "path": "repository/foundry/models/__pycache__/rhsn.cpython-311.pyc",
+      "bytes": 21352,
+      "sha256": "953c65339a2851719627a80713512e2d6600ccad932501a71745efe8ae107113"
+    },
+    {
+      "path": "repository/foundry/models/baselines.py",
+      "bytes": 10849,
+      "sha256": "b9e86e16cff892157cfed82e50b3e87245b929e5f97feba1eae9663bc94152fb"
+    },
+    {
+      "path": "repository/foundry/models/builders.py",
+      "bytes": 1653,
+      "sha256": "a5284573d44a8ebe1833c6aedcf04617f7572829d4bae6c659373c29cdcf3a9e"
+    },
+    {
+      "path": "repository/foundry/models/common.py",
+      "bytes": 7446,
+      "sha256": "030f2c442d69054e0117df9d196d4483a8f94d369156ea676f6e6c539e090961"
+    },
+    {
+      "path": "repository/foundry/models/rhsn.py",
+      "bytes": 15583,
+      "sha256": "0143c693b923514aa9523a98b5b5348b8902d5ea2d51fb89f3096f9c00bca19a"
+    },
+    {
+      "path": "repository/foundry/principles/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/foundry/principles/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 167,
+      "sha256": "4ba596bfc4abee8ab1ae92990b476fadda79a39b55cbcde2c91e3072e8cc640b"
+    },
+    {
+      "path": "repository/foundry/principles/__pycache__/registry.cpython-311.pyc",
+      "bytes": 19878,
+      "sha256": "b7b2b26184e1ca93b80386a791d5e9e21846460e8ed22bca969182778766f391"
+    },
+    {
+      "path": "repository/foundry/principles/__pycache__/schema.cpython-311.pyc",
+      "bytes": 24048,
+      "sha256": "64bade8dd600d9faecdb1df4d28880391c35968a26bdda1898a7848c68e4a386"
+    },
+    {
+      "path": "repository/foundry/principles/__pycache__/seed_library.cpython-311.pyc",
+      "bytes": 42189,
+      "sha256": "ea8ead5730fe9fe1de61d7e284df2c44c75cb15c83245cd7008f915cef39ae85"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-001.json",
+      "bytes": 4944,
+      "sha256": "c11e27a3c94f11baf837089b83eeeb93727563c6c03b6bbcd4d96c483288cb9d"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-002.json",
+      "bytes": 3936,
+      "sha256": "2afe4ea655d82efc32299d99633c8d642ae5e06d5e3a216173cf2d28ba8fc570"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-003.json",
+      "bytes": 4174,
+      "sha256": "ca62b0314c57e1d597765766184828267c5f065e261fcf737513f4e7b168d6f3"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-004.json",
+      "bytes": 4168,
+      "sha256": "59d057300a195be03057787c7475e5ab64bda8db5f0f42d484a8f2b0290823f8"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-005.json",
+      "bytes": 4570,
+      "sha256": "dbdbc4d918485d25590da868ca5549210ec88f6e52a7c1d5afabd16533995109"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-006.json",
+      "bytes": 4705,
+      "sha256": "987e88597d10ce50fb85d1ea6f95dcdb868cfbb4cd2d1d12a16f5463dc2e7561"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-007.json",
+      "bytes": 3892,
+      "sha256": "b1b563a52001f785dbce7257371cac4eef07372a3282687b6ee470c4305a144a"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-008.json",
+      "bytes": 4041,
+      "sha256": "e352398848b76f6b88873101085a34bb53a8c6ae35ae20660b56015b05cb9a3d"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-009.json",
+      "bytes": 3872,
+      "sha256": "226c7c427692d5b4f76c898d31d3ffaef600242e492d98b2cdaa760eed7a3a46"
+    },
+    {
+      "path": "repository/foundry/principles/library/FP-010.json",
+      "bytes": 4400,
+      "sha256": "c274f574caee3fa8a01efe6336f6914c345ce47bf240459bc1204644f5f53a3d"
+    },
+    {
+      "path": "repository/foundry/principles/registry.py",
+      "bytes": 11390,
+      "sha256": "d1d1335ed8eb300482f60ad046034633d11926724efebea238e948d2c663e0b4"
+    },
+    {
+      "path": "repository/foundry/principles/schema.py",
+      "bytes": 19537,
+      "sha256": "c004d519eb4b5a000a64f43f976e119f4f510a82521b4d1731d0559c8d5d8eca"
+    },
+    {
+      "path": "repository/foundry/principles/seal.json",
+      "bytes": 1327,
+      "sha256": "dc8fb54bd6836fd3cb323592e5e974ec840516dfbce063fb03408770f15b4abf"
+    },
+    {
+      "path": "repository/foundry/principles/seed_library.py",
+      "bytes": 53045,
+      "sha256": "76205eaa5614f322058f889f3a91a0813650b81a9c7a1eb6cab0cc037e448d31"
+    },
+    {
+      "path": "repository/foundry/repro/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/foundry/repro/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 162,
+      "sha256": "94484f5cbae687a33d6f275a06b0e3635e285e1c2228488f5ac7eddfbcdd8aa5"
+    },
+    {
+      "path": "repository/foundry/repro/__pycache__/package.cpython-311.pyc",
+      "bytes": 14805,
+      "sha256": "413972039fd3af115b4519067bf28f569b6071b316dda75ca0f1b59eb5539793"
+    },
+    {
+      "path": "repository/foundry/repro/package.py",
+      "bytes": 9075,
+      "sha256": "e2e4f790f8509eb2726a8c060552f9f204893a1027bbd94fac2b46d093dc6a1e"
+    },
+    {
+      "path": "repository/foundry/stats/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/foundry/stats/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 162,
+      "sha256": "3a747c818f88bcad293f9282ee74a1309a320b69faec6bf342790897de3acfee"
+    },
+    {
+      "path": "repository/foundry/stats/__pycache__/analysis.cpython-311.pyc",
+      "bytes": 20434,
+      "sha256": "db02582a41bde5c334dcf8a51cad08e10315463098567c32ec9eb8a0fea6abb3"
+    },
+    {
+      "path": "repository/foundry/stats/analysis.py",
+      "bytes": 11902,
+      "sha256": "3157b9754fd921c6bf28c406dca1c82aa605f576546b14a2fabd336fa666dfc1"
+    },
+    {
+      "path": "repository/pyproject.toml",
+      "bytes": 1616,
+      "sha256": "5dcfa376bdda757416f6183c3812ac5ebfabad2d6d44b7634d4b986ca0b1195c"
+    },
+    {
+      "path": "repository/scripts/archive_faf_2026_01.py",
+      "bytes": 14965,
+      "sha256": "a050dc70b7428966904481d6585a2de47c18f9ffabee9c082962a04a052d3d77"
+    },
+    {
+      "path": "repository/scripts/export_runs.py",
+      "bytes": 4918,
+      "sha256": "c22c8edb80ecbb5b7f8469ce87582557a8ffa46e35f7a454582ee79e16be0a29"
+    },
+    {
+      "path": "repository/scripts/run_stages.sh",
+      "bytes": 3117,
+      "sha256": "824c151c43986404ba1d38675158721c35fab5444a20f1b25de697f049364c50"
+    },
+    {
+      "path": "repository/scripts/status_report.py",
+      "bytes": 3565,
+      "sha256": "5d35a67d2affe7434180c2e74d28e00b98f2ed89cc19a508b2a372bc8d8ad53f"
+    },
+    {
+      "path": "repository/tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository/tests/__pycache__/__init__.cpython-311.pyc",
+      "bytes": 154,
+      "sha256": "a1336ff0ae9616f8d08454c42b57ccd7f02c6a1fd2ff4d41555a1dd99709d8f7"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_cyclic_model.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 43078,
+      "sha256": "d80fbb46b6973853c1a495d785a855919094841a11221930d75d00b6bb6f10ab"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_foundry_analysis.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 27902,
+      "sha256": "8f7725490e111a090291cd184b20fbd8f30569f0916981bd7f0fc395df99ec6e"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_foundry_benchmarks.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 41962,
+      "sha256": "582d2088807fa33afeb64b828616f4ec1f5eeb148a24e059a73774b8ff158433"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_foundry_models.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 55584,
+      "sha256": "7fe7cc14d85a2e4b21c72829cd0ae3c787984b5aa7db2830d503e009a371337f"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_foundry_principles.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 43054,
+      "sha256": "5265c98dc914e524ca770db25547812478a1089cb04eaa90b280026fe96a2769"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_foundry_stats.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 50792,
+      "sha256": "47507657ac5626151dc67d9b9829751c9a239cd03a05ff18fd9a412fb98b9b0a"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_series_approx.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 61151,
+      "sha256": "a268efa9baac6b94fd7b06c7e3b74ece95e3c5f3a690f88ad432a2981c561dca"
+    },
+    {
+      "path": "repository/tests/__pycache__/test_trig_approx.cpython-311-pytest-9.1.1.pyc",
+      "bytes": 40442,
+      "sha256": "373f0bbc804e22851587394e26eba9b2f98fb6a27545e90feadd600e4856a7f6"
+    },
+    {
+      "path": "repository/tests/test_cyclic_model.py",
+      "bytes": 4763,
+      "sha256": "71a327f18c8aad92cf8b0538eeaa65189465aae6594f376da6e50887d94e542b"
+    },
+    {
+      "path": "repository/tests/test_foundry_analysis.py",
+      "bytes": 7431,
+      "sha256": "8967e40f982022b0b945793631c577f24ea9b239a0eb8e4c8bd3efa891070122"
+    },
+    {
+      "path": "repository/tests/test_foundry_benchmarks.py",
+      "bytes": 8471,
+      "sha256": "64132891a0ebcf25ddf841fb218aff30cfe28aab1d84d08144f70272f7516951"
+    },
+    {
+      "path": "repository/tests/test_foundry_models.py",
+      "bytes": 10949,
+      "sha256": "83a57047bd74deb6edf2911e4778b76e53c25f2953b25402cd9d0830dc544120"
+    },
+    {
+      "path": "repository/tests/test_foundry_principles.py",
+      "bytes": 10148,
+      "sha256": "bfe88ce2118b9b9e5304767c116497162901153a002895e473bf8ea69dd505fb"
+    },
+    {
+      "path": "repository/tests/test_foundry_stats.py",
+      "bytes": 8234,
+      "sha256": "39afe72598d9f7e14b78ac0a68b60f85d2c71fdbf071ca96127465b4e7ccbd94"
+    },
+    {
+      "path": "repository/tests/test_series_approx.py",
+      "bytes": 5734,
+      "sha256": "1d325780646d0252f8cb03d2d2375f9f946a24cef8527b34cc21e400b60e0dfa"
+    },
+    {
+      "path": "repository/tests/test_trig_approx.py",
+      "bytes": 2810,
+      "sha256": "5ca6e39b4b6b247b9366f675820984b64c1e38fa3f3da2db92cad39029445fea"
+    },
+    {
+      "path": "runs/all_runs.csv",
+      "bytes": 41064,
+      "sha256": "9a6358bfa77c2dcfea32aede5d0f4ae4e03f9866f7288b5adfb4633afd9b68b7"
+    },
+    {
+      "path": "runs/all_runs.jsonl",
+      "bytes": 108501,
+      "sha256": "8954d561588b58c8937636c4d89e266092c450af8dedb1e781768e3acef81c52"
+    },
+    {
+      "path": "runs/analysis.json",
+      "bytes": 18492,
+      "sha256": "f81f38769f0067df6362fdfca19aaf98c82c48c9d4cb25fd3400a69672607ba3"
+    },
+    {
+      "path": "runs/dataset_split_hashes.json",
+      "bytes": 883,
+      "sha256": "997d999fce6e2a4123e33cb0423e02a57e2008d238c71820464151cf490efaa0"
+    },
+    {
+      "path": "runs/field_availability.json",
+      "bytes": 2062,
+      "sha256": "653693d814f54f649e290ae8f69a628ce20363ad2c484e9f454a43385c46882e"
+    },
+    {
+      "path": "runs/main_0.jsonl",
+      "bytes": 3047,
+      "sha256": "6ba91487ab51e6df6a7774425aa56ae837f72f1ea718350bb0af7fc7b7ad6a4c"
+    },
+    {
+      "path": "runs/main_0_items.npz",
+      "bytes": 5773,
+      "sha256": "6fae1e075caeeb1492fe49c540e85e580da69718128412563b49d10a713558b5"
+    },
+    {
+      "path": "runs/main_1.jsonl",
+      "bytes": 3133,
+      "sha256": "e867ff13a968eadd1786ba4a6c66d36cdcc0556a3ca2cb17a2805d8b21c58ead"
+    },
+    {
+      "path": "runs/main_1_items.npz",
+      "bytes": 5818,
+      "sha256": "29e2c9da39f48141e5d31fe8d78a40a0259873274d7e4b84236843253b79c503"
+    },
+    {
+      "path": "runs/main_2.jsonl",
+      "bytes": 3140,
+      "sha256": "322fc360a9401a6db637a7d488b0ac029338db66f100547bb93c38db178b7f23"
+    },
+    {
+      "path": "runs/main_2_items.npz",
+      "bytes": 5781,
+      "sha256": "caee5da080039700e8a1919088120c52c7b498341870e9b09585ddc49e971ad1"
+    },
+    {
+      "path": "runs/main_3.jsonl",
+      "bytes": 3109,
+      "sha256": "fdb8b1ad548b252995a17884c33372c64695700b04d317f9c9782a73f752e94b"
+    },
+    {
+      "path": "runs/main_3_items.npz",
+      "bytes": 5817,
+      "sha256": "8bf34cd19269abfa2b7245c2401d4168e00bcd78bbfbae8b1944b1927a077bba"
+    },
+    {
+      "path": "runs/principle_records_full.json",
+      "bytes": 42638,
+      "sha256": "134f01caabf9e832a0d4e096ccaa80929a37416edbd7dbcf9318e09ef45c83a0"
+    },
+    {
+      "path": "runs/status_report.json",
+      "bytes": 1284,
+      "sha256": "974ea0bb354cacc70fceb66fe5f7ce499ef2cdb0f50779b916031c1271c2bf4e"
+    },
+    {
+      "path": "runs/tune_0.jsonl",
+      "bytes": 37522,
+      "sha256": "01864ff5faaf652f21c71ac985a156ea4296c8a0b8e817414f39b887cb66ebc6"
+    },
+    {
+      "path": "runs/tune_0_items.npz",
+      "bytes": 70876,
+      "sha256": "729977318c928ed71aa396f9afb23370c0806ca6d15524e37705073c43928606"
+    },
+    {
+      "path": "runs/tune_1.jsonl",
+      "bytes": 34150,
+      "sha256": "0550ee390d33c3f7588f46b42bfea82433469f948ed74f935b20da4d044e007b"
+    },
+    {
+      "path": "runs/tune_1_items.npz",
+      "bytes": 65068,
+      "sha256": "aa55eb6d75b25376fdc74031720172111719441fa72aacbc7309c290e070b2f0"
+    },
+    {
+      "path": "runs/tune_2.jsonl",
+      "bytes": 34285,
+      "sha256": "69d79d620d773c1dc0b3f7d4346249fc10d9e91700fc282334b14f921cd164c1"
+    },
+    {
+      "path": "runs/tune_2_items.npz",
+      "bytes": 64936,
+      "sha256": "bd214ce90eda7a0cefc405366c3fcfd11499bad6b8a9a74a71bdcee9423fc4c3"
+    },
+    {
+      "path": "runs/tune_3.jsonl",
+      "bytes": 34149,
+      "sha256": "9763617fbba78949da6bb235421e624229c00cff1b820dec9cf0395f2b6fb9c4"
+    },
+    {
+      "path": "runs/tune_3_items.npz",
+      "bytes": 65279,
+      "sha256": "3403d823e68b8a7ea52d3119926df4cb28d2b378363d2b675ad81d5be0651bea"
+    }
+  ],
+  "n_files": 167
+}

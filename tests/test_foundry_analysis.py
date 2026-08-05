@@ -111,7 +111,7 @@ class TestAnalysisDriver:
         assert "replicated_across_families" in v["failed"]
 
     def test_divergent_runs_are_reported_and_excluded(self, tmp_path):
-        recs = _study(tmp_path, winner=None)
+        _study(tmp_path, winner=None)
         _write(tmp_path, [_record("rhsn", 90 + i, 0.0, diverged=True)
                           for i in range(3)], tag="main_1")
         out = analyse(tmp_path, tmp_path / "analysis.json")

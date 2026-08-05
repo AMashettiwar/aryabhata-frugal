@@ -1,5 +1,10 @@
 """Tests for EpicyclicForecaster — 40 tests."""
-import json, numpy as np, pytest, tempfile, os
+import os
+import tempfile
+
+import numpy as np
+import pytest
+
 from aryabhata_frugal.cyclic_model import EpicyclicForecaster
 
 RNG = np.random.default_rng(0)

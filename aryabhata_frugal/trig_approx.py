@@ -1,5 +1,6 @@
 """Vectorized sine/cosine via Aryabhata's 24-point jya table (499 CE)."""
 from __future__ import annotations
+
 __all__ = ["AryabhataSine"]
 import numpy as np
 from numpy.typing import ArrayLike, NDArray

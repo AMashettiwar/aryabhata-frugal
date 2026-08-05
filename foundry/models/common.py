@@ -16,19 +16,17 @@ Conventions fixed across the suite:
 from __future__ import annotations
 
 __all__ = [
-    "ModelOutput",
-    "masked_mean",
+    "Embedder",
     "FeedForward",
+    "ModelOutput",
+    "Readout",
     "SelfAttention",
     "TransformerBlock",
-    "Embedder",
-    "Readout",
     "init_weights",
+    "masked_mean",
 ]
 
-import math
 from dataclasses import dataclass
-from typing import Optional
 
 import torch
 import torch.nn as nn
@@ -48,17 +46,17 @@ class ModelOutput:
     ponder_cost: torch.Tensor
     consistency_loss: torch.Tensor
     expected_depth: torch.Tensor
-    halting_trace: Optional[torch.Tensor] = None
+    halting_trace: torch.Tensor | None = None
 
     @staticmethod
-    def plain(logits: torch.Tensor, depth: float) -> "ModelOutput":
+    def plain(logits: torch.Tensor, depth: float) -> ModelOutput:
         z = torch.zeros((), device=logits.device)
         return ModelOutput(
             logits=logits, ponder_cost=z, consistency_loss=z,
             expected_depth=torch.tensor(float(depth), device=logits.device))
 
 
-def masked_mean(x: torch.Tensor, mask: Optional[torch.Tensor],
+def masked_mean(x: torch.Tensor, mask: torch.Tensor | None,
                 dim: int = 1) -> torch.Tensor:
     """Mean over ``dim`` ignoring masked-out positions.
 
@@ -104,8 +102,8 @@ class SelfAttention(nn.Module):
         self.proj = nn.Linear(d, d)
         self.dropout = dropout
 
-    def forward(self, x: torch.Tensor, key_padding_mask: Optional[torch.Tensor] = None,
-                extra: Optional[torch.Tensor] = None) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, key_padding_mask: torch.Tensor | None = None,
+                extra: torch.Tensor | None = None) -> torch.Tensor:
         B, N, D = x.shape
         if extra is not None:
             full = torch.cat([x, extra], dim=1)
@@ -143,8 +141,8 @@ class TransformerBlock(nn.Module):
         self.drop = nn.Dropout(dropout)
 
     def forward(self, x: torch.Tensor,
-                key_padding_mask: Optional[torch.Tensor] = None,
-                extra: Optional[torch.Tensor] = None) -> torch.Tensor:
+                key_padding_mask: torch.Tensor | None = None,
+                extra: torch.Tensor | None = None) -> torch.Tensor:
         x = x + self.drop(self.attn(self.n1(x), key_padding_mask, extra))
         return x + self.drop(self.ff(self.n2(x)))
 
@@ -180,7 +178,7 @@ class Readout(nn.Module):
         self.head = nn.Linear(d * (2 if use_summary else 1), n_classes)
 
     def forward(self, x: torch.Tensor,
-                summary: Optional[torch.Tensor] = None) -> torch.Tensor:
+                summary: torch.Tensor | None = None) -> torch.Tensor:
         h = x[:, 0]
         if self.use_summary:
             if summary is None:

@@ -18,9 +18,9 @@ extra compute is therefore tested against the pair: a real effect must beat both
 """
 from __future__ import annotations
 
-__all__ = ["BASE_CONFIG", "rhsn_spec", "build_study_specs", "principle_sweep_specs"]
+__all__ = ["BASE_CONFIG", "build_study_specs", "principle_sweep_specs", "rhsn_spec"]
 
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 import torch
 
@@ -32,18 +32,17 @@ from foundry.archspec.estimator import (
     measure_flops,
 )
 from foundry.archspec.spec import (
+    LOGITS,
+    SEQUENCE,
+    TOKENS,
     ArchRole,
     ArchSpec,
     ComponentSpec,
-    LOGITS,
-    SEQUENCE,
-    ShapeSignature,
-    TOKENS,
 )
 
 #: Shared across every architecture in the study. Chosen before any results were
 #: seen, sized so that a full seeded sweep fits the declared compute budget.
-BASE_CONFIG: Dict[str, Any] = {
+BASE_CONFIG: dict[str, Any] = {
     "d_model": 64,
     "n_heads": 4,
     "n_steps": 4,          # applied refinement steps for the proposal
@@ -72,7 +71,7 @@ _RHSN_COMPONENTS = [
 def rhsn_spec(name: str, role: ArchRole, *, description: str = "",
               controls_for: str | None = None,
               removes_principle: str | None = None,
-              principle_ids: List[str] | None = None,
+              principle_ids: list[str] | None = None,
               **hparams: Any) -> ArchSpec:
     """Build an RHSN-family spec. All variants differ only in ``hparams``."""
     dims = {"d_model": BASE_CONFIG["d_model"], "n_heads": BASE_CONFIG["n_heads"],
@@ -96,7 +95,7 @@ def rhsn_spec(name: str, role: ArchRole, *, description: str = "",
 def _baseline(name: str, kind: str, role: ArchRole, description: str,
               controls_for: str | None = None, **dims: Any) -> ArchSpec:
     d = {"d_model": BASE_CONFIG["d_model"], "ff_mult": BASE_CONFIG["ff_mult"]}
-    hp: Dict[str, Any] = {}
+    hp: dict[str, Any] = {}
     for k, v in dims.items():
         (d if isinstance(v, int) and not isinstance(v, bool) else hp)[k] = v
     return ArchSpec(name=name, kind=kind, role=role, dims=d, hparams=hp,
@@ -120,7 +119,7 @@ def _train_flops(model: Any, x: torch.Tensor) -> int:
 
 
 def build_study_specs(task: Any, batch_size: int = 32
-                      ) -> Tuple[Dict[str, ArchSpec], Dict[str, Any]]:
+                      ) -> tuple[dict[str, ArchSpec], dict[str, Any]]:
     """Build the full preregistered spec set for ``task``, with budgets matched.
 
     Returns ``(specs, report)``. The report records every budget search — its
@@ -144,7 +143,7 @@ def build_study_specs(task: Any, batch_size: int = 32
 
     heads = BASE_CONFIG["n_heads"]
     n_applied = BASE_CONFIG["n_steps"]
-    matches: Dict[str, MatchResult] = {}
+    matches: dict[str, MatchResult] = {}
 
     def search(label: str, build_probe, measure, target: int) -> int:
         """Search a width for one baseline and record the trace."""
@@ -160,7 +159,8 @@ def build_study_specs(task: Any, batch_size: int = 32
         return _baseline("probe", "transformer", ArchRole.BASELINE, "",
                          n_layers=n_applied, n_heads=heads, d_model=width, **extra)
 
-    flops_of = lambda m: _train_flops(m, x)
+    def flops_of(m):
+        return _train_flops(m, x)
 
     tf_param_w = search("transformer_param_matched", tf_probe,
                         count_parameters, target_params)
@@ -190,7 +190,7 @@ def build_study_specs(task: Any, batch_size: int = 32
                             consistency_weight=0.0, d_model=w),
         count_parameters, target_params)
 
-    specs: Dict[str, ArchSpec] = {"rhsn": proposal}
+    specs: dict[str, ArchSpec] = {"rhsn": proposal}
 
     # --- required baselines -------------------------------------------
     specs["transformer_param_matched"] = _baseline(
@@ -301,7 +301,7 @@ def build_study_specs(task: Any, batch_size: int = 32
     return specs, report
 
 
-def principle_sweep_specs(values: List[int] | None = None) -> Dict[str, ArchSpec]:
+def principle_sweep_specs(values: list[int] | None = None) -> dict[str, ArchSpec]:
     """Vary the strength of the recursion principle: number of applied steps.
 
     The principle predicts that out-of-distribution depth accuracy improves
@@ -310,7 +310,7 @@ def principle_sweep_specs(values: List[int] | None = None) -> Dict[str, ArchSpec
     being what produces any observed gain.
     """
     values = values or [1, 2, 3, 4, 6, 8]
-    out: Dict[str, ArchSpec] = {}
+    out: dict[str, ArchSpec] = {}
     for t in values:
         out[f"rhsn_T{t}"] = rhsn_spec(
             f"rhsn_T{t}", ArchRole.PROPOSAL,

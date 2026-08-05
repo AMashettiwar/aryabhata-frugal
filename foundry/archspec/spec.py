@@ -24,17 +24,18 @@ from __future__ import annotations
 
 __all__ = [
     "ArchRole",
-    "ShapeSignature",
-    "ComponentSpec",
     "ArchSpec",
+    "ComponentSpec",
+    "ShapeSignature",
     "SpecValidationError",
 ]
 
 import hashlib
 import json
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 
 class SpecValidationError(ValueError):
@@ -66,12 +67,12 @@ class ShapeSignature:
     expects per-token state" without instantiating anything.
     """
 
-    dims: Tuple[str, ...]
+    dims: tuple[str, ...]
 
     def __str__(self) -> str:  # pragma: no cover - display only
         return "[" + ", ".join(self.dims) + "]"
 
-    def matches(self, other: "ShapeSignature") -> bool:
+    def matches(self, other: ShapeSignature) -> bool:
         return self.dims == other.dims
 
 
@@ -89,15 +90,15 @@ class ComponentSpec:
     name: str
     inputs: ShapeSignature
     outputs: ShapeSignature
-    config: Dict[str, Any] = field(default_factory=dict)
+    config: dict[str, Any] = field(default_factory=dict)
     #: Principles this component claims to realise. Empty for neutral plumbing.
-    principle_ids: Tuple[str, ...] = ()
+    principle_ids: tuple[str, ...] = ()
     #: Set when the component is the *carrier* of a principle, i.e. the thing an
     #: ablation would remove. Used by the attribution runner to check that every
     #: claimed principle has something to ablate.
     is_principle_carrier: bool = False
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["inputs"] = list(self.inputs.dims)
         d["outputs"] = list(self.outputs.dims)
@@ -105,7 +106,7 @@ class ComponentSpec:
         return d
 
     @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "ComponentSpec":
+    def from_dict(cls, d: dict[str, Any]) -> ComponentSpec:
         return cls(
             kind=d["kind"], name=d["name"],
             inputs=ShapeSignature(tuple(d["inputs"])),
@@ -123,22 +124,22 @@ class ArchSpec:
     name: str
     kind: str                       # key into the builder registry
     role: ArchRole
-    dims: Dict[str, int]            # d_model, n_heads, n_layers, ... (integers)
+    dims: dict[str, int]            # d_model, n_heads, n_layers, ... (integers)
     #: Non-integer configuration (floats, strings, bools). Kept separate from
     #: ``dims`` because ``dims`` is what the budget matcher searches over, and a
     #: search knob has to be an ordered integer.
-    hparams: Dict[str, Any] = field(default_factory=dict)
-    components: List[ComponentSpec] = field(default_factory=list)
-    principle_ids: List[str] = field(default_factory=list)
+    hparams: dict[str, Any] = field(default_factory=dict)
+    components: list[ComponentSpec] = field(default_factory=list)
+    principle_ids: list[str] = field(default_factory=list)
     #: Name of the spec this one is a control or ablation *of*.
-    controls_for: Optional[str] = None
+    controls_for: str | None = None
     #: For ablations: which principle this variant removes.
-    removes_principle: Optional[str] = None
+    removes_principle: str | None = None
     description: str = ""
     spec_version: str = "1.0.0"
 
     # ------------------------------------------------------------------
-    def validate(self, known_principles: Optional[Sequence[str]] = None) -> None:
+    def validate(self, known_principles: Sequence[str] | None = None) -> None:
         if not self.name.strip():
             raise SpecValidationError("spec.name is required")
         if not self.kind.strip():
@@ -159,12 +160,13 @@ class ArchSpec:
                 raise SpecValidationError(
                     f"{self.name}: references unregistered principles {unknown}")
 
-        if self.role in (ArchRole.ABLATION, ArchRole.COMPUTE_MATCHED_CONTROL,
-                         ArchRole.RANDOM_STRUCTURE_CONTROL, ArchRole.LESION_CONTROL):
-            if not self.controls_for:
-                raise SpecValidationError(
-                    f"{self.name}: role {self.role.value} requires controls_for, "
-                    f"naming the proposal it is a control for")
+        needs_target = self.role in (
+            ArchRole.ABLATION, ArchRole.COMPUTE_MATCHED_CONTROL,
+            ArchRole.RANDOM_STRUCTURE_CONTROL, ArchRole.LESION_CONTROL)
+        if needs_target and not self.controls_for:
+            raise SpecValidationError(
+                f"{self.name}: role {self.role.value} requires controls_for, "
+                f"naming the proposal it is a control for")
         if self.role is ArchRole.ABLATION and not self.removes_principle:
             raise SpecValidationError(
                 f"{self.name}: an ablation must name the principle it removes")
@@ -193,11 +195,11 @@ class ArchSpec:
                     f"{b.name} expects {b.inputs}")
 
     # ------------------------------------------------------------------
-    def carriers_of(self, principle_id: str) -> List[ComponentSpec]:
+    def carriers_of(self, principle_id: str) -> list[ComponentSpec]:
         return [c for c in self.components
                 if principle_id in c.principle_ids and c.is_principle_carrier]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "kind": self.kind,
@@ -213,7 +215,7 @@ class ArchSpec:
         }
 
     @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "ArchSpec":
+    def from_dict(cls, d: dict[str, Any]) -> ArchSpec:
         return cls(
             name=d["name"], kind=d["kind"], role=ArchRole(d["role"]),
             dims=dict(d["dims"]),
@@ -230,7 +232,7 @@ class ArchSpec:
         return hashlib.sha256(
             json.dumps(self.to_dict(), sort_keys=True).encode()).hexdigest()[:16]
 
-    def with_dims(self, **overrides: int) -> "ArchSpec":
+    def with_dims(self, **overrides: int) -> ArchSpec:
         """Return a copy with modified dims — used by the baseline matcher."""
         d = ArchSpec.from_dict(self.to_dict())
         d.dims.update(overrides)

@@ -11,13 +11,13 @@ same kinds and the rest of the platform would be unchanged.
 """
 from __future__ import annotations
 
-__all__ = ["register_arch", "compile_spec", "available_kinds", "BuilderNotFound"]
+__all__ = ["BuilderNotFound", "available_kinds", "compile_spec", "register_arch"]
 
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable
 
 from foundry.archspec.spec import ArchSpec
 
-_REGISTRY: Dict[str, Dict[str, Callable[..., Any]]] = {"torch": {}}
+_REGISTRY: dict[str, dict[str, Callable[..., Any]]] = {"torch": {}}
 
 
 class BuilderNotFound(KeyError):
@@ -42,7 +42,7 @@ def available_kinds(framework: str = "torch") -> list[str]:
     return sorted(_REGISTRY.get(framework, {}))
 
 
-def compile_spec(spec: ArchSpec, task: Optional[Any] = None,
+def compile_spec(spec: ArchSpec, task: Any | None = None,
                  framework: str = "torch") -> Any:
     """Instantiate the model described by ``spec``.
 

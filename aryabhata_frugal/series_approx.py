@@ -3,7 +3,8 @@ Series-based math primitives: sqrt, cbrt, reciprocal, pi, isqrt.
 Inspired by Aryabhata (499 CE), Brahmagupta (628 CE), Madhava (c.1400 CE).
 """
 from __future__ import annotations
-__all__ = ["sqrt","cbrt","reciprocal","pi_madhava","pi_aryabhata","isqrt"]
+
+__all__ = ["cbrt", "isqrt", "pi_aryabhata", "pi_madhava", "reciprocal", "sqrt"]
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 

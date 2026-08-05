@@ -1,0 +1,65 @@
+{
+  "principle_id": "FP-004",
+  "neutral_name": "Logarithmic-depth composition by repeated squaring",
+  "provenance": {
+    "work_title": "Chandaḥśāstra",
+    "passage_ref": "ch. 8 (enumeration procedures for metrical patterns)",
+    "tradition": "Chandas (prosody), an auxiliary discipline",
+    "source_language": "Sanskrit",
+    "edition": "Chandaḥsūtra with Halāyudha's Mṛtasañjīvanī, ed. Kedāranātha, Bombay 1908",
+    "editor_or_translator": "Kedāranātha (ed.); commentary by Halāyudha (10th c.)",
+    "approximate_date": "c. 3rd–2nd century BCE (dating debated)",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "The base sūtras are extremely terse. The algorithmic reading rests heavily on Halāyudha's commentary, written roughly a millennium later, and this dependence should be stated whenever the reading is used."
+  },
+  "scholarly_interpretation": {
+    "summary": "The enumeration procedure computes a power by repeatedly halving the exponent: squaring when the remaining exponent is even and multiplying by the base when it is odd, giving a number of steps logarithmic in the exponent.",
+    "held_by": "Standard history-of-mathematics reading; noted in D. Knuth, The Art of Computer Programming vol. 2, §4.6.3, and in histories of combinatorics in South Asia.",
+    "is_contested": true,
+    "dissent": "Historians differ on how much of the procedure is present in the base text versus supplied by the later commentary."
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The base text records only a tabular enumeration and the halving procedure is the commentator's optimisation, so the logarithmic reading should be attributed to the 10th century.",
+      "held_by": "Conservative philological position on terse sūtra texts.",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "medium",
+  "mathematical_definition": "Let F be an operator on a state space and let the target be F^n. Define the family {F^(2^k)} by F^(2^0) = F and F^(2^(k+1)) = F^(2^k) ∘ F^(2^k). Then F^n = composition over the set bits of n of F^(2^k), computable in O(log n) compositions rather than n. A learned model realises this by maintaining a single shared operator and a binary ladder of its self-compositions.",
+  "invariance_or_constraint": "Weight identity across the ladder: every level is the square of the level below, so the model has one operator's worth of parameters regardless of the effective depth reached.",
+  "computational_operator": "Binary-lifting composition layer: shared transition operator applied through log-depth doubling with a learned per-level gate selecting whether that power participates.",
+  "expected_inductive_bias": "Makes effective depth n reachable in log n applied layers, so generalising to deeper instances requires extrapolating a gate pattern rather than extrapolating the number of layers.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_at_unseen_greater_depth",
+    "direction": "increase",
+    "versus": "a fixed-depth stack matched on applied FLOPs",
+    "minimum_effect": 8.0,
+    "condition": "test instances require composition depth beyond the training range",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "reasoning",
+    "planning"
+  ],
+  "related_modern_methods": [
+    "Binary lifting / sparse table for ancestor and reachability queries",
+    "Exponentiation by squaring",
+    "Blelloch scan and associative-scan state-space models",
+    "Log-depth pointer chasing in neural GPUs"
+  ],
+  "no_advantage_conditions": [
+    "The transition is not associative, so squaring is not well defined",
+    "Required depth is small enough to unroll directly",
+    "Depth varies per token in a way a global gate ladder cannot express"
+  ],
+  "review_status": "draft",
+  "reviewer_challenges": [],
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
+}

@@ -23,10 +23,11 @@ __all__ = ["PrincipleRegistry", "RegistrySeal", "SealError"]
 import hashlib
 import json
 import os
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any
 
 from foundry.principles.schema import (
     FormalPrinciple,
@@ -37,7 +38,7 @@ from foundry.principles.schema import (
 )
 
 
-def _blind_leak_check(view: Dict[str, Any]) -> List[str]:
+def _blind_leak_check(view: dict[str, Any]) -> list[str]:
     """Scan a rendered blind view for provenance-bearing vocabulary."""
     return find_leak_tokens(json.dumps(view, ensure_ascii=False))
 
@@ -75,10 +76,10 @@ class RegistrySeal:
     registry_hash: str
     preregistration_path: str
     preregistration_hash: str
-    codenames: Dict[str, str]  # codename -> principle content hash
+    codenames: dict[str, str]  # codename -> principle content hash
     note: str = ""
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "created_at": self.created_at,
             "registry_hash": self.registry_hash,
@@ -89,17 +90,17 @@ class RegistrySeal:
         }
 
     @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "RegistrySeal":
+    def from_dict(cls, d: dict[str, Any]) -> RegistrySeal:
         return cls(**d)
 
 
 class PrincipleRegistry:
     """A validated collection of formal principles."""
 
-    def __init__(self, principles: Optional[List[FormalPrinciple]] = None,
-                 library_dir: Optional[Path] = None,
-                 seal_path: Optional[Path] = None):
-        self._by_id: Dict[str, FormalPrinciple] = {}
+    def __init__(self, principles: list[FormalPrinciple] | None = None,
+                 library_dir: Path | None = None,
+                 seal_path: Path | None = None):
+        self._by_id: dict[str, FormalPrinciple] = {}
         self.library_dir = Path(library_dir) if library_dir else LIBRARY_DIR
         self.seal_path = Path(seal_path) if seal_path else SEAL_PATH
         for p in principles or []:
@@ -116,8 +117,8 @@ class PrincipleRegistry:
         self._by_id[principle.principle_id] = principle
 
     @classmethod
-    def load(cls, library_dir: Optional[Path] = None,
-             seal_path: Optional[Path] = None) -> "PrincipleRegistry":
+    def load(cls, library_dir: Path | None = None,
+             seal_path: Path | None = None) -> PrincipleRegistry:
         """Load and validate every ``FP-*.json`` in the library directory."""
         reg = cls(library_dir=library_dir, seal_path=seal_path)
         for path in sorted(reg.library_dir.glob("FP-*.json")):
@@ -125,7 +126,7 @@ class PrincipleRegistry:
                 reg.add(FormalPrinciple.from_dict(json.load(fh)))
         return reg
 
-    def save(self, library_dir: Optional[Path] = None) -> List[Path]:
+    def save(self, library_dir: Path | None = None) -> list[Path]:
         out_dir = Path(library_dir) if library_dir else self.library_dir
         out_dir.mkdir(parents=True, exist_ok=True)
         written = []
@@ -154,14 +155,14 @@ class PrincipleRegistry:
             raise KeyError(f"unknown principle {principle_id!r}")
         return self._by_id[principle_id]
 
-    def ids(self) -> List[str]:
+    def ids(self) -> list[str]:
         return sorted(self._by_id)
 
-    def approved(self) -> List[FormalPrinciple]:
+    def approved(self) -> list[FormalPrinciple]:
         """Only APPROVED principles may back a preregistered architecture."""
         return [p for p in self if p.review_status is ReviewStatus.APPROVED]
 
-    def for_task_family(self, family: TaskFamily) -> List[FormalPrinciple]:
+    def for_task_family(self, family: TaskFamily) -> list[FormalPrinciple]:
         return [p for p in self if family in p.applicable_task_families]
 
     def registry_hash(self) -> str:
@@ -174,11 +175,11 @@ class PrincipleRegistry:
     # ------------------------------------------------------------------
     # bias-blind boundary
     # ------------------------------------------------------------------
-    def codename_map(self) -> Dict[str, str]:
+    def codename_map(self) -> dict[str, str]:
         """principle_id -> codename. Held by the Textual Formalization Team."""
         return {pid: codename_for(p) for pid, p in sorted(self._by_id.items())}
 
-    def blind_view(self, only_approved: bool = True) -> List[Dict[str, Any]]:
+    def blind_view(self, only_approved: bool = True) -> list[dict[str, Any]]:
         """The Architecture Team's view: codenamed, source-independent schemas.
 
         Sorted by codename rather than by ``principle_id`` so that registry
@@ -219,13 +220,13 @@ class PrincipleRegistry:
             fh.write("\n")
         return seal
 
-    def load_seal(self) -> Optional[RegistrySeal]:
+    def load_seal(self) -> RegistrySeal | None:
         if not self.seal_path.is_file():
             return None
         with open(self.seal_path, encoding="utf-8") as fh:
             return RegistrySeal.from_dict(json.load(fh))
 
-    def check_seal(self) -> Dict[str, Any]:
+    def check_seal(self) -> dict[str, Any]:
         """Verify the seal against the current registry and preregistration.
 
         Returns a report rather than raising, so that an integrity failure can
@@ -236,7 +237,7 @@ class PrincipleRegistry:
         if seal is None:
             return {"sealed": False, "valid": False,
                     "problems": ["no seal has been created"]}
-        problems: List[str] = []
+        problems: list[str] = []
         prereg = Path(seal.preregistration_path)
         if not prereg.is_file():
             problems.append(f"preregistration {prereg} is missing")

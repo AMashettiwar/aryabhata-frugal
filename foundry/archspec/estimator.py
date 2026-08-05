@@ -16,15 +16,15 @@ from __future__ import annotations
 
 __all__ = [
     "BudgetReport",
-    "count_parameters",
-    "measure_flops",
-    "budget_report",
-    "match_budget",
     "MatchResult",
+    "budget_report",
+    "count_parameters",
+    "match_budget",
+    "measure_flops",
 ]
 
 from dataclasses import asdict, dataclass
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable
 
 import torch
 import torch.nn as nn
@@ -44,7 +44,7 @@ def count_parameters(module: nn.Module, trainable_only: bool = True) -> int:
     submodules can slip through, so identity is checked explicitly. This matters
     here: weight tying is the mechanism under test.
     """
-    seen: Dict[int, int] = {}
+    seen: dict[int, int] = {}
     for p in module.parameters():
         if trainable_only and not p.requires_grad:
             continue
@@ -89,7 +89,7 @@ class BudgetReport:
     def train_flops_total(self, steps: int) -> int:
         return self.train_flops_per_step * steps
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -120,9 +120,9 @@ class MatchResult:
     target: int
     relative_error: float
     within_tolerance: bool
-    trace: List[Tuple[int, int]]
+    trace: list[tuple[int, int]]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -162,7 +162,7 @@ def match_budget(build_fn: Callable[[int], nn.Module],
     def quantise(v: int) -> int:
         return max(lo, min(hi, (v // step) * step))
 
-    trace: List[Tuple[int, int]] = []
+    trace: list[tuple[int, int]] = []
 
     def evaluate(v: int) -> int:
         got = measure_fn(build_fn(v))

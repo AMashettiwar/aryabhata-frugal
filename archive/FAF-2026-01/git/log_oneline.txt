@@ -1,0 +1,17 @@
+7f6d1c4 chore: ignore out/ build outputs
+be07e23 fix(principles): no record may claim approval without a named reviewer
+5462e1a chore(results): tuning stage complete (45/45 runs, 0 divergent)
+9bb20a0 chore(results): tuning-stage snapshot (44/45 runs)
+578fa9d chore(results): tuning-stage snapshot (43/45 runs)
+da2b55a chore(results): tuning-stage snapshot (37/45 runs)
+f6e93d1 chore(results): tuning-stage snapshot (33/45 runs)
+2747f92 chore(results): tuning-stage snapshot (29/45 runs)
+bf3743c feat(foundry): stage driver with an inter-stage barrier
+d77f1d3 chore(foundry): untrack worker logs, snapshot tuning-stage run records
+521439a fix(foundry): survive an incomplete tuning stage and disclose the asymmetry
+e37e2d0 test(foundry): cover the analysis driver and report renderer
+22d2ecb feat(foundry): generate the results report from the analysis record
+3b6eb89 feat(foundry): docs, analysis driver, repro export, CLI, test suite
+937709c feat(foundry): research platform core + frozen preregistration for FAF-2026-01
+24eeba9 chore: add .gitignore, remove __pycache__ from tracking
+f184171 feat: initial release v0.1.0 - 138 tests passing

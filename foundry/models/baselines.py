@@ -18,9 +18,8 @@ Four families are implemented:
 """
 from __future__ import annotations
 
-__all__ = ["Transformer", "SelectiveSSM", "MemoryTransformer", "TokenMixer"]
+__all__ = ["MemoryTransformer", "SelectiveSSM", "TokenMixer", "Transformer"]
 
-from typing import Optional
 
 import torch
 import torch.nn as nn
@@ -33,7 +32,6 @@ from foundry.models.common import (
     Readout,
     TransformerBlock,
     init_weights,
-    masked_mean,
 )
 
 
@@ -54,7 +52,7 @@ class Transformer(nn.Module):
         init_weights(self)
 
     def forward(self, ids: torch.Tensor,
-                force_steps: Optional[int] = None) -> ModelOutput:
+                force_steps: int | None = None) -> ModelOutput:
         x, mask = self.embed(ids)
         for blk in self.blocks:
             x = blk(x, key_padding_mask=mask)
@@ -92,7 +90,7 @@ class _SelectiveScan(nn.Module):
         self.D = nn.Parameter(torch.ones(d_inner))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        B, N, _ = x.shape
+        _B, N, _ = x.shape
         x = self.conv(x.transpose(1, 2))[..., :N].transpose(1, 2)
         x = F.silu(x)
         dt, Bm, Cm = torch.split(
@@ -147,7 +145,7 @@ class SelectiveSSM(nn.Module):
         init_weights(self)
 
     def forward(self, ids: torch.Tensor,
-                force_steps: Optional[int] = None) -> ModelOutput:
+                force_steps: int | None = None) -> ModelOutput:
         x, mask = self.embed(ids)
         m = mask.unsqueeze(-1).to(x.dtype)
         for i in range(self.n_layers):
@@ -179,7 +177,7 @@ class MemoryTransformer(nn.Module):
         init_weights(self)
 
     def forward(self, ids: torch.Tensor,
-                force_steps: Optional[int] = None) -> ModelOutput:
+                force_steps: int | None = None) -> ModelOutput:
         x, mask = self.embed(ids)
         B = x.shape[0]
         mem = self.memory.expand(B, -1, -1)
@@ -224,10 +222,10 @@ class TokenMixer(nn.Module):
         init_weights(self)
 
     def forward(self, ids: torch.Tensor,
-                force_steps: Optional[int] = None) -> ModelOutput:
+                force_steps: int | None = None) -> ModelOutput:
         x, mask = self.embed(ids)
         N = x.shape[1]
-        if N != self.max_len:
+        if self.max_len != N:
             raise ValueError(
                 f"TokenMixer is built for a fixed width of {self.max_len} tokens "
                 f"but received {N}; pad the batch to the task's max_seq_len")

@@ -1,0 +1,65 @@
+{
+  "principle_id": "FP-007",
+  "neutral_name": "Nested periodic encoding with small-integer period ratios",
+  "provenance": {
+    "work_title": "Āryabhaṭīya",
+    "passage_ref": "Kālakriyāpāda (chapter on reckoning of time)",
+    "tradition": "Jyotiṣa (astronomy/calendrics), an auxiliary discipline",
+    "source_language": "Sanskrit",
+    "edition": "The Āryabhaṭīya of Āryabhaṭa, ed. and trans. W. E. Clark, Chicago 1930",
+    "editor_or_translator": "Walter Eugene Clark (ed. and trans.)",
+    "approximate_date": "499 CE",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "Period lengths and their ratios are textually explicit. Reading them as a *representation scheme* is the modern move."
+  },
+  "scholarly_interpretation": {
+    "summary": "Long durations are represented as a nesting of cycles whose lengths stand in small whole-number ratios, so that a position in the longest cycle is recoverable from positions within the shorter nested cycles.",
+    "held_by": "Descriptive consensus in histories of South Asian astronomy; see D. Pingree's surveys and Clark's edition.",
+    "is_contested": false,
+    "dissent": ""
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The ratios are inherited cosmological schema fitted to observational parameters rather than a designed positional encoding, so the representational reading is anachronistic.",
+      "held_by": "Standard caution among historians of the exact sciences.",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "medium",
+  "mathematical_definition": "Encode position t by phases phi_j(t) = 2*pi*t/T_j for periods T_1..T_J chosen with pairwise ratios T_{j+1}/T_j equal to small integers, so that the composite representation is exactly periodic with period lcm(T_j) = T_J and each phase carries a distinct digit of a mixed-radix expansion of t. This contrasts with a geometric ladder of irrationally related frequencies, whose composite has no finite period and whose digits are not separable.",
+  "invariance_or_constraint": "Exact mixed-radix decodability: the tuple of phases determines t uniquely within the outermost period, and each phase is invariant to changes in t that are multiples of its own period.",
+  "computational_operator": "Mixed-radix periodic position encoding with integer-ratio periods, substituted for a geometric frequency ladder.",
+  "expected_inductive_bias": "Represents position as a hierarchy of place values rather than as a continuum, biasing towards solutions that use coarse position for coarse decisions and fine position for local decisions.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_at_positions_beyond_training_range",
+    "direction": "increase",
+    "versus": "geometric-frequency rotary encoding at equal parameter count",
+    "minimum_effect": 5.0,
+    "condition": "the task's structure is periodic with a period the radix set divides",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "memory",
+    "reasoning"
+  ],
+  "related_modern_methods": [
+    "Sinusoidal and rotary position embeddings",
+    "Mixed-radix and residue number systems",
+    "Grid-cell modular position codes",
+    "Fourier features with harmonic frequency sets"
+  ],
+  "no_advantage_conditions": [
+    "Task structure is aperiodic or its period is coprime to the radix set",
+    "Required positional resolution exceeds the innermost period",
+    "The model can learn absolute positions directly within the range used"
+  ],
+  "review_status": "draft",
+  "reviewer_challenges": [],
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
+}

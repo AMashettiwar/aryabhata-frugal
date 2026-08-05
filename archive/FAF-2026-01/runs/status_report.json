@@ -1,0 +1,57 @@
+{
+  "snapshot_utc": "2026-08-05T16:41:39+00:00",
+  "commit": "5462e1af0c488813bef40662fe1f7c8cef00a5f7",
+  "manifest_sha256": "badc7483451202df40c3250dc8d7fb831fe2e01d5bd3f1fd769b1fd14cd19f0a",
+  "manifest_entries": 49,
+  "stages": [
+    {
+      "stage": "tune",
+      "expected": 45,
+      "completed": 45,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 0,
+      "started": "2026-08-05T16:21:43+00:00",
+      "last_write": "2026-08-05T16:31:46+00:00",
+      "complete": true
+    },
+    {
+      "stage": "main",
+      "expected": 120,
+      "completed": 4,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 116,
+      "started": "2026-08-05T16:40:10+00:00",
+      "last_write": "2026-08-05T16:40:53+00:00",
+      "complete": false
+    },
+    {
+      "stage": "replicate",
+      "expected": 40,
+      "completed": 0,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 40,
+      "started": "\u2014",
+      "last_write": "\u2014",
+      "complete": false
+    },
+    {
+      "stage": "sweep",
+      "expected": 20,
+      "completed": 0,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 20,
+      "started": "\u2014",
+      "last_write": "\u2014",
+      "complete": false
+    }
+  ],
+  "incomplete_stages": [
+    "main",
+    "replicate",
+    "sweep"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "principle_id": "FP-008",
+  "neutral_name": "Strict level-ordered conditioning in a generative hierarchy",
+  "provenance": {
+    "work_title": "Sāṃkhyakārikā",
+    "passage_ref": "kārikās 22–25 (order of emergence of the principles)",
+    "tradition": "Sāṃkhya (an analytic school)",
+    "source_language": "Sanskrit",
+    "edition": "The Sāṅkhya Kārikā of Īśvara Kṛṣṇa, ed. and trans. H. T. Colebrooke and H. H. Wilson, Oxford 1837",
+    "editor_or_translator": "H. T. Colebrooke and H. H. Wilson (eds. and trans.)",
+    "approximate_date": "c. 350–450 CE",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "The text presents an ontological enumeration. Nothing here treats its metaphysical claims as true or as descriptions of computation; only the dependency ordering is abstracted."
+  },
+  "scholarly_interpretation": {
+    "summary": "The principles are enumerated in a fixed order in which each level arises from a named predecessor level, so the dependency structure is a directed chain branching into groups, without any level depending on one that comes after it.",
+    "held_by": "Descriptive consensus; see G. Larson, Classical Sāṃkhya (1969), on the enumeration and its dependency order.",
+    "is_contested": false,
+    "dissent": ""
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The ordering is a classificatory taxonomy rather than a generative dependency, so reading it as a directed acyclic dependency graph over-specifies it.",
+      "held_by": "Reading emphasised by commentators who treat the list as analytic.",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "medium",
+  "mathematical_definition": "Let latent states z^(1)..z^(L) be assigned to levels of increasing granularity with a factorisation p(z^(1..L)) = p(z^(L)) * product over l of p(z^(l) | z^(l+1)). Each level is conditionally independent of all non-adjacent levels given its immediate parent — a Markov chain over levels. Information flows between distant levels only by traversing every intermediate level; direct cross-level shortcuts are forbidden.",
+  "invariance_or_constraint": "Level-Markov constraint: z^(l) ⊥ z^(l+2) | z^(l+1). The constraint is on the *absence* of edges, so it is a restriction on the hypothesis class, not an addition to it.",
+  "computational_operator": "Multi-scale latent state stack in which each scale reads and writes only its immediate neighbours, with a consistency penalty tying each level to a pooled summary of the level below.",
+  "expected_inductive_bias": "Forces long-range dependencies to be carried by coarse states that necessarily compress, so the model must find reusable summaries rather than memorising long-range token pairs.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_at_unseen_greater_depth",
+    "direction": "increase",
+    "versus": "a flat model matched on parameters and applied FLOPs",
+    "minimum_effect": 5.0,
+    "condition": "test items nest deeper than any training item",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "reasoning",
+    "memory",
+    "planning"
+  ],
+  "related_modern_methods": [
+    "Hierarchical multiscale RNNs (Chung et al. 2017)",
+    "Deep latent-variable ladders (Ladder VAE)",
+    "Temporal abstraction and the options framework",
+    "Hourglass and U-Net style multiscale transformers"
+  ],
+  "no_advantage_conditions": [
+    "The task's dependencies are flat, so intermediate levels only add path length",
+    "Level boundaries misalign with the task's natural constituents",
+    "Depth of nesting never exceeds what a flat model already handles"
+  ],
+  "review_status": "approved",
+  "reviewer_challenges": [],
+  "schema_version": "1.0.0"
+}

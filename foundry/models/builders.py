@@ -9,7 +9,7 @@ from __future__ import annotations
 
 __all__ = ["build_from_spec"]
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 import torch.nn as nn
 
@@ -32,8 +32,8 @@ _CLASSES = {
 }
 
 
-def _kwargs(spec: ArchSpec, task: Any) -> Dict[str, Any]:
-    kw: Dict[str, Any] = dict(spec.dims)
+def _kwargs(spec: ArchSpec, task: Any) -> dict[str, Any]:  # noqa: ARG001
+    kw: dict[str, Any] = dict(spec.dims)
     kw.update(spec.hparams)
     kw.pop("vocab", None)
     kw.pop("max_len", None)

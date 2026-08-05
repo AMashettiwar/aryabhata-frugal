@@ -58,8 +58,6 @@ from __future__ import annotations
 __all__ = ["RHSN", "RHSNOutput"]
 
 import math
-from dataclasses import dataclass
-from typing import Dict, Optional, Tuple
 
 import torch
 import torch.nn as nn
@@ -68,9 +66,7 @@ import torch.nn.functional as F
 from foundry.models.common import (
     Embedder,
     ModelOutput,
-    FeedForward,
     Readout,
-    SelfAttention,
     TransformerBlock,
     init_weights,
     masked_mean,
@@ -170,7 +166,7 @@ class RHSN(nn.Module):
 
         self.embed = Embedder(vocab, d_model, max_len, pad_id, dropout)
 
-        self.padded_len = int(math.ceil(max_len / segment_size)) * segment_size
+        self.padded_len = math.ceil(max_len / segment_size) * segment_size
         self.n_segments = self.padded_len // segment_size
         self.register_buffer(
             "seg_assign",
@@ -204,7 +200,7 @@ class RHSN(nn.Module):
 
     def _to_blocks(self, x: torch.Tensor) -> torch.Tensor:
         """(B, P, d) -> (B*M, S, d), grouped by segment."""
-        B, P, D = x.shape
+        B, _P, D = x.shape
         return x[:, self.order].view(B * self.n_segments, self.segment_size, D)
 
     def _from_blocks(self, x: torch.Tensor, B: int) -> torch.Tensor:
@@ -213,9 +209,9 @@ class RHSN(nn.Module):
         return x.view(B, P, -1)[:, self.inv_order]
 
     def _pad_to_blocks(self, h: torch.Tensor, mask: torch.Tensor
-                       ) -> Tuple[torch.Tensor, torch.Tensor]:
-        B, N, D = h.shape
-        if N == self.padded_len:
+                       ) -> tuple[torch.Tensor, torch.Tensor]:
+        _B, N, _D = h.shape
+        if self.padded_len == N:
             return h, mask
         pad = self.padded_len - N
         return (F.pad(h, (0, 0, 0, pad)),
@@ -223,7 +219,7 @@ class RHSN(nn.Module):
 
     # ------------------------------------------------------------------
     def forward(self, ids: torch.Tensor,
-                force_steps: Optional[int] = None) -> RHSNOutput:
+                force_steps: int | None = None) -> RHSNOutput:
         """Run refinement.
 
         ``force_steps`` overrides the halting policy at inference time, which is
@@ -232,7 +228,7 @@ class RHSN(nn.Module):
         whether the predicted failure mode appears.
         """
         h, mask = self.embed(ids)
-        B, N, D = h.shape
+        B, _N, D = h.shape
         device = h.device
 
         if self.n_levels >= 2:
@@ -313,8 +309,8 @@ class RHSN(nn.Module):
 
     # ------------------------------------------------------------------
     def _apply_step(self, step: _RefinementStep, h: torch.Tensor,
-                    g: Optional[torch.Tensor], e: Optional[torch.Tensor],
-                    e0: Optional[torch.Tensor], mask: torch.Tensor,
+                    g: torch.Tensor | None, e: torch.Tensor | None,
+                    e0: torch.Tensor | None, mask: torch.Tensor,
                     B: int, D: int):
         consistency = torch.zeros((), device=h.device)
 

@@ -1,7 +1,9 @@
 """Tests for AryabhataSine — 35 tests."""
 import math
+
 import numpy as np
 import pytest
+
 from aryabhata_frugal.trig_approx import AryabhataSine
 
 TOL = 1e-3

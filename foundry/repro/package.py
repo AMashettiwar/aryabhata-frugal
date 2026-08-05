@@ -18,17 +18,18 @@ Two design choices are deliberate:
 """
 from __future__ import annotations
 
-__all__ = ["export_package", "PackageManifest"]
+__all__ = ["PackageManifest", "export_package"]
 
 import hashlib
 import json
 import platform
 import subprocess
 import sys
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any
 
 
 def _run(cmd: Sequence[str]) -> str:
@@ -55,19 +56,19 @@ class PackageManifest:
     source_dirty: bool
     python_version: str
     platform: str
-    packages: Dict[str, str]
-    file_hashes: Dict[str, str] = field(default_factory=dict)
-    seal_report: Dict[str, Any] = field(default_factory=dict)
-    run_counts: Dict[str, int] = field(default_factory=dict)
-    failed_runs: List[Dict[str, Any]] = field(default_factory=list)
-    limitations: List[str] = field(default_factory=list)
+    packages: dict[str, str]
+    file_hashes: dict[str, str] = field(default_factory=dict)
+    seal_report: dict[str, Any] = field(default_factory=dict)
+    run_counts: dict[str, int] = field(default_factory=dict)
+    failed_runs: list[dict[str, Any]] = field(default_factory=list)
+    limitations: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
-def _packages() -> Dict[str, str]:
-    out: Dict[str, str] = {}
+def _packages() -> dict[str, str]:
+    out: dict[str, str] = {}
     for name in ("torch", "numpy", "scipy"):
         try:
             out[name] = __import__(name).__version__
@@ -79,7 +80,7 @@ def _packages() -> Dict[str, str]:
 def export_package(out_dir: Path, study_id: str = "FAF-2026-01",
                    results_dir: Path = Path("results"),
                    docs_dir: Path = Path("docs"),
-                   limitations: Optional[Sequence[str]] = None) -> PackageManifest:
+                   limitations: Sequence[str] | None = None) -> PackageManifest:
     """Write a self-contained reproducibility package to ``out_dir``."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -107,7 +108,7 @@ def export_package(out_dir: Path, study_id: str = "FAF-2026-01",
     (out_dir / "study_config.json").write_text(json.dumps(cfg.to_dict(), indent=2))
 
     # --- dataset versions and the length-confound evidence -------------
-    datasets: Dict[str, Any] = {}
+    datasets: dict[str, Any] = {}
     for task_name, bench in (("nested_reduction", nr),
                              ("path_planning", GraphPathPlanning())):
         _, splits = build_task(task_name, cfg)
@@ -132,9 +133,9 @@ def export_package(out_dir: Path, study_id: str = "FAF-2026-01",
 
     # --- runs, including every failure ---------------------------------
     from foundry.experiments.study import load_results
-    run_counts: Dict[str, int] = {}
-    failed: List[Dict[str, Any]] = []
-    all_runs: List[Dict[str, Any]] = []
+    run_counts: dict[str, int] = {}
+    failed: list[dict[str, Any]] = []
+    all_runs: list[dict[str, Any]] = []
     for stage in ("tune", "main", "replicate", "sweep"):
         recs = load_results(sorted(results_dir.glob(f"{stage}_*.jsonl")))
         recs = [r for r in recs if r.get("stage") == stage]

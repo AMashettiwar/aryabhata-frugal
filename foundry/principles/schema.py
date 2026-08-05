@@ -22,17 +22,17 @@ formalise a structural pattern in a particular way.
 from __future__ import annotations
 
 __all__ = [
+    "PROVENANCE_LEAK_TOKENS",
     "Confidence",
-    "ReviewStatus",
-    "TaskFamily",
     "Direction",
-    "LicenseStatus",
-    "Provenance",
-    "Interpretation",
     "FalsifiablePrediction",
     "FormalPrinciple",
+    "Interpretation",
+    "LicenseStatus",
     "PrincipleValidationError",
-    "PROVENANCE_LEAK_TOKENS",
+    "Provenance",
+    "ReviewStatus",
+    "TaskFamily",
     "find_leak_tokens",
 ]
 
@@ -41,7 +41,7 @@ import json
 import re
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class PrincipleValidationError(ValueError):
@@ -106,7 +106,7 @@ class Provenance:
     approximate_date: str
     license_status: LicenseStatus
     translation_license_status: LicenseStatus = LicenseStatus.UNKNOWN
-    quoted_text: Optional[str] = None
+    quoted_text: str | None = None
     notes: str = ""
 
     def validate(self, pid: str) -> None:
@@ -207,7 +207,7 @@ PROVENANCE_LEAK_TOKENS: tuple[str, ...] = (
 _WORD_RE = re.compile(r"[a-z]+")
 
 
-def find_leak_tokens(text: str) -> List[str]:
+def find_leak_tokens(text: str) -> list[str]:
     """Return provenance-leaking tokens found in ``text``."""
     words = set(_WORD_RE.findall(text.lower()))
     hits = []
@@ -238,7 +238,7 @@ class FormalPrinciple:
 
     # --- INTERPRETATION layer (never crosses the blind) ------------------
     scholarly_interpretation: Interpretation
-    alternative_interpretations: List[Interpretation]
+    alternative_interpretations: list[Interpretation]
     confidence: Confidence
 
     # --- ABSTRACTION layer (crosses the blind; must be source-independent) -
@@ -249,13 +249,13 @@ class FormalPrinciple:
     computational_operator: str
     expected_inductive_bias: str
     falsifiable_prediction: FalsifiablePrediction
-    applicable_task_families: List[TaskFamily]
-    related_modern_methods: List[str]
-    no_advantage_conditions: List[str]
+    applicable_task_families: list[TaskFamily]
+    related_modern_methods: list[str]
+    no_advantage_conditions: list[str]
 
     # --- review ----------------------------------------------------------
     review_status: ReviewStatus = ReviewStatus.DRAFT
-    reviewer_challenges: List[str] = field(default_factory=list)
+    reviewer_challenges: list[str] = field(default_factory=list)
     #: Named identity of the qualified independent reviewer who approved this
     #: record, and the documented process under which they did so. Both are
     #: required for APPROVED status — see validate(). Empty means unreviewed,
@@ -345,7 +345,7 @@ class FormalPrinciple:
                 f"{pid}: blind-crossing fields leak provenance via {leaks}; "
                 f"rewrite the abstraction so it stands without the source")
 
-    def check_source_independence(self) -> List[str]:
+    def check_source_independence(self) -> list[str]:
         """Return provenance tokens leaking into blind-crossing fields."""
         blob = " ".join([
             self.neutral_name,
@@ -362,7 +362,7 @@ class FormalPrinciple:
     # ------------------------------------------------------------------
     # serialisation
     # ------------------------------------------------------------------
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["provenance"]["license_status"] = self.provenance.license_status.value
         d["provenance"]["translation_license_status"] = (
@@ -375,7 +375,7 @@ class FormalPrinciple:
         return d
 
     @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "FormalPrinciple":
+    def from_dict(cls, d: dict[str, Any]) -> FormalPrinciple:
         p = dict(d["provenance"])
         p["license_status"] = LicenseStatus(p["license_status"])
         p["translation_license_status"] = LicenseStatus(
@@ -410,7 +410,7 @@ class FormalPrinciple:
     # ------------------------------------------------------------------
     # bias-blind view
     # ------------------------------------------------------------------
-    def anonymised(self, codename: str) -> Dict[str, Any]:
+    def anonymised(self, codename: str) -> dict[str, Any]:
         """Return the source-independent view handed to the Architecture Team.
 
         Everything in the OBSERVATION and INTERPRETATION layers is dropped —

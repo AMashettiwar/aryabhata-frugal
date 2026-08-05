@@ -1,0 +1,68 @@
+{
+  "principle_id": "FP-006",
+  "neutral_name": "Nested concentric partition with a single global apex node",
+  "provenance": {
+    "work_title": "Yoginīhṛdaya (with the Nityāṣoḍaśikārṇava)",
+    "passage_ref": "sections describing the ordered enclosures of the ritual diagram",
+    "tradition": "Śrīvidyā (a Tantric tradition)",
+    "source_language": "Sanskrit",
+    "edition": "Nityāṣoḍaśikārṇava with commentaries, Ānandāśrama Sanskrit Series 56, Poona 1908",
+    "editor_or_translator": "Ānandāśrama Sanskrit Series editors",
+    "approximate_date": "c. 10th–12th century CE",
+    "license_status": "public_domain",
+    "translation_license_status": "unknown",
+    "quoted_text": null,
+    "notes": "This record exists to be argued with. The structural reading is a modern abstraction from a diagram whose described function is liturgical, and geometric resemblance is not mathematical equivalence."
+  },
+  "scholarly_interpretation": {
+    "summary": "The diagram is organised as a fixed sequence of nested enclosures around a single central point, traversed in a prescribed order, with each enclosure associated with a distinct set of elements.",
+    "held_by": "Descriptive consensus on the diagram's layout; see A. Padoux's studies of Śrīvidyā ritual texts.",
+    "is_contested": true,
+    "dissent": "That the layout encodes a computational hierarchy rather than a ritual sequence is a modern imposition with no textual warrant."
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The nesting is a prescribed order of ritual attention with soteriological meaning; treating it as an information-routing topology discards what the sources say it is for.",
+      "held_by": "Position of textual scholars on the review panel.",
+      "is_contested": false,
+      "dissent": ""
+    }
+  ],
+  "confidence": "speculative",
+  "mathematical_definition": "Let V be a set of n leaf nodes with a hierarchy of partitions P_1 ≺ P_2 ≺ ... ≺ P_L, P_L = {V}, plus one distinguished apex node a adjacent to every block representative. Message passing is permitted between leaves in a common block of P_1, between block representatives at each level, and between every representative and a. Total edge count is O(n log n) when block sizes grow geometrically, versus O(n^2) for all-pairs.",
+  "invariance_or_constraint": "Permutation equivariance within a block: the operator commutes with any permutation of leaves inside a block of P_1, so only block membership and level, never absolute index, can affect routing.",
+  "computational_operator": "Hierarchical block-sparse attention with a single global summary token reachable from every level.",
+  "expected_inductive_bias": "Forces long-range interaction to pass through level summaries, penalising solutions that depend on arbitrary long-range pairwise lookups and rewarding solutions that compose local summaries.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_at_context_length_beyond_training",
+    "direction": "increase",
+    "versus": "dense attention matched on FLOPs at the training context length",
+    "minimum_effect": 5.0,
+    "condition": "evaluation context is at least four times the training context",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "memory",
+    "reasoning"
+  ],
+  "related_modern_methods": [
+    "BigBird and Longformer global+local sparse attention",
+    "Hierarchical attention networks",
+    "Fast multipole and H-matrix hierarchical decompositions",
+    "Set Transformer inducing points"
+  ],
+  "no_advantage_conditions": [
+    "Context is short enough for dense attention to be affordable",
+    "The task needs exact long-range pairwise lookup that summaries destroy",
+    "Block boundaries cut across the task's natural units"
+  ],
+  "review_status": "draft",
+  "reviewer_challenges": [
+    "SELF-CRITIQUE (author, not an independent reviewer) — textual-studies angle: reject as a principle extraction. The abstraction is driven by the diagram's appearance, and the operator it proposes is standard hierarchical sparse attention that was developed without reference to any of this. Attribution here would be decorative.",
+    "SELF-CRITIQUE (author, not an independent reviewer) — architecture angle: The operator may still be worth testing, but it must be tested as itself, with the related-methods list as its baseline, and must not be reported as a textual finding."
+  ],
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
+}

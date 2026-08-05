@@ -22,29 +22,29 @@ from foundry.principles.schema import (
 
 
 def _principle(**overrides):
-    kwargs = dict(
-        principle_id="FP-999",
-        neutral_name="Test operator",
-        provenance=Provenance(
+    kwargs = {
+        "principle_id": "FP-999",
+        "neutral_name": "Test operator",
+        "provenance": Provenance(
             work_title="W", passage_ref="1.1", tradition="T",
             source_language="L", edition="E", editor_or_translator="X",
             approximate_date="D", license_status=LicenseStatus.PUBLIC_DOMAIN),
-        scholarly_interpretation=Interpretation(summary="S", held_by="Someone"),
-        alternative_interpretations=[],
-        confidence=Confidence.MEDIUM,
-        mathematical_definition=(
+        "scholarly_interpretation": Interpretation(summary="S", held_by="Someone"),
+        "alternative_interpretations": [],
+        "confidence": Confidence.MEDIUM,
+        "mathematical_definition": (
             "A sufficiently long definition of an operator on a state space "
             "that a reader could implement without the source."),
-        invariance_or_constraint="Something is held fixed.",
-        computational_operator="An operator.",
-        expected_inductive_bias="A bias.",
-        falsifiable_prediction=FalsifiablePrediction(
+        "invariance_or_constraint": "Something is held fixed.",
+        "computational_operator": "An operator.",
+        "expected_inductive_bias": "A bias.",
+        "falsifiable_prediction": FalsifiablePrediction(
             metric="accuracy", direction=Direction.INCREASE, versus="a baseline",
             minimum_effect=1.0, condition="some condition"),
-        applicable_task_families=[TaskFamily.REASONING],
-        related_modern_methods=["Prior art"],
-        no_advantage_conditions=["When it will not help"],
-    )
+        "applicable_task_families": [TaskFamily.REASONING],
+        "related_modern_methods": ["Prior art"],
+        "no_advantage_conditions": ["When it will not help"],
+    }
     kwargs.update(overrides)
     return FormalPrinciple(**kwargs)
 

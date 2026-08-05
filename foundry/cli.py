@@ -15,8 +15,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Optional, Sequence
 
 
 def _principles(args: argparse.Namespace) -> int:
@@ -65,7 +65,7 @@ def _specs(args: argparse.Namespace) -> int:
     from foundry.archspec.library import build_study_specs
     from foundry.benchmarks.nested_reduction import NestedReduction
 
-    specs, report = build_study_specs(NestedReduction(max_seq_len=40).meta)
+    specs, _report = build_study_specs(NestedReduction(max_seq_len=40).meta)
     if args.json:
         print(json.dumps({k: v.to_dict() for k, v in specs.items()}, indent=2))
         return 0
@@ -76,7 +76,7 @@ def _specs(args: argparse.Namespace) -> int:
     return 0
 
 
-def _budget(args: argparse.Namespace) -> int:
+def _budget(args: argparse.Namespace) -> int:  # noqa: ARG001
     import torch
 
     import foundry.models  # noqa: F401
@@ -132,7 +132,7 @@ def _repro(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="foundry", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)

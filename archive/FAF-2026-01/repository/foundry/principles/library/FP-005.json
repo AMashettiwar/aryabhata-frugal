@@ -1,0 +1,66 @@
+{
+  "principle_id": "FP-005",
+  "neutral_name": "Redundant overlapping-window encoding of sequence order",
+  "provenance": {
+    "work_title": "Prātiśākhya and Śikṣā literature describing recitation permutation schemes",
+    "passage_ref": "Ṛgveda-Prātiśākhya, sections on the stepped and woven recitation patterns",
+    "tradition": "Śikṣā (phonetics), an auxiliary discipline",
+    "source_language": "Sanskrit",
+    "edition": "Ṛgveda-Prātiśākhya, ed. Max Müller, Leipzig 1856",
+    "editor_or_translator": "Max Müller (ed.)",
+    "approximate_date": "text c. 5th century BCE onward; schemes attested later",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "The error-detection framing is a modern functional interpretation. The texts describe the patterns; they do not describe them as error correction."
+  },
+  "scholarly_interpretation": {
+    "summary": "Recitation schemes emit each adjacent pair of units multiple times in systematically permuted orders, so that the original linear sequence is recoverable from the emitted stream and a transposition shows up as an inconsistency between overlapping emissions.",
+    "held_by": "Functional reading common in modern descriptions of oral transmission fidelity; see e.g. discussions in M. Witzel's surveys of Vedic transmission.",
+    "is_contested": true,
+    "dissent": "Many scholars treat the schemes as primarily mnemonic and performative; fidelity may be an effect rather than a design goal."
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The permutation schemes are pedagogical drills and markers of ritual competence; their transmission-fidelity properties are incidental.",
+      "held_by": "Standard caution in philological treatments of recitation practice.",
+      "is_contested": false,
+      "dissent": ""
+    }
+  ],
+  "confidence": "low",
+  "mathematical_definition": "Given x = (x_1..x_n), define an encoding E(x) as a multiset of ordered tuples drawn from a fixed window template W over index offsets, e.g. W = {(i,i+1), (i+1,i), (i,i+1,i+2)}. E is order-complete if x is uniquely reconstructible from E(x), and has redundancy r if every adjacent pair appears in at least r tuples. A single transposition changes at least r tuples, so it is detectable by majority vote over overlapping windows.",
+  "invariance_or_constraint": "Reconstructibility: the map from sequences to window multisets is injective, and the minimum number of tuple corruptions needed to move between the encodings of two sequences is bounded below by their adjacent-pair distance.",
+  "computational_operator": "Braided window embedding: augment token representations with encodings of several overlapping permuted local windows and pool them by agreement rather than by sum.",
+  "expected_inductive_bias": "Makes local order information redundant across positions, so a representation corrupted at one position can still be resolved by agreement among the windows that cover it.",
+  "falsifiable_prediction": {
+    "metric": "recall_accuracy_under_positional_noise",
+    "direction": "increase",
+    "versus": "single-window local encoding of equal parameter count and FLOPs",
+    "minimum_effect": 6.0,
+    "condition": "positions are perturbed by adjacent transpositions at test time",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "memory"
+  ],
+  "related_modern_methods": [
+    "n-gram and skip-gram redundant featurisation",
+    "Repetition and majority-vote error-detecting codes",
+    "Multi-scale convolutional context windows",
+    "Relative position encodings with overlapping offsets"
+  ],
+  "no_advantage_conditions": [
+    "The channel is noiseless, so redundancy only costs capacity",
+    "Global attention already recovers order without local redundancy",
+    "Redundancy is spent on the wrong window template for the corruption"
+  ],
+  "review_status": "draft",
+  "reviewer_challenges": [
+    "SELF-CRITIQUE (author, not an independent reviewer): the error-correction framing risks reading a modern engineering goal into a practice the sources describe differently. Retain as LOW confidence and do not use it to motivate a headline claim until the functional reading is defended from primary sources."
+  ],
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
+}

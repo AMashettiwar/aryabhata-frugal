@@ -1,10 +1,10 @@
 """Interpretable periodic forecaster using FFT epicyclic decomposition."""
 from __future__ import annotations
+
 __all__ = ["EpicyclicForecaster"]
 import json
-from typing import Optional
+
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
 
 
 class EpicyclicForecaster:
@@ -141,7 +141,8 @@ class EpicyclicForecaster:
         if isinstance(y, (str, bytes)):
             raise TypeError(f"Non-numeric: {type(y).__name__}")
         try: arr = np.asarray(y, dtype=np.float64)
-        except: raise TypeError(f"Non-numeric: {type(y).__name__}")
+        except Exception as exc:
+            raise TypeError(f"Non-numeric: {type(y).__name__}") from exc
         if arr.ndim != 1: raise ValueError(f"y must be 1-D, got shape {arr.shape}")
         if len(arr) < min_len: raise ValueError(f"Need >= {min_len} samples, got {len(arr)}")
         if not np.isfinite(arr).all(): raise ValueError("NaN or inf in y")

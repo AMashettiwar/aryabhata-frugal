@@ -22,24 +22,26 @@ Two levels of analysis are supported:
 from __future__ import annotations
 
 __all__ = [
-    "Descriptive",
     "Comparison",
-    "describe",
-    "compare_seeds",
-    "paired_item_permutation",
-    "holm_correction",
-    "cohens_d",
-    "cliffs_delta",
-    "spearman_monotonicity",
+    "Descriptive",
     "SuccessCriteria",
+    "cliffs_delta",
+    "cohens_d",
+    "compare_seeds",
+    "describe",
     "evaluate_success",
+    "holm_correction",
+    "paired_item_permutation",
+    "spearman_monotonicity",
 ]
 
 import math
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 import numpy as np
+from numpy.typing import ArrayLike
 from scipy import stats as sps
 
 
@@ -51,14 +53,14 @@ class Descriptive:
     std: float
     ci_low: float
     ci_high: float
-    values: List[float]
+    values: list[float]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 def _bootstrap_ci(values: np.ndarray, n_boot: int, alpha: float,
-                  rng: np.random.Generator) -> Tuple[float, float]:
+                  rng: np.random.Generator) -> tuple[float, float]:
     if len(values) < 2:
         return float("nan"), float("nan")
     idx = rng.integers(0, len(values), size=(n_boot, len(values)))
@@ -67,9 +69,9 @@ def _bootstrap_ci(values: np.ndarray, n_boot: int, alpha: float,
             float(np.quantile(means, 1 - alpha / 2)))
 
 
-def describe(values: Sequence[float], alpha: float = 0.05,
+def describe(values: ArrayLike, alpha: float = 0.05,
              n_boot: int = 10000, seed: int = 0) -> Descriptive:
-    v = np.asarray(list(values), dtype=float)
+    v = np.asarray(values, dtype=float).ravel()
     rng = np.random.default_rng(seed)
     lo, hi = _bootstrap_ci(v, n_boot, alpha, rng)
     return Descriptive(
@@ -78,9 +80,10 @@ def describe(values: Sequence[float], alpha: float = 0.05,
         ci_low=lo, ci_high=hi, values=[float(x) for x in v])
 
 
-def cohens_d(a: Sequence[float], b: Sequence[float]) -> float:
+def cohens_d(a: ArrayLike, b: ArrayLike) -> float:
     """Hedges-corrected standardised mean difference (a - b)."""
-    x, y = np.asarray(a, float), np.asarray(b, float)
+    x = np.asarray(a, float).ravel()
+    y = np.asarray(b, float).ravel()
     na, nb = len(x), len(y)
     if na < 2 or nb < 2:
         return float("nan")
@@ -93,9 +96,10 @@ def cohens_d(a: Sequence[float], b: Sequence[float]) -> float:
     return float(d * j)
 
 
-def cliffs_delta(a: Sequence[float], b: Sequence[float]) -> float:
+def cliffs_delta(a: ArrayLike, b: ArrayLike) -> float:
     """Non-parametric dominance in [-1, 1]. Robust to the tiny n of seed sweeps."""
-    x, y = np.asarray(a, float), np.asarray(b, float)
+    x = np.asarray(a, float).ravel()
+    y = np.asarray(b, float).ravel()
     if len(x) == 0 or len(y) == 0:
         return float("nan")
     diff = np.sign(x[:, None] - y[None, :])
@@ -122,10 +126,10 @@ class Comparison:
     mannwhitney_p: float
     p_corrected: float = float("nan")
     correction: str = ""
-    item_level: Optional[Dict[str, float]] = None
-    notes: List[str] = field(default_factory=list)
+    item_level: dict[str, float] | None = None
+    notes: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["a"], d["b"] = self.a.to_dict(), self.b.to_dict()
         return d
@@ -156,7 +160,7 @@ def compare_seeds(a_values: Sequence[float], b_values: Sequence[float], *,
     else:
         lo = hi = float("nan")
 
-    notes: List[str] = []
+    notes: list[str] = []
     if len(x) < 5 or len(y) < 5:
         notes.append(
             f"fewer than five seeds in a group (n={len(x)} vs n={len(y)}); the "
@@ -174,7 +178,7 @@ def compare_seeds(a_values: Sequence[float], b_values: Sequence[float], *,
 def paired_item_permutation(a_correct: Sequence[np.ndarray],
                             b_correct: Sequence[np.ndarray],
                             n_perm: int = 10000, seed: int = 0
-                            ) -> Dict[str, float]:
+                            ) -> dict[str, float]:
     """Paired permutation test over test items, averaged across seeds.
 
     ``a_correct[i]`` and ``b_correct[i]`` are per-item 0/1 vectors from the i-th
@@ -197,11 +201,11 @@ def paired_item_permutation(a_correct: Sequence[np.ndarray],
     signs = rng.choice([-1.0, 1.0], size=(n_perm, len(d)))
     null = (signs * d).mean(axis=1)
     p = float((np.abs(null) >= abs(obs) - 1e-12).mean())
-    return {"p_value": p, "mean_difference": obs, "n_items": int(len(d))}
+    return {"p_value": p, "mean_difference": obs, "n_items": len(d)}
 
 
 def holm_correction(p_values: Sequence[float], alpha: float = 0.05
-                    ) -> Tuple[List[float], List[bool]]:
+                    ) -> tuple[list[float], list[bool]]:
     """Holm-Bonferroni step-down correction over a declared family.
 
     Returns ``(adjusted_p, rejected)`` in the input order. NaN p-values (from
@@ -235,7 +239,7 @@ def holm_correction(p_values: Sequence[float], alpha: float = 0.05
 
 
 def spearman_monotonicity(x: Sequence[float], y: Sequence[float]
-                          ) -> Dict[str, float]:
+                          ) -> dict[str, float]:
     """Spearman correlation, for principle-strength sweeps.
 
     The recursion principle predicts accuracy rises with applied steps up to the
@@ -260,14 +264,14 @@ class SuccessCriteria:
     require_replication_task_families: int = 2
     require_ablation_support: bool = True
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 def evaluate_success(primary: Comparison, criteria: SuccessCriteria, *,
                      replicated_in_families: int,
-                     ablation_supports: Optional[bool],
-                     budget_advantage: Optional[bool]) -> Dict[str, Any]:
+                     ablation_supports: bool | None,
+                     budget_advantage: bool | None) -> dict[str, Any]:
     """Mechanically apply the preregistered success criteria.
 
     Deliberately not a judgement call. Each clause is evaluated separately and

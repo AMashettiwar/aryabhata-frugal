@@ -38,10 +38,11 @@ informative about mechanism, not just about difficulty.
 """
 from __future__ import annotations
 
-__all__ = ["NestedReduction", "OP_NAMES"]
+__all__ = ["OP_NAMES", "NestedReduction"]
 
 import random
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from collections.abc import Sequence
+from typing import ClassVar
 
 import torch
 
@@ -68,10 +69,10 @@ def _apply(op: int, values: Sequence[int]) -> int:
 
 
 class _Node:
-    __slots__ = ("op", "children", "value", "depth")
+    __slots__ = ("children", "depth", "op", "value")
 
-    def __init__(self, op: Optional[int], children: List["_Node"] | None,
-                 value: Optional[int], depth: int):
+    def __init__(self, op: int | None, children: list[_Node] | None,
+                 value: int | None, depth: int):
         self.op, self.children, self.value, self.depth = op, children, value, depth
 
 
@@ -82,7 +83,7 @@ class NestedReduction(Benchmark):
     chance_accuracy = 0.10  # 10 balanced-ish classes
 
     #: (min_depth, max_depth, min_arity, max_arity) per split.
-    SPLIT_SPEC: Dict[str, Tuple[int, int, int, int]] = {
+    SPLIT_SPEC: ClassVar[dict[str, tuple[int, int, int, int]]] = {
         "train":         (1, 3, 2, 6),
         "val_id":        (1, 3, 2, 6),
         "test_id":       (1, 3, 2, 6),
@@ -120,19 +121,22 @@ class NestedReduction(Benchmark):
             return _Node(None, None, v, 0)
         arity = rng.randint(min_arity, max_arity)
         deep_slot = rng.randrange(arity)
-        children: List[_Node] = []
+        children: list[_Node] = []
         for i in range(arity):
             child_depth = depth - 1 if i == deep_slot else 0
             children.append(self._build_tree(rng, child_depth, min_arity, max_arity))
         op = rng.randrange(len(OP_NAMES))
-        value = _apply(op, [c.value for c in children])
+        # Children are fully built here, so every value is set.
+        value = _apply(op, [c.value for c in children if c.value is not None])
         return _Node(op, children, value, depth)
 
     @staticmethod
-    def _tokenise(node: _Node, out: List[int]) -> None:
+    def _tokenise(node: _Node, out: list[int]) -> None:
         if node.children is None:
+            assert node.value is not None, "leaf node must carry a value"
             out.append(DIGIT_BASE + node.value)
             return
+        assert node.op is not None, "branch node must carry an operator"
         out.append(OP_BASE + node.op)
         out.append(OPEN_ID)
         for c in node.children:
@@ -147,7 +151,10 @@ class NestedReduction(Benchmark):
         d_lo, d_hi, a_lo, a_hi = self.SPLIT_SPEC[split]
         rng = random.Random(seed)
 
-        xs, ys, lens, diffs = [], [], [], []
+        xs: list[list[int]] = []
+        ys: list[int] = []
+        lens: list[int] = []
+        diffs: list[int] = []
         seen: set[tuple[int, ...]] = set()
         attempts = 0
         max_attempts = n * 60
@@ -155,7 +162,7 @@ class NestedReduction(Benchmark):
             attempts += 1
             depth = rng.randint(d_lo, d_hi)
             node = self._build_tree(rng, depth, a_lo, a_hi)
-            toks: List[int] = [CLS_ID]
+            toks: list[int] = [CLS_ID]
             self._tokenise(node, toks)
             if len(toks) > self.max_seq_len:
                 continue
@@ -165,6 +172,7 @@ class NestedReduction(Benchmark):
             seen.add(key)
             lens.append(len(toks))
             diffs.append(depth)
+            assert node.value is not None
             ys.append(node.value)
             toks = toks + [PAD_ID] * (self.max_seq_len - len(toks))
             xs.append(toks)

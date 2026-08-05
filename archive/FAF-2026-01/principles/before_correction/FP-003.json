@@ -1,0 +1,62 @@
+{
+  "principle_id": "FP-003",
+  "neutral_name": "Contiguity-optimal linear ordering of a symbol alphabet",
+  "provenance": {
+    "work_title": "Śivasūtras (the fourteen sound-classification aphorisms prefixed to the Aṣṭādhyāyī)",
+    "passage_ref": "Śivasūtras 1–14",
+    "tradition": "Vyākaraṇa (grammatical science)",
+    "source_language": "Sanskrit",
+    "edition": "O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
+    "editor_or_translator": "Otto Böhtlingk (ed.)",
+    "approximate_date": "c. 5th–4th century BCE (conventional dating; contested)",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "Whether the ordering is *optimal* is a modern mathematical claim about the artefact, not a claim made by the text."
+  },
+  "scholarly_interpretation": {
+    "summary": "The alphabet is arranged in a linear sequence with interspersed markers so that every sound class the grammar needs can be named by a contiguous span, denoted by its first element plus a terminating marker. The arrangement is economical in the number of markers and spans required.",
+    "held_by": "P. Kiparsky, Economy and the Construction of the Śivasūtras (1991); formal optimality analysis in W. Petersen, 'A Mathematical Analysis of Pāṇini's Śivasūtras', J. Logic, Language and Information 13 (2004).",
+    "is_contested": false,
+    "dissent": ""
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The ordering is substantially inherited from earlier phonetic tradition and is phonetically rather than combinatorially motivated; its economy is partly a by-product.",
+      "held_by": "Position discussed against Kiparsky in subsequent review literature.",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "medium",
+  "mathematical_definition": "Given a ground set A and a family F of subsets of A, find a linear order pi: A -> {1..|A|} minimising the total number of maximal intervals needed to cover the members of F, i.e. minimising sum over F of the count of maximal runs of pi(F_i). When every F_i is realisable as a single interval the family has the consecutive-ones property under pi and each set is addressable by a (start, end) pair.",
+  "invariance_or_constraint": "Every semantically meaningful subset must be an interval of the learned order, so set membership is decidable by two comparisons rather than by lookup against an arbitrary mask.",
+  "computational_operator": "Learned one-dimensional feature ordering with interval-parameterised masks: each head or gate is parameterised by a soft (start, end) pair over the ordered feature axis rather than by a free mask vector.",
+  "expected_inductive_bias": "Reduces the number of free parameters needed to express a set of feature groupings from |A| per group to two per group, biasing towards groupings that are consistent with a single global similarity order.",
+  "falsifiable_prediction": {
+    "metric": "sample_efficiency_steps_to_threshold",
+    "direction": "decrease",
+    "versus": "free unconstrained masks of equal parameter count",
+    "minimum_effect": 15.0,
+    "condition": "the target feature groups admit a consecutive-ones ordering",
+    "units": "percent"
+  },
+  "applicable_task_families": [
+    "reasoning",
+    "continual_learning"
+  ],
+  "related_modern_methods": [
+    "Consecutive-ones property and PQ-trees (Booth & Lueker 1976)",
+    "Seriation and spectral ordering",
+    "Interval-parameterised attention spans (Adaptive Attention Span)",
+    "Structured sparsity with contiguity priors"
+  ],
+  "no_advantage_conditions": [
+    "The required feature groups have no consecutive-ones ordering",
+    "The number of groups is small enough that free masks are cheap",
+    "Group structure changes across tasks faster than the order can adapt"
+  ],
+  "review_status": "approved",
+  "reviewer_challenges": [],
+  "schema_version": "1.0.0"
+}

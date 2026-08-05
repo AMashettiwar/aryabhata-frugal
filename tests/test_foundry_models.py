@@ -1,14 +1,16 @@
 """Tests for model implementations, specs and budget matching."""
 from __future__ import annotations
 
+from typing import ClassVar
+
 import pytest
 import torch
 import torch.nn.functional as F
 
 import foundry.models  # noqa: F401  (registers kinds)
 from foundry.archspec.compiler import available_kinds, compile_spec
-from foundry.archspec.estimator import count_parameters, match_budget, measure_flops
-from foundry.archspec.library import BASE_CONFIG, build_study_specs, rhsn_spec
+from foundry.archspec.estimator import count_parameters, match_budget
+from foundry.archspec.library import build_study_specs, rhsn_spec
 from foundry.archspec.spec import (
     LOGITS,
     SEQUENCE,
@@ -19,7 +21,7 @@ from foundry.archspec.spec import (
     SpecValidationError,
 )
 from foundry.benchmarks.nested_reduction import NestedReduction
-from foundry.models.baselines import SelectiveSSM, _SelectiveScan
+from foundry.models.baselines import _SelectiveScan
 from foundry.models.rhsn import RHSN
 
 
@@ -157,7 +159,7 @@ class TestRHSN:
 
 class TestBaselines:
     #: RHSN counts depth in refinement steps, the stacked models in layers.
-    KIND_DIMS = {
+    KIND_DIMS: ClassVar[dict] = {
         "transformer": {"n_layers": 2, "n_heads": 4},
         "ssm": {"n_layers": 2},
         "memory_transformer": {"n_layers": 2, "n_heads": 4},

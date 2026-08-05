@@ -1,0 +1,68 @@
+{
+  "study_id": "FAF-2026-01",
+  "label": "EXPLORATORY \u2014 INCOMPLETE \u2014 NOT VALID FOR CONFIRMATORY CLAIMS",
+  "classification": "C",
+  "classification_text": "Inconclusive because the study is incomplete and the original textual-review protocol was not satisfied.",
+  "valid_for_confirmatory_claims": false,
+  "frozen_at_utc": "2026-08-05T16:55:01+00:00",
+  "commit": "7f6d1c409da12c0a427eb2f273940ba4cd67c5a4",
+  "branch": "claude/awesome-ramanujan-re4o6c",
+  "correction_commit": "be07e238cc58016b9b90e5c5fbb20e04afc2d125",
+  "run_manifest_sha256": "badc7483451202df40c3250dc8d7fb831fe2e01d5bd3f1fd769b1fd14cd19f0a",
+  "run_records": 49,
+  "stages": [
+    {
+      "stage": "tune",
+      "expected": 45,
+      "completed": 45,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 0,
+      "started": "2026-08-05T16:21:43+00:00",
+      "last_write": "2026-08-05T16:31:46+00:00",
+      "complete": true
+    },
+    {
+      "stage": "main",
+      "expected": 120,
+      "completed": 4,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 116,
+      "started": "2026-08-05T16:40:10+00:00",
+      "last_write": "2026-08-05T16:40:53+00:00",
+      "complete": false
+    },
+    {
+      "stage": "replicate",
+      "expected": 40,
+      "completed": 0,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 40,
+      "started": "\u2014",
+      "last_write": "\u2014",
+      "complete": false
+    },
+    {
+      "stage": "sweep",
+      "expected": 20,
+      "completed": 0,
+      "failed": 0,
+      "divergent": 0,
+      "missing": 20,
+      "started": "\u2014",
+      "last_write": "\u2014",
+      "complete": false
+    }
+  ],
+  "seal_valid": false,
+  "seal_problems": [
+    "registry changed since sealing (added ['SCHEMA-138A79', 'SCHEMA-3E6286', 'SCHEMA-53AFB4', 'SCHEMA-80D861', 'SCHEMA-8BF111', 'SCHEMA-8EEB90', 'SCHEMA-E78BCE', 'SCHEMA-E8673C', 'SCHEMA-F4B961', 'SCHEMA-FF3276'], removed ['SCHEMA-15C65A', 'SCHEMA-2F71E1', 'SCHEMA-4C95E4', 'SCHEMA-573C72', 'SCHEMA-579DBC', 'SCHEMA-A09CE9', 'SCHEMA-BE33E5', 'SCHEMA-D74F38', 'SCHEMA-D783DB', 'SCHEMA-E2CC96'])"
+  ],
+  "independent_scholarly_review": false,
+  "external_timestamp": false,
+  "external_timestamp_reason": "git push and the GitHub API both return HTTP 403 in this environment; the history is preserved locally only.",
+  "n_archive_files": 167,
+  "test_summary": "======================= 242 passed, 4 warnings in 27.35s ======================="
+}

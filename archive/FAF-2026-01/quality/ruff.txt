@@ -1,0 +1,418 @@
+foundry/archspec/compiler.py:14:11: RUF022 [*] `__all__` is not sorted
+foundry/archspec/compiler.py:16:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/archspec/compiler.py:20:12: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/compiler.py:20:22: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/compiler.py:45:40: UP045 Use `X | None` for type annotations
+foundry/archspec/estimator.py:17:11: RUF022 [*] `__all__` is not sorted
+foundry/archspec/estimator.py:27:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/archspec/estimator.py:27:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/archspec/estimator.py:27:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/archspec/estimator.py:27:47: F401 [*] `typing.Optional` imported but unused
+foundry/archspec/estimator.py:30:8: PLR0402 [*] Use `from torch import nn` in lieu of alias
+foundry/archspec/estimator.py:47:11: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/estimator.py:92:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/estimator.py:123:12: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/estimator.py:123:17: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/archspec/estimator.py:125:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/estimator.py:165:12: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/estimator.py:165:17: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/archspec/library.py:21:11: RUF022 [*] `__all__` is not sorted
+foundry/archspec/library.py:23:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/archspec/library.py:23:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/archspec/library.py:23:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/archspec/library.py:23:1: I001 [*] Import block is un-sorted or un-formatted
+foundry/archspec/library.py:40:5: F401 [*] `foundry.archspec.spec.ShapeSignature` imported but unused
+foundry/archspec/library.py:46:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:75:30: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/library.py:99:9: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:123:28: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/archspec/library.py:123:34: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:123:55: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:147:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:193:12: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:304:35: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/library.py:304:63: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/library.py:313:10: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:25:11: RUF022 [*] `__all__` is not sorted
+foundry/archspec/spec.py:37:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/archspec/spec.py:37:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/archspec/spec.py:37:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/archspec/spec.py:37:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/archspec/spec.py:69:11: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/archspec/spec.py:74:30: UP037 [*] Remove quotes from type annotation
+foundry/archspec/spec.py:92:13: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:94:20: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/archspec/spec.py:100:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:108:27: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:108:46: UP037 [*] Remove quotes from type annotation
+foundry/archspec/spec.py:126:11: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:130:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:131:17: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/spec.py:132:20: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/spec.py:134:19: UP045 Use `X | None` for type annotations
+foundry/archspec/spec.py:136:24: UP045 Use `X | None` for type annotations
+foundry/archspec/spec.py:141:42: UP045 Use `X | None` for type annotations
+foundry/archspec/spec.py:162:9: SIM102 Use a single `if` statement instead of nested `if` statements
+foundry/archspec/spec.py:196:49: UP006 Use `list` instead of `List` for type annotation
+foundry/archspec/spec.py:200:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:216:27: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/archspec/spec.py:216:46: UP037 [*] Remove quotes from type annotation
+foundry/archspec/spec.py:233:46: UP037 [*] Remove quotes from type annotation
+foundry/benchmarks/base.py:17:11: RUF022 [*] `__all__` is not sorted
+foundry/benchmarks/base.py:20:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/benchmarks/base.py:20:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/benchmarks/base.py:20:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/benchmarks/base.py:20:31: F401 [*] `typing.List` imported but unused
+foundry/benchmarks/base.py:38:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:57:14: UP045 Use `X | None` for type annotations
+foundry/benchmarks/base.py:58:11: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:73:33: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:92:32: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:92:67: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:99:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:104:38: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:105:55: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/base.py:115:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/nested_reduction.py:41:11: RUF022 [*] `__all__` is not sorted
+foundry/benchmarks/nested_reduction.py:44:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/benchmarks/nested_reduction.py:44:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/benchmarks/nested_reduction.py:44:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/benchmarks/nested_reduction.py:44:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/benchmarks/nested_reduction.py:44:20: F401 [*] `typing.Any` imported but unused
+foundry/benchmarks/nested_reduction.py:71:17: RUF023 [*] `_Node.__slots__` is not sorted
+foundry/benchmarks/nested_reduction.py:73:28: UP045 Use `X | None` for type annotations
+foundry/benchmarks/nested_reduction.py:73:53: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/nested_reduction.py:73:58: UP037 [*] Remove quotes from type annotation
+foundry/benchmarks/nested_reduction.py:74:25: UP045 Use `X | None` for type annotations
+foundry/benchmarks/nested_reduction.py:85:17: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/nested_reduction.py:85:27: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/benchmarks/nested_reduction.py:85:56: RUF012 Mutable default value for class attribute
+foundry/benchmarks/nested_reduction.py:123:19: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/nested_reduction.py:132:37: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/nested_reduction.py:158:19: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:37:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/benchmarks/path_planning.py:37:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/benchmarks/path_planning.py:37:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/benchmarks/path_planning.py:37:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/benchmarks/path_planning.py:37:20: F401 [*] `typing.Any` imported but unused
+foundry/benchmarks/path_planning.py:37:47: F401 [*] `typing.Optional` imported but unused
+foundry/benchmarks/path_planning.py:55:17: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/benchmarks/path_planning.py:55:27: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/benchmarks/path_planning.py:55:46: RUF012 Mutable default value for class attribute
+foundry/benchmarks/path_planning.py:85:52: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:85:57: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/benchmarks/path_planning.py:89:20: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/benchmarks/path_planning.py:99:42: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/benchmarks/path_planning.py:99:63: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:99:68: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:100:14: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:100:19: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:106:63: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:118:39: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/benchmarks/path_planning.py:119:40: UP006 Use `list` instead of `List` for type annotation
+foundry/benchmarks/path_planning.py:195:52: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/cli.py:19:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/cli.py:68:12: RUF059 Unpacked variable `report` is never used
+foundry/cli.py:135:16: UP045 Use `X | None` for type annotations
+foundry/experiments/analyse.py:14:11: RUF022 [*] `__all__` is not sorted
+foundry/experiments/analyse.py:21:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/experiments/analyse.py:21:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/experiments/analyse.py:21:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/experiments/analyse.py:21:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/experiments/analyse.py:26:5: F401 [*] `foundry.experiments.study.REPLICATION_SUBSET` imported but unused
+foundry/experiments/analyse.py:86:51: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:86:56: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:91:32: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:92:19: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/experiments/analyse.py:92:25: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:92:35: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:92:49: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:98:11: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:98:21: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:99:12: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:99:22: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:100:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:100:25: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:100:30: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:121:31: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:122:24: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:124:10: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:139:21: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:139:31: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:139:61: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/experiments/analyse.py:140:43: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:141:12: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/analyse.py:155:59: UP045 Use `X | None` for type annotations
+foundry/experiments/analyse.py:164:64: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:166:10: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:188:17: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:211:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:211:24: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:230:68: PLR0124 Name compared with itself, consider replacing `gflops == gflops`
+foundry/experiments/analyse.py:252:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:273:18: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:324:20: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:349:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/analyse.py:379:16: UP045 Use `X | None` for type annotations
+foundry/experiments/report.py:9:11: RUF022 [*] `__all__` is not sorted
+foundry/experiments/report.py:15:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/experiments/report.py:15:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/experiments/report.py:15:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/experiments/report.py:19:5: F401 [*] `foundry.experiments.analyse.H1_ARCH` imported but unused
+foundry/experiments/report.py:20:5: F401 [*] `foundry.experiments.analyse.H2_ARCH` imported but unused
+foundry/experiments/report.py:44:33: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/report.py:53:22: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/report.py:54:8: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/report.py:64:14: F541 [*] f-string without any placeholders
+foundry/experiments/report.py:65:14: F541 [*] f-string without any placeholders
+foundry/experiments/report.py:67:14: F541 [*] f-string without any placeholders
+foundry/experiments/report.py:292:16: UP045 Use `X | None` for type annotations
+foundry/experiments/runner.py:26:11: RUF022 [*] `__all__` is not sorted
+foundry/experiments/runner.py:28:8: F401 [*] `json` imported but unused
+foundry/experiments/runner.py:33:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/experiments/runner.py:33:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/experiments/runner.py:33:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/experiments/runner.py:36:8: PLR0402 [*] Use `from torch import nn` in lieu of alias
+foundry/experiments/runner.py:74:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:87:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:88:21: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:88:31: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:89:14: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/runner.py:89:19: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:98:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:99:13: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:100:18: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:102:58: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:119:20: UP045 Use `X | None` for type annotations
+foundry/experiments/runner.py:129:23: UP045 Use `X | None` for type annotations
+foundry/experiments/runner.py:138:27: UP045 Use `X | None` for type annotations
+foundry/experiments/runner.py:138:52: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:165:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:181:66: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:184:30: UP045 Use `X | None` for type annotations
+foundry/experiments/runner.py:208:14: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/runner.py:208:19: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:262:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:263:21: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:263:31: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:264:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/runner.py:314:43: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:19:11: RUF022 [*] `__all__` is not sorted
+foundry/experiments/study.py:23:8: F401 [*] `os` imported but unused
+foundry/experiments/study.py:27:1: UP035 [*] Import from `collections.abc` instead: `Iterable`, `Sequence`
+foundry/experiments/study.py:27:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/experiments/study.py:27:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/experiments/study.py:27:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/experiments/study.py:38:40: F401 [*] `foundry.experiments.runner.RunResult` imported but unused
+foundry/experiments/study.py:71:18: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:74:27: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:78:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:86:48: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/experiments/study.py:86:65: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:113:28: UP045 Use `X | None` for type annotations
+foundry/experiments/study.py:113:37: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:113:66: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/study.py:136:11: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/study.py:161:37: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:188:21: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:193:12: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:193:22: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/experiments/study.py:193:39: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:232:44: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/study.py:232:49: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:233:10: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/study.py:233:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:244:50: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:244:70: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:253:14: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:253:24: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:253:36: UP006 Use `list` instead of `List` for type annotation
+foundry/experiments/study.py:257:10: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/experiments/study.py:265:16: UP045 Use `X | None` for type annotations
+foundry/models/__init__.py:4:1: I001 [*] Import block is un-sorted or un-formatted
+foundry/models/__init__.py:4:48: RUF100 [*] Unused `noqa` directive (unused: `F401`)
+foundry/models/__init__.py:5:41: RUF100 [*] Unused `noqa` directive (unused: `F401`)
+foundry/models/__init__.py:8:39: RUF100 [*] Unused `noqa` directive (unused: `F401`)
+foundry/models/__init__.py:11:11: RUF022 [*] `__all__` is not sorted
+foundry/models/baselines.py:21:11: RUF022 [*] `__all__` is not sorted
+foundry/models/baselines.py:26:8: PLR0402 [*] Use `from torch import nn` in lieu of alias
+foundry/models/baselines.py:36:5: F401 [*] `foundry.models.common.masked_mean` imported but unused
+foundry/models/baselines.py:57:30: UP045 Use `X | None` for type annotations
+foundry/models/baselines.py:95:9: RUF059 Unpacked variable `B` is never used
+foundry/models/baselines.py:150:30: UP045 Use `X | None` for type annotations
+foundry/models/baselines.py:182:30: UP045 Use `X | None` for type annotations
+foundry/models/baselines.py:227:30: UP045 Use `X | None` for type annotations
+foundry/models/builders.py:12:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/models/builders.py:12:31: F401 [*] `typing.Optional` imported but unused
+foundry/models/builders.py:14:8: PLR0402 [*] Use `from torch import nn` in lieu of alias
+foundry/models/builders.py:35:43: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/models/builders.py:36:9: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/models/common.py:18:11: RUF022 [*] `__all__` is not sorted
+foundry/models/common.py:29:8: F401 [*] `math` imported but unused
+foundry/models/common.py:34:8: PLR0402 [*] Use `from torch import nn` in lieu of alias
+foundry/models/common.py:51:20: UP045 Use `X | None` for type annotations
+foundry/models/common.py:54:54: UP037 [*] Remove quotes from type annotation
+foundry/models/common.py:61:40: UP045 Use `X | None` for type annotations
+foundry/models/common.py:107:58: UP045 Use `X | None` for type annotations
+foundry/models/common.py:108:24: UP045 Use `X | None` for type annotations
+foundry/models/common.py:146:35: UP045 Use `X | None` for type annotations
+foundry/models/common.py:147:24: UP045 Use `X | None` for type annotations
+foundry/models/common.py:183:26: UP045 Use `X | None` for type annotations
+foundry/models/rhsn.py:60:1: I001 [*] Import block is un-sorted or un-formatted
+foundry/models/rhsn.py:61:25: F401 [*] `dataclasses.dataclass` imported but unused
+foundry/models/rhsn.py:62:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/models/rhsn.py:62:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/models/rhsn.py:62:20: F401 [*] `typing.Dict` imported but unused
+foundry/models/rhsn.py:65:8: PLR0402 [*] Use `from torch import nn` in lieu of alias
+foundry/models/rhsn.py:71:5: F401 [*] `foundry.models.common.FeedForward` imported but unused
+foundry/models/rhsn.py:73:5: F401 [*] `foundry.models.common.SelfAttention` imported but unused
+foundry/models/rhsn.py:173:27: RUF046 Value being cast to `int` is already an integer
+foundry/models/rhsn.py:207:12: RUF059 Unpacked variable `P` is never used
+foundry/models/rhsn.py:216:29: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/models/rhsn.py:217:9: RUF059 Unpacked variable `B` is never used
+foundry/models/rhsn.py:217:15: RUF059 Unpacked variable `D` is never used
+foundry/models/rhsn.py:226:30: UP045 Use `X | None` for type annotations
+foundry/models/rhsn.py:235:12: RUF059 Unpacked variable `N` is never used
+foundry/models/rhsn.py:316:24: UP045 Use `X | None` for type annotations
+foundry/models/rhsn.py:316:51: UP045 Use `X | None` for type annotations
+foundry/models/rhsn.py:317:25: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:29:1: UP035 [*] Import from `collections.abc` instead: `Iterator`
+foundry/principles/registry.py:29:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/principles/registry.py:29:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/principles/registry.py:40:29: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:40:48: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:78:16: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:81:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:92:27: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:92:46: UP037 [*] Remove quotes from type annotation
+foundry/principles/registry.py:99:36: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:99:45: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:100:31: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:101:29: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:102:22: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:119:32: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:120:25: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:120:51: UP037 [*] Remove quotes from type annotation
+foundry/principles/registry.py:128:33: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:128:59: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:157:22: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:160:27: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:164:54: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:177:31: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:181:57: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/registry.py:181:62: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:222:28: UP045 Use `X | None` for type annotations
+foundry/principles/registry.py:228:29: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/registry.py:239:19: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:24:11: RUF022 [*] `__all__` is not sorted
+foundry/principles/schema.py:44:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/principles/schema.py:44:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/principles/schema.py:109:18: UP045 Use `X | None` for type annotations
+foundry/principles/schema.py:210:36: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:241:34: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:252:31: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:253:29: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:254:30: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:258:26: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:348:44: UP006 Use `list` instead of `List` for type annotation
+foundry/principles/schema.py:365:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/schema.py:378:27: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/schema.py:378:46: UP037 [*] Remove quotes from type annotation
+foundry/principles/schema.py:413:44: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/principles/seed_library.py:48:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+foundry/principles/seed_library.py:557:13: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/principles/seed_library.py:659:13: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/principles/seed_library.py:663:13: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:21:11: RUF022 [*] `__all__` is not sorted
+foundry/repro/package.py:31:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/repro/package.py:31:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/repro/package.py:31:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/repro/package.py:38:12: BLE001 Do not catch blind exception: `Exception`
+foundry/repro/package.py:58:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:59:18: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:60:18: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:61:17: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:62:18: UP006 Use `list` instead of `List` for type annotation
+foundry/repro/package.py:62:23: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:63:18: UP006 Use `list` instead of `List` for type annotation
+foundry/repro/package.py:65:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:69:20: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:70:10: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:82:33: UP045 Use `X | None` for type annotations
+foundry/repro/package.py:110:15: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:135:17: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:136:13: UP006 Use `list` instead of `List` for type annotation
+foundry/repro/package.py:136:18: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:137:15: UP006 Use `list` instead of `List` for type annotation
+foundry/repro/package.py:137:20: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/repro/package.py:185:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:189:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:191:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:194:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:197:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:200:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/repro/package.py:204:5: ISC004 Unparenthesized implicit string concatenation in collection
+foundry/stats/analysis.py:24:11: RUF022 [*] `__all__` is not sorted
+foundry/stats/analysis.py:40:1: UP035 [*] Import from `collections.abc` instead: `Sequence`
+foundry/stats/analysis.py:40:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+foundry/stats/analysis.py:40:1: UP035 `typing.List` is deprecated, use `list` instead
+foundry/stats/analysis.py:40:1: UP035 `typing.Tuple` is deprecated, use `tuple` instead
+foundry/stats/analysis.py:54:13: UP006 Use `list` instead of `List` for type annotation
+foundry/stats/analysis.py:56:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/stats/analysis.py:61:48: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/stats/analysis.py:125:17: UP045 Use `X | None` for type annotations
+foundry/stats/analysis.py:125:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/stats/analysis.py:126:12: UP006 Use `list` instead of `List` for type annotation
+foundry/stats/analysis.py:128:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/stats/analysis.py:159:12: UP006 Use `list` instead of `List` for type annotation
+foundry/stats/analysis.py:177:34: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/stats/analysis.py:200:62: RUF046 [*] Value being cast to `int` is already an integer
+foundry/stats/analysis.py:204:26: UP006 Use `tuple` instead of `Tuple` for type annotation
+foundry/stats/analysis.py:204:32: UP006 Use `list` instead of `List` for type annotation
+foundry/stats/analysis.py:204:45: UP006 Use `list` instead of `List` for type annotation
+foundry/stats/analysis.py:238:32: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/stats/analysis.py:263:26: UP006 Use `dict` instead of `Dict` for type annotation
+foundry/stats/analysis.py:269:41: UP045 Use `X | None` for type annotations
+foundry/stats/analysis.py:270:40: UP045 Use `X | None` for type annotations
+foundry/stats/analysis.py:270:59: UP006 Use `dict` instead of `Dict` for type annotation
+scripts/archive_faf_2026_01.py:28:1: UP035 `typing.Dict` is deprecated, use `dict` instead
+scripts/archive_faf_2026_01.py:28:1: UP035 `typing.List` is deprecated, use `list` instead
+scripts/archive_faf_2026_01.py:40:12: PLW1510 `subprocess.run` without explicit `check` argument
+scripts/archive_faf_2026_01.py:81:5: PLW1510 `subprocess.run` without explicit `check` argument
+scripts/archive_faf_2026_01.py:106:9: F841 Local variable `before` is assigned to but never used
+scripts/archive_faf_2026_01.py:127:20: UP006 Use `list` instead of `List` for type annotation
+scripts/archive_faf_2026_01.py:151:13: PLW1510 `subprocess.run` without explicit `check` argument
+scripts/archive_faf_2026_01.py:154:17: PLW1510 `subprocess.run` without explicit `check` argument
+scripts/archive_faf_2026_01.py:162:13: PLW1510 `subprocess.run` without explicit `check` argument
+scripts/archive_faf_2026_01.py:172:21: UP006 Use `list` instead of `List` for type annotation
+scripts/archive_faf_2026_01.py:172:26: UP006 Use `dict` instead of `Dict` for type annotation
+scripts/export_runs.py:7:1: I001 [*] Import block is un-sorted or un-formatted
+scripts/export_runs.py:9:21: F401 [*] `pathlib.Path` imported but unused
+scripts/export_runs.py:10:8: F401 [*] `torch` imported but unused
+scripts/export_runs.py:25:25: SIM115 Use a context manager for opening files
+scripts/export_runs.py:74:5: FURB122 [*] Use of `fh.write` in a for loop
+scripts/export_runs.py:88:29: UP031 Use format specifiers instead of percent format
+scripts/export_runs.py:92:4: SIM115 Use a context manager for opening files
+scripts/export_runs.py:96:7: F541 [*] f-string without any placeholders
+scripts/export_runs.py:97:1: I001 [*] Import block is un-sorted or un-formatted
+scripts/status_report.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+scripts/status_report.py:3:45: F401 [*] `sys` imported but unused
+scripts/status_report.py:5:21: F401 [*] `pathlib.Path` imported but unused
+scripts/status_report.py:21:12: PLW1510 `subprocess.run` without explicit `check` argument
+scripts/status_report.py:73:11: SIM115 Use a context manager for opening files
+tests/test_cyclic_model.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+tests/test_cyclic_model.py:2:8: F401 [*] `json` imported but unused
+tests/test_foundry_analysis.py:60:9: FURB122 [*] Use of `fh.write` in a for loop
+tests/test_foundry_analysis.py:114:9: F841 Local variable `recs` is assigned to but never used
+tests/test_foundry_benchmarks.py:7:1: I001 [*] Import block is un-sorted or un-formatted
+tests/test_foundry_benchmarks.py:54:9: RUF059 Unpacked variable `bench` is never used
+tests/test_foundry_benchmarks.py:117:28: PERF102 When using only the values of a dict use the `values()` method
+tests/test_foundry_models.py:10:72: F401 [*] `foundry.archspec.estimator.measure_flops` imported but unused
+tests/test_foundry_models.py:11:38: F401 [*] `foundry.archspec.library.BASE_CONFIG` imported but unused
+tests/test_foundry_models.py:22:38: F401 [*] `foundry.models.baselines.SelectiveSSM` imported but unused
+tests/test_foundry_models.py:160:17: RUF012 Mutable default value for class attribute
+tests/test_foundry_principles.py:25:14: C408 Unnecessary `dict()` call (rewrite as a literal)
+tests/test_series_approx.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+tests/test_trig_approx.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+Found 416 errors.
+[*] 91 fixable with the `--fix` option (267 hidden fixes can be enabled with the `--unsafe-fixes` option).

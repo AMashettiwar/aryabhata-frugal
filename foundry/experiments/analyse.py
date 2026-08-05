@@ -11,23 +11,23 @@ constants, so re-running it on the same records must produce the same verdict.
 """
 from __future__ import annotations
 
-__all__ = ["analyse", "PRIMARY_METRIC", "H1_COMPARATORS", "H2_COMPARATORS"]
+__all__ = ["H1_COMPARATORS", "H2_COMPARATORS", "PRIMARY_METRIC", "analyse"]
 
 import argparse
 import json
 import math
 from collections import defaultdict
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 import numpy as np
 
 from foundry.experiments.study import (
-    REPLICATION_SUBSET,
     StudyConfig,
-    load_results,
     select_learning_rates,
 )
+from foundry.provenance.records import verify_records
 from foundry.stats.analysis import (
     Comparison,
     SuccessCriteria,
@@ -83,21 +83,36 @@ MAX_EXCLUDED_SEEDS = 2
 
 
 # ── record handling ────────────────────────────────────────────────────
-def _load_stage(results_dir: Path, stage: str) -> List[Dict[str, Any]]:
-    return [r for r in load_results(sorted(results_dir.glob(f"{stage}_*.jsonl")))
-            if r.get("stage") == stage]
+def _load_stage(results_dir: Path, stage: str
+                ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Load a stage's records, admitting only those whose hash verifies.
+
+    A record whose ``record_sha256`` does not recompute has been edited since it
+    was written. It is excluded from analysis *and reported*, because a silently
+    dropped record is indistinguishable from one that never ran.
+
+    Legacy records written before hash sealing carry no ``record_sha256``.
+    They are admitted, but counted and reported as unsealed, so a mixed corpus
+    cannot pass itself off as fully verified.
+    """
+    paths = sorted(p for p in results_dir.glob(f"{stage}_*.jsonl")
+                   if "items" not in p.name)
+    report = verify_records(paths)
+    admitted = [r for r in report.valid + report.unsealed
+                if r.get("stage") == stage]
+    return admitted, report.to_dict()
 
 
-def _by_spec(records: Sequence[Dict[str, Any]], metric: str
-             ) -> Tuple[Dict[str, List[float]], Dict[str, Any]]:
+def _by_spec(records: Sequence[dict[str, Any]], metric: str
+             ) -> tuple[dict[str, list[float]], dict[str, Any]]:
     """Group the metric by architecture, applying the exclusion rule.
 
     Percentage points, so that the preregistered 5.0 threshold reads in the same
     units as the reported effect.
     """
-    kept: Dict[str, List[float]] = defaultdict(list)
-    seeds: Dict[str, List[int]] = defaultdict(list)
-    excluded: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    kept: dict[str, list[float]] = defaultdict(list)
+    seeds: dict[str, list[int]] = defaultdict(list)
+    excluded: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in records:
         name = r["spec_name"]
         if r["diverged"] or metric not in r["metrics"]:
@@ -118,10 +133,10 @@ def _by_spec(records: Sequence[Dict[str, Any]], metric: str
 
 
 def _item_vectors(results_dir: Path, stage: str, spec: str, split: str,
-                  lr_by_spec: Dict[str, float], seeds: Sequence[int]
-                  ) -> List[np.ndarray]:
+                  lr_by_spec: dict[str, float], seeds: Sequence[int]
+                  ) -> list[np.ndarray]:
     """Per-item correctness vectors for one architecture, ordered by seed."""
-    out: List[np.ndarray] = []
+    out: list[np.ndarray] = []
     lr = lr_by_spec.get(spec)
     if lr is None:
         return out
@@ -136,9 +151,9 @@ def _item_vectors(results_dir: Path, stage: str, spec: str, split: str,
 
 
 # ── comparison construction ────────────────────────────────────────────
-def _family(values: Dict[str, List[float]], pairs: Sequence[Tuple[str, str]],
-            metric: str, alpha: float) -> List[Comparison]:
-    comps: List[Comparison] = []
+def _family(values: dict[str, list[float]], pairs: Sequence[tuple[str, str]],
+            metric: str, alpha: float) -> list[Comparison]:
+    comps: list[Comparison] = []
     for a, b in pairs:
         comps.append(compare_seeds(
             values.get(a, []), values.get(b, []),
@@ -152,7 +167,7 @@ def _family(values: Dict[str, List[float]], pairs: Sequence[Tuple[str, str]],
     return comps
 
 
-def _find(comps: Sequence[Comparison], a: str, b: str) -> Optional[Comparison]:
+def _find(comps: Sequence[Comparison], a: str, b: str) -> Comparison | None:
     for c in comps:
         if c.a_name == a and c.b_name == b:
             return c
@@ -161,19 +176,25 @@ def _find(comps: Sequence[Comparison], a: str, b: str) -> Optional[Comparison]:
 
 # ── main analysis ──────────────────────────────────────────────────────
 def analyse(results_dir: Path = Path("results"),
-            out_json: Path = Path("results/analysis.json")) -> Dict[str, Any]:
+            out_json: Path = Path("results/analysis.json")) -> dict[str, Any]:
     cfg = StudyConfig()
-    out: Dict[str, Any] = {
+    out: dict[str, Any] = {
         "study_id": "FAF-2026-01",
         "primary_metric": PRIMARY_METRIC,
         "criteria": CRITERIA.to_dict(),
         "stages_present": {},
     }
 
-    tune = _load_stage(results_dir, "tune")
-    main = _load_stage(results_dir, "main")
-    repl = _load_stage(results_dir, "replicate")
-    sweep = _load_stage(results_dir, "sweep")
+    tune, tune_integrity = _load_stage(results_dir, "tune")
+    main, main_integrity = _load_stage(results_dir, "main")
+    repl, repl_integrity = _load_stage(results_dir, "replicate")
+    sweep, sweep_integrity = _load_stage(results_dir, "sweep")
+    out["record_integrity"] = {
+        "tune": tune_integrity, "main": main_integrity,
+        "replicate": repl_integrity, "sweep": sweep_integrity,
+    }
+    out["all_records_hash_valid"] = all(
+        r["clean"] for r in out["record_integrity"].values())
     for name, recs in (("tune", tune), ("main", main),
                        ("replicate", repl), ("sweep", sweep)):
         out["stages_present"][name] = len(recs)
@@ -185,7 +206,7 @@ def analyse(results_dir: Path = Path("results"),
         expected = len(cfg.tuning_lrs) * len(cfg.tuning_seeds)
         # Architectures whose tuning was incomplete used a fallback learning
         # rate. That is a real asymmetry in the comparison and is published.
-        counts: Dict[str, int] = defaultdict(int)
+        counts: dict[str, int] = defaultdict(int)
         for r in tune:
             counts[r["spec_name"]] += 1
         out["undertuned_architectures"] = sorted(
@@ -208,7 +229,7 @@ def analyse(results_dir: Path = Path("results"),
     wide_values, _ = _by_spec(main, "test_ood_wide_accuracy")
     out["exclusions"] = excl
 
-    budgets: Dict[str, Dict[str, float]] = {}
+    budgets: dict[str, dict[str, float]] = {}
     for r in main:
         budgets.setdefault(r["spec_name"], {
             "params": r["params"],
@@ -249,7 +270,7 @@ def analyse(results_dir: Path = Path("results"),
     out["confirmatory_family"] = [c.to_dict() for c in confirmatory]
 
     # ── replication ────────────────────────────────────────────────────
-    replication_support: Dict[str, bool] = {}
+    replication_support: dict[str, bool] = {}
     if repl:
         rvalues, rexcl = _by_spec(repl, REPLICATION_METRIC)
         out["replication"] = {
@@ -270,30 +291,30 @@ def analyse(results_dir: Path = Path("results"),
         out["replication"] = {"status": "not_run"}
 
     # ── attribution family ─────────────────────────────────────────────
-    attribution: Dict[str, Any] = {}
+    attribution: dict[str, Any] = {}
     for arch, variants in ATTRIBUTION_VARIANTS.items():
         if arch not in values:
             continue
         vpairs = [(arch, v) for v, _, _ in variants if v in values]
         vcomps = _family(values, vpairs, PRIMARY_METRIC, CRITERIA.alpha)
-        rows = []
+        rows: list[dict[str, Any]] = []
         for (variant, principle, description) in variants:
-            c = _find(vcomps, arch, variant)
-            if c is None:
+            comp: Comparison | None = _find(vcomps, arch, variant)
+            if comp is None:
                 rows.append({"variant": variant, "status": "not_run"})
                 continue
             rows.append({
                 "variant": variant, "principle": principle,
                 "intervention": description,
-                "delta_pp": c.absolute_difference,
-                "ci": [c.diff_ci_low, c.diff_ci_high],
-                "cliffs_delta": c.cliffs_delta,
-                "p_corrected": c.p_corrected,
+                "delta_pp": comp.absolute_difference,
+                "ci": [comp.diff_ci_low, comp.diff_ci_high],
+                "cliffs_delta": comp.cliffs_delta,
+                "p_corrected": comp.p_corrected,
                 # "Removal hurts" is the evidence: the intact model must be
                 # significantly better than the variant with the piece removed.
-                "removal_hurts": (c.absolute_difference > 0
-                                  and not math.isnan(c.p_corrected)
-                                  and c.p_corrected <= CRITERIA.alpha),
+                "removal_hurts": (comp.absolute_difference > 0
+                                  and not math.isnan(comp.p_corrected)
+                                  and comp.p_corrected <= CRITERIA.alpha),
             })
         attribution[arch] = {"comparisons": rows}
     out["attribution"] = attribution
@@ -321,19 +342,19 @@ def analyse(results_dir: Path = Path("results"),
         out["strength_sweep"] = {"status": "not_run"}
 
     # ── intervention: force the halting policy on trained models ───────
-    interventions: Dict[str, Any] = {}
+    interventions: dict[str, Any] = {}
     for name in sorted(values):
-        rows = {}
+        by_depth: dict[str, list[float]] = {}
         for r in main:
             if r["spec_name"] != name or r["diverged"]:
                 continue
             for k, v in r["metrics"].items():
                 if k.startswith("intervention_T"):
-                    rows.setdefault(k, []).append(100.0 * v)
-        if not rows:
+                    by_depth.setdefault(k, []).append(100.0 * v)
+        if not by_depth:
             continue
         base = float(np.mean(values[name]))
-        entry = {k: float(np.mean(v)) for k, v in sorted(rows.items())}
+        entry = {k: float(np.mean(v)) for k, v in sorted(by_depth.items())}
         t1 = entry.get("intervention_T1_accuracy")
         interventions[name] = {
             "by_forced_depth": entry,
@@ -346,9 +367,10 @@ def analyse(results_dir: Path = Path("results"),
     out["interventions"] = interventions
 
     # ── verdicts ───────────────────────────────────────────────────────
-    verdicts: Dict[str, Any] = {}
+    verdicts: dict[str, Any] = {}
     for arch in (H1_ARCH, H2_ARCH):
-        primary = _find(confirmatory, arch, PRIMARY_COMPARATOR)
+        primary: Comparison | None = _find(
+            confirmatory, arch, PRIMARY_COMPARATOR)
         gate = _find(confirmatory, arch, COMPUTE_GATE_COMPARATOR)
         if primary is None:
             verdicts[arch] = {"verdict": "not_run"}
@@ -376,7 +398,7 @@ def analyse(results_dir: Path = Path("results"),
     return out
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Analyse study results")
     ap.add_argument("--results", type=Path, default=Path("results"))
     ap.add_argument("--out", type=Path, default=Path("results/analysis.json"))

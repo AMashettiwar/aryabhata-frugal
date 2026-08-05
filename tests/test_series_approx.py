@@ -1,9 +1,16 @@
 """Tests for series_approx — 55 tests."""
 import math
+
 import numpy as np
 import pytest
+
 from aryabhata_frugal.series_approx import (
-    sqrt, cbrt, reciprocal, pi_madhava, pi_aryabhata, isqrt
+    cbrt,
+    isqrt,
+    pi_aryabhata,
+    pi_madhava,
+    reciprocal,
+    sqrt,
 )
 
 TOL = 1e-8

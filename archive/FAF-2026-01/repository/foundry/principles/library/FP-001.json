@@ -1,0 +1,71 @@
+{
+  "principle_id": "FP-001",
+  "neutral_name": "Priority-ordered override in a conflicting rule set",
+  "provenance": {
+    "work_title": "Aṣṭādhyāyī",
+    "passage_ref": "1.4.2 (vipratiṣedhe paraṁ kāryam)",
+    "tradition": "Vyākaraṇa (grammatical science)",
+    "source_language": "Sanskrit",
+    "edition": "O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
+    "editor_or_translator": "Otto Böhtlingk (ed.)",
+    "approximate_date": "c. 5th–4th century BCE (conventional dating; contested)",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": "vipratiṣedhe paraṁ kāryam",
+    "notes": "The sūtra is four words long. Everything below is a reading of it, and the commentarial tradition itself supplies most of the operative content via the paribhāṣā literature."
+  },
+  "scholarly_interpretation": {
+    "summary": "In a conflict between two rules of otherwise equal applicability, the rule occurring later in the text's fixed order takes effect. The commentarial tradition supplements this with a specificity override: a special rule blocks the general rule it is an exception to, independently of textual position.",
+    "held_by": "Mainstream commentarial reading (Kātyāyana's vārttikas, Patañjali's Mahābhāṣya); followed in modern accounts by G. Cardona, Pāṇini: His Work and Its Traditions (1997), and P. Kiparsky, Pāṇini as a Variationist (1979).",
+    "is_contested": true,
+    "dissent": "Whether 'para' denotes textual posteriority or relative strength is debated; the two readings coincide on many derivations and diverge on others."
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "'para' denotes the more desired or stronger operation rather than the textually subsequent one, making conflict resolution a strength ordering that need not follow the text's sequence.",
+      "held_by": "Minority reading discussed in Cardona (1997), §on rule conflict.",
+      "is_contested": true,
+      "dissent": ""
+    },
+    {
+      "summary": "Conflict resolution is primarily specificity-driven: the narrower rule wins, and textual order is a tie-breaker of last resort rather than the governing criterion.",
+      "held_by": "Reading emphasised in the paribhāṣā literature, e.g. Nāgeśa Bhaṭṭa, Paribhāṣenduśekhara (18th c.).",
+      "is_contested": false,
+      "dissent": ""
+    }
+  ],
+  "confidence": "high",
+  "mathematical_definition": "Let R = {r_1..r_K} be a finite set of partial functions on a state space S, each with an applicability predicate a_k: S -> {0,1}. Let <= be a total order on R (priority) and let ⊑ be a partial order encoding specificity, where r_i ⊑ r_j means r_i's applicability set is contained in r_j's. The update is u(s) = r_{k*}(s) with k* = argmax over {k : a_k(s)=1} under the lexicographic order (specificity first, priority second). Exactly one rule fires per state; no averaging over applicable rules is permitted.",
+  "invariance_or_constraint": "Winner-take-all: the update is invariant to the scores of all applicable rules other than the selected one. Adding a lower-priority applicable rule cannot change the output — a property a softmax mixture over rules does not have.",
+  "computational_operator": "Priority-masked hard routing: score experts, mask by an applicability gate, select the unique highest-ranked survivor with a straight-through estimator for gradients.",
+  "expected_inductive_bias": "Favours hypotheses in which exceptions preempt defaults cleanly, so that a rare special case does not have to overcome the accumulated evidence of a frequent general case.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_on_exception_items",
+    "direction": "increase",
+    "versus": "softmax-mixture routing of equal parameter count and FLOPs",
+    "minimum_effect": 5.0,
+    "condition": "training distribution contains a general pattern and a rare conflicting exception at a frequency ratio of at least 10:1",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "reasoning",
+    "continual_learning"
+  ],
+  "related_modern_methods": [
+    "Mixture-of-experts with top-1 hard routing (Switch Transformer)",
+    "Default logic and answer-set programming",
+    "Elsewhere Condition / blocking in generative phonology",
+    "Decision lists (Rivest 1987)"
+  ],
+  "no_advantage_conditions": [
+    "No genuine exceptions exist in the data, so no conflict ever arises",
+    "Exceptions are frequent enough that a soft mixture models them well",
+    "Hard selection destroys gradient signal at the scale being trained"
+  ],
+  "review_status": "draft",
+  "reviewer_challenges": [],
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
+}

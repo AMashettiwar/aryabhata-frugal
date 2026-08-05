@@ -14,10 +14,11 @@ carry scientific weight and are enforced by construction:
 """
 from __future__ import annotations
 
-__all__ = ["TaskMeta", "Split", "Benchmark"]
+__all__ = ["Benchmark", "Split", "TaskMeta"]
 
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any
 
 import torch
 
@@ -35,7 +36,7 @@ class TaskMeta:
     cls_id: int = 1
     description: str = ""
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -54,11 +55,29 @@ class Split:
     #: a soft target uniform over the valid set and scoring credits any member,
     #: so a model is not punished for breaking a tie differently than the
     #: generator did.
-    y_valid: Optional[torch.Tensor] = None
-    meta: Dict[str, Any] = field(default_factory=dict)
+    y_valid: torch.Tensor | None = None
+    meta: dict[str, Any] = field(default_factory=dict)
 
     def __len__(self) -> int:
         return int(self.x.shape[0])
+
+    def content_hash(self) -> str:
+        """SHA-256 over the split's tokens, labels and difficulty.
+
+        Computed at generation time and stored in ``meta['content_sha256']`` by
+        :meth:`Benchmark.build_all`, so a run record can cite the hash of the
+        data it actually trained on rather than a hash recomputed later from
+        code that may since have changed.
+        """
+        from foundry.provenance.hashing import hash_json, hash_tensor
+        return hash_json({
+            "name": self.name,
+            "x": hash_tensor(self.x),
+            "y": hash_tensor(self.y),
+            "difficulty": hash_tensor(self.difficulty),
+            "y_valid": hash_tensor(self.y_valid) if self.y_valid is not None else None,
+            "n": len(self),
+        })
 
     def majority_class_rate(self) -> float:
         """Accuracy of always predicting this split's most frequent label.
@@ -70,7 +89,7 @@ class Split:
             return 0.0
         return float(torch.bincount(self.y).max()) / len(self)
 
-    def length_summary(self) -> Dict[str, float]:
+    def length_summary(self) -> dict[str, float]:
         L = self.lengths.float()
         return {"min": float(L.min()), "p05": float(L.quantile(0.05)),
                 "mean": float(L.mean()), "p95": float(L.quantile(0.95)),
@@ -89,20 +108,30 @@ class Benchmark:
     def generate(self, split: str, n: int, seed: int) -> Split:  # pragma: no cover
         raise NotImplementedError
 
-    def build_all(self, sizes: Dict[str, int], data_seed: int) -> Dict[str, Split]:
+    def build_all(self, sizes: dict[str, int], data_seed: int) -> dict[str, Split]:
         """Materialise every requested split from one root data seed.
 
         Each split gets a distinct derived seed so that enlarging one split does
         not shift the contents of another — otherwise a change to the test-set
         size would silently change the training set.
         """
-        out: Dict[str, Split] = {}
+        out: dict[str, Split] = {}
         for i, (name, n) in enumerate(sorted(sizes.items())):
-            out[name] = self.generate(name, n, seed=data_seed * 1000 + i)
+            split = self.generate(name, n, seed=data_seed * 1000 + i)
+            # Hash at generation time, not on demand later. A hash recomputed
+            # after the fact is a hash of whatever the generator does *now*,
+            # which is exactly the thing it is supposed to detect changing.
+            split.meta["content_sha256"] = split.content_hash()
+            split.meta["generated_by_data_seed"] = data_seed
+            out[name] = split
         return out
 
-    def overlap_report(self, splits: Dict[str, Split],
-                       train_split: str = "train") -> Dict[str, Any]:
+    def split_hashes(self, splits: dict[str, Split]) -> dict[str, str]:
+        """Stored split hashes, for citation in a run record."""
+        return {name: sp.meta.get("content_sha256", "") for name, sp in splits.items()}
+
+    def overlap_report(self, splits: dict[str, Split],
+                       train_split: str = "train") -> dict[str, Any]:
         """Report length and difficulty overlap between train and OOD splits.
 
         Depth-generalisation claims are worthless if the OOD split is merely
@@ -112,7 +141,7 @@ class Benchmark:
         """
         tr = splits[train_split]
         tr_lo, tr_hi = float(tr.lengths.min()), float(tr.lengths.max())
-        rep: Dict[str, Any] = {
+        rep: dict[str, Any] = {
             "train_lengths": tr.length_summary(),
             "train_difficulty": sorted({int(d) for d in tr.difficulty.tolist()}),
             "splits": {},

@@ -1,0 +1,9 @@
+{
+  "sealed": true,
+  "valid": false,
+  "created_at": "2026-08-05T06:08:52+00:00",
+  "preregistration_path": "docs/PREREGISTRATION.md",
+  "problems": [
+    "registry changed since sealing (added ['SCHEMA-138A79', 'SCHEMA-3E6286', 'SCHEMA-53AFB4', 'SCHEMA-80D861', 'SCHEMA-8BF111', 'SCHEMA-8EEB90', 'SCHEMA-E78BCE', 'SCHEMA-E8673C', 'SCHEMA-F4B961', 'SCHEMA-FF3276'], removed ['SCHEMA-15C65A', 'SCHEMA-2F71E1', 'SCHEMA-4C95E4', 'SCHEMA-573C72', 'SCHEMA-579DBC', 'SCHEMA-A09CE9', 'SCHEMA-BE33E5', 'SCHEMA-D74F38', 'SCHEMA-D783DB', 'SCHEMA-E2CC96'])"
+  ]
+}

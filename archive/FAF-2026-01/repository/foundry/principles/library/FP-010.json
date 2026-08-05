@@ -1,0 +1,66 @@
+{
+  "principle_id": "FP-010",
+  "neutral_name": "Fixed-point iteration of a shared operator with quiescence halting",
+  "provenance": {
+    "work_title": "Aṣṭādhyāyī",
+    "passage_ref": "derivational procedure as a whole (as reconstructed by the commentarial tradition)",
+    "tradition": "Vyākaraṇa (grammatical science)",
+    "source_language": "Sanskrit",
+    "edition": "O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
+    "editor_or_translator": "Otto Böhtlingk (ed.)",
+    "approximate_date": "c. 5th–4th century BCE (conventional dating; contested)",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "This is the most heavily modernised record in the library. The text is a rule collection; describing its use as a rewriting system that runs to a fixed point is a 20th-century formalisation."
+  },
+  "scholarly_interpretation": {
+    "summary": "A derivation proceeds by repeatedly applying whichever rules are applicable to the current form, re-examining the result after each application, and stopping when no rule applies. The same fixed rule set is consulted at every step; the number of steps is not fixed in advance and varies by input.",
+    "held_by": "Formal-grammar reading of the derivational procedure; developed in the literature comparing the grammar to rewriting systems, e.g. S. D. Joshi and P. Kiparsky's work on rule interaction, and Cardona (1997) on derivational order.",
+    "is_contested": true,
+    "dissent": "Whether the text presupposes a procedural derivation at all, or states conditions that a well-formed derivation must satisfy, is a live question."
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The rules are declarative well-formedness conditions rather than an ordered procedure; the step-by-step derivation is a pedagogical device of the commentaries.",
+      "held_by": "Declarative reading argued in parts of the modern literature.",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "medium",
+  "mathematical_definition": "Let Phi: S -> S be a single parameterised operator and s_0 an encoded input. Define s_{t+1} = Phi(s_t) and a halting predicate h_t = sigma(w · s_t). The output is s_T with T = min{t : cumulative halting mass exceeds 1 - eps}, T bounded by T_max. All iterations share one parameter set, so parameter count is independent of T, and expected compute scales with the input-dependent T rather than with a fixed architectural depth.",
+  "invariance_or_constraint": "Parameter sharing across iterations: the transition applied at step t is identical for all t, so the model cannot encode step-specific behaviour and must express the computation as one repeatable move.",
+  "computational_operator": "Weight-tied recurrent refinement block with adaptive halting and a ponder-cost penalty on expected iteration count.",
+  "expected_inductive_bias": "Biases towards solutions expressible as iterating one transformation, which extrapolate to instances needing more iterations than any seen in training, at the cost of being unable to specialise by depth.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_at_unseen_greater_depth",
+    "direction": "increase",
+    "versus": "an untied stack matched on applied FLOPs and training tokens",
+    "minimum_effect": 5.0,
+    "condition": "test items require more composition steps than any training item",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "reasoning",
+    "planning",
+    "continual_learning"
+  ],
+  "related_modern_methods": [
+    "Universal Transformer (Dehghani et al. 2019)",
+    "Adaptive Computation Time (Graves 2016)",
+    "Deep equilibrium models (Bai et al. 2019)",
+    "Iterative refinement decoders and diffusion-style denoising loops"
+  ],
+  "no_advantage_conditions": [
+    "The task needs depth-specialised transformations that tying forbids",
+    "Required iteration count is constant across inputs",
+    "Test depth never exceeds training depth, removing the extrapolation gap"
+  ],
+  "review_status": "draft",
+  "reviewer_challenges": [],
+  "reviewer_identity": "",
+  "review_process": "",
+  "authored_by": "Claude (Anthropic model) acting as the automated Textual Formalization Team for study FAF-2026-01. NOT a Sanskritist, NOT a qualified textual scholar.",
+  "schema_version": "1.1.0"
+}

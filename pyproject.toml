@@ -49,3 +49,76 @@ markers = [
 [tool.black]
 line-length = 88
 target-version = ["py39","py310","py311","py312"]
+
+# ── linting ───────────────────────────────────────────────────────────────
+# Curated rather than "everything ruff knows": each family below catches a class
+# of defect that has actually cost this project time. Style-only families that
+# would fight the existing formatting are left off deliberately, so that a
+# non-empty ruff run always means something is wrong.
+[tool.ruff]
+line-length = 90
+target-version = "py39"
+extend-exclude = ["archive", "out"]
+
+[tool.ruff.lint]
+select = [
+  "F",      # pyflakes: undefined names, unused imports, unreachable code
+  "E", "W", # pycodestyle errors and warnings
+  "I",      # import sorting
+  "UP",     # pyupgrade: modern syntax for the declared target version
+  "B",      # bugbear: mutable defaults, loop-variable capture, silent excepts
+  "C4",     # comprehension simplifications
+  "SIM",    # simplifiable constructs
+  "RUF",    # ruff-specific, incl. unused-noqa and mutable class defaults
+  "ARG",    # unused arguments (catches renamed-but-not-rewired parameters)
+  "PIE",    # unnecessary constructs
+]
+ignore = [
+  "E501",    # line length is enforced by the formatter, not the linter
+  "B008",    # function call in default arg: intentional for Path() defaults
+  "SIM108",  # ternary-instead-of-if often reads worse in numeric code
+  "ARG002",  # unused method argument: required by uniform model signatures
+  "ARG005",  # unused lambda argument: required by uniform builder signatures
+  # Prose in docstrings uses typographic characters (em dash, multiplication
+  # sign, Greek letters, IAST diacritics). These are intentional, and the
+  # ambiguous-character rules would fight the documentation.
+  "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests legitimately import for side effects and shadow names in fixtures.
+"tests/*" = ["ARG001", "ARG002", "B018"]
+# Re-export modules exist to expose names.
+"foundry/*/__init__.py" = ["F401"]
+"foundry/models/__init__.py" = ["F401"]
+# The aryabhata_frugal package and its tests predate this project and use a
+# deliberately compact one-line style. Reformatting a working, tested package as
+# a side effect of repairing the research infrastructure would be churn, so its
+# statement-layout rules are scoped off rather than silenced globally.
+"aryabhata_frugal/*" = ["E701", "E702", "E731"]
+"tests/test_trig_approx.py" = ["E701", "E702"]
+"tests/test_series_approx.py" = ["E701", "E702"]
+"tests/test_cyclic_model.py" = ["E701", "E702"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["foundry", "aryabhata_frugal"]
+
+# ── type checking ─────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.11"
+files = ["foundry"]
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = true
+exclude = ["archive/", "out/"]
+
+[[tool.mypy.overrides]]
+# torch.nn.Module.__getattr__ returns Tensor | Module for every buffer and
+# submodule access, so registered buffers and ModuleList indexing type as a
+# union no matter how they are annotated. Suppressed for model code only; the
+# rest of the package is checked strictly.
+module = ["foundry.models.*"]
+disable_error_code = ["index", "arg-type", "return-value", "union-attr", "operator"]

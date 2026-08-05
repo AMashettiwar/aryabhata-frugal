@@ -24,6 +24,8 @@ particular way. The mathematics stands or falls on its own.
 """
 from __future__ import annotations
 
+from typing import Any
+
 from foundry.principles.registry import PrincipleRegistry
 from foundry.principles.schema import (
     Confidence,
@@ -45,12 +47,14 @@ AUTHOR = (
     "scholar."
 )
 
-_BOHTLINGK = dict(
-    edition="O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
-    editor_or_translator="Otto Böhtlingk (ed.)",
-    license_status=LicenseStatus.PUBLIC_DOMAIN,
-    translation_license_status=LicenseStatus.PUBLIC_DOMAIN,
-)
+#: Shared edition fields, splatted into ``Provenance(**_BOHTLINGK)``. Annotated
+#: as a mapping to Any because the values mix ``str`` and ``LicenseStatus``.
+_BOHTLINGK: dict[str, Any] = {
+    "edition": "O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
+    "editor_or_translator": "Otto Böhtlingk (ed.)",
+    "license_status": LicenseStatus.PUBLIC_DOMAIN,
+    "translation_license_status": LicenseStatus.PUBLIC_DOMAIN,
+}
 
 
 def build() -> PrincipleRegistry:

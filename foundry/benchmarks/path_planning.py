@@ -34,7 +34,8 @@ __all__ = ["GraphPathPlanning"]
 
 import random
 from collections import deque
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from collections.abc import Sequence
+from typing import Callable, ClassVar
 
 import torch
 
@@ -52,7 +53,7 @@ class GraphPathPlanning(Benchmark):
     ood_splits = ("test_ood_far",)
 
     #: (min_distance, max_distance) per split.
-    SPLIT_SPEC: Dict[str, Tuple[int, int]] = {
+    SPLIT_SPEC: ClassVar[dict[str, tuple[int, int]]] = {
         "train":        (1, 3),
         "val_id":       (1, 3),
         "test_id":      (1, 3),
@@ -82,11 +83,11 @@ class GraphPathPlanning(Benchmark):
         )
 
     # ------------------------------------------------------------------
-    def _random_graph(self, rng: random.Random) -> List[Tuple[int, int]]:
+    def _random_graph(self, rng: random.Random) -> list[tuple[int, int]]:
         """Random spanning tree plus extra edges, so the graph is connected."""
         nodes = list(range(self.n_nodes))
         rng.shuffle(nodes)
-        edges: set[Tuple[int, int]] = set()
+        edges: set[tuple[int, int]] = set()
         for i in range(1, self.n_nodes):
             j = rng.randrange(i)
             a, b = nodes[i], nodes[j]
@@ -96,14 +97,14 @@ class GraphPathPlanning(Benchmark):
             edges.add((min(a, b), max(a, b)))
         return sorted(edges)
 
-    def _adjacency(self, edges: Sequence[Tuple[int, int]]) -> List[List[int]]:
-        adj: List[List[int]] = [[] for _ in range(self.n_nodes)]
+    def _adjacency(self, edges: Sequence[tuple[int, int]]) -> list[list[int]]:
+        adj: list[list[int]] = [[] for _ in range(self.n_nodes)]
         for a, b in edges:
             adj[a].append(b)
             adj[b].append(a)
         return adj
 
-    def _bfs(self, adj: Sequence[Sequence[int]], src: int) -> List[int]:
+    def _bfs(self, adj: Sequence[Sequence[int]], src: int) -> list[int]:
         dist = [-1] * self.n_nodes
         dist[src] = 0
         q = deque([src])
@@ -115,8 +116,8 @@ class GraphPathPlanning(Benchmark):
                     q.append(v)
         return dist
 
-    def _encode(self, edges: Sequence[Tuple[int, int]], start: int, goal: int,
-                rng: random.Random) -> List[int]:
+    def _encode(self, edges: Sequence[tuple[int, int]], start: int, goal: int,
+                rng: random.Random) -> list[int]:
         shuffled = list(edges)
         rng.shuffle(shuffled)
         toks = [CLS_ID]
@@ -135,7 +136,9 @@ class GraphPathPlanning(Benchmark):
         d_lo, d_hi = self.SPLIT_SPEC[split]
         rng = random.Random(seed)
 
-        xs, ys, diffs = [], [], []
+        xs: list[list[int]] = []
+        ys: list[int] = []
+        diffs: list[int] = []
         valid_rows, adj_rows = [], []
         attempts, max_attempts = 0, n * 200
         while len(xs) < n and attempts < max_attempts:
@@ -192,7 +195,7 @@ class GraphPathPlanning(Benchmark):
     # ------------------------------------------------------------------
     def evaluate_rollout(self, predict_next: Callable[[torch.Tensor], torch.Tensor],
                          split: Split, max_steps: int = 12,
-                         batch_size: int = 256) -> Dict[str, float]:
+                         batch_size: int = 256) -> dict[str, float]:
         """Roll the model's own predictions forward into a complete plan.
 
         At each step the query is rewritten to start from the model's previous

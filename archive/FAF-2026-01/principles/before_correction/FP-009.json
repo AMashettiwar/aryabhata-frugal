@@ -1,0 +1,63 @@
+{
+  "principle_id": "FP-009",
+  "neutral_name": "Scoped context inheritance with explicit scope termination",
+  "provenance": {
+    "work_title": "Aṣṭādhyāyī",
+    "passage_ref": "the governing-scope sūtras and the continuation convention (e.g. 3.1.1, 6.4.1)",
+    "tradition": "Vyākaraṇa (grammatical science)",
+    "source_language": "Sanskrit",
+    "edition": "O. Böhtlingk, Pâṇini's Grammatik, Leipzig 1887",
+    "editor_or_translator": "Otto Böhtlingk (ed.)",
+    "approximate_date": "c. 5th–4th century BCE (conventional dating; contested)",
+    "license_status": "public_domain",
+    "translation_license_status": "public_domain",
+    "quoted_text": null,
+    "notes": "The continuation convention is not stated by a single sūtra; it is reconstructed from the text's economy and codified by commentators."
+  },
+  "scholarly_interpretation": {
+    "summary": "A term introduced in one rule is silently supplied to subsequent rules until it is cancelled or replaced, and certain rules act as headings that govern a stated range of following rules. Context is therefore inherited by position and terminated explicitly rather than restated.",
+    "held_by": "Standard account; see G. Cardona, Pāṇini: His Work and Its Traditions (1997), on continuation and governing rules.",
+    "is_contested": false,
+    "dissent": ""
+  },
+  "alternative_interpretations": [
+    {
+      "summary": "The extent of each governing scope is itself disputed in the commentaries, so the inheritance structure is partly a reconstruction rather than a given of the text.",
+      "held_by": "Position reflecting commentarial disagreement over scope extents.",
+      "is_contested": true,
+      "dissent": ""
+    }
+  ],
+  "confidence": "high",
+  "mathematical_definition": "Maintain an environment E_t updated along a sequence by E_t = (1 - d_t) * U(E_{t-1}, x_t) + d_t * E_0, where d_t in {0,1} is a learned scope-termination indicator and U is a shared update. Any computation at position t may read E_t. The environment is thus persistent by default and reset only at explicitly predicted boundaries, rather than decaying at a fixed rate.",
+  "invariance_or_constraint": "Persistence: in the absence of a termination event the inherited context is carried forward unchanged in expectation, so the operator has no built-in forgetting timescale.",
+  "computational_operator": "Persistent episode-level state vector with a learned binary reset gate, broadcast to all positions within its scope.",
+  "expected_inductive_bias": "Separates 'what holds until told otherwise' from 'what is true here', so global constraints need not be re-derived at every position.",
+  "falsifiable_prediction": {
+    "metric": "accuracy_on_items_with_long_range_governing_context",
+    "direction": "increase",
+    "versus": "an identical model whose episode state is reset every segment",
+    "minimum_effect": 4.0,
+    "condition": "a directive at the start of an item governs decisions far later in it",
+    "units": "percentage points"
+  },
+  "applicable_task_families": [
+    "memory",
+    "reasoning",
+    "continual_learning"
+  ],
+  "related_modern_methods": [
+    "Lexical scoping and environment passing in interpreters",
+    "Recurrent memory tokens and Transformer-XL segment recurrence",
+    "Learned reset gates in GRU/LSTM",
+    "Prefix and prompt conditioning"
+  ],
+  "no_advantage_conditions": [
+    "No context outlives a single segment",
+    "Scope boundaries are unlearnable from the observable signal",
+    "The context fits in the attention window anyway"
+  ],
+  "review_status": "approved",
+  "reviewer_challenges": [],
+  "schema_version": "1.0.0"
+}
