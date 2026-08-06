@@ -1,0 +1,104 @@
+{
+  "study_id": "FAF-2026-02",
+  "classification": "Exploratory pilot and preregistration package. No confirmatory run has been executed.",
+  "git_commit": "ee657025f33841a48d0f1b19d9977d622cafa527",
+  "git_branch": "claude/awesome-ramanujan-re4o6c",
+  "working_tree_clean": true,
+  "uncommitted_paths": [],
+  "bundle": {
+    "path": "archive/FAF-2026-02/git/repo.bundle",
+    "sha256": "54422ddf4a7b6094f32f36b242538735bd2e31044b2119fba3a05581885e0111",
+    "bytes": 58287067,
+    "verify_ok": true,
+    "verify_output": [
+      "The bundle contains these 5 refs:",
+      "ee657025f33841a48d0f1b19d9977d622cafa527 refs/heads/claude/awesome-ramanujan-re4o6c",
+      "24eeba93a06663095ce98adda642b3e6b959cdd1 refs/heads/main",
+      "24eeba93a06663095ce98adda642b3e6b959cdd1 refs/remotes/origin/claude/awesome-ramanujan-re4o6c",
+      "24eeba93a06663095ce98adda642b3e6b959cdd1 refs/remotes/origin/main",
+      "ee657025f33841a48d0f1b19d9977d622cafa527 HEAD",
+      "The bundle records a complete history.",
+      "The bundle uses this hash algorithm: sha1",
+      "archive/FAF-2026-02/git/repo.bundle is okay"
+    ],
+    "restore": "git clone repo.bundle <dir> && git checkout claude/awesome-ramanujan-re4o6c"
+  },
+  "pushed_to_remote": false,
+  "push_note": "git push and the GitHub API both return HTTP 403 while reads return 200. This bundle is the recovery path if the environment is reclaimed before write access exists. See results/FAF-2026-02/external_access_check.json",
+  "faf_2026_01_archive": "archive/FAF-2026-01/ is a separate immutable archive and was not modified by this script.",
+  "artifact_files": [
+    {
+      "path": "results/FAF-2026-02/baseline_failure_examples.json",
+      "sha256": "9980de11e88c744c20c7c6785cee43cbbde947c1b13143db3565cd3252b1320a",
+      "bytes": 31181
+    },
+    {
+      "path": "results/FAF-2026-02/baseline_reproduction.json",
+      "sha256": "bb8a6e3414f2d33c322055dd5614ca311e34078443f089c587b948ef2c77bfc6",
+      "bytes": 13782
+    },
+    {
+      "path": "results/FAF-2026-02/deliverables.json",
+      "sha256": "9607bbb1bacb9ac78c3c15a374ae00b4b3c668e921f1122c3ba991355c94e815",
+      "bytes": 7987
+    },
+    {
+      "path": "results/FAF-2026-02/external_access_check.json",
+      "sha256": "129bede7846e1c23631731ee12b60e115381f6f96ebb6aae6e97367388f5dff0",
+      "bytes": 2591
+    },
+    {
+      "path": "results/FAF-2026-02/freeze.json",
+      "sha256": "e705d548340e5ec1c1afead5e9b5be1897a2b3aaa054aa055b64ef4e3df8dd64",
+      "bytes": 1331
+    },
+    {
+      "path": "results/FAF-2026-02/gate_table.json",
+      "sha256": "ba327d9a08fea5fe9ac2e40b7c02a4bbaed147c4b147679582903ab991365c75",
+      "bytes": 3256
+    },
+    {
+      "path": "results/FAF-2026-02/power_analysis.json",
+      "sha256": "3eb804ea2f0a52615ee77885e6fef69aaaeaa827f7d396ecdd6481620ae18523",
+      "bytes": 3581
+    },
+    {
+      "path": "results/FAF-2026-02/verification.json",
+      "sha256": "41a4df5cf16a778439a3ff871c912afd42836cf0a04765d5e2651e32adfe52d5",
+      "bytes": 6285
+    },
+    {
+      "path": "exploratory/FAF-2026-02/pilot_report.json",
+      "sha256": "0d4aefa4ea12b32a94b1f65b5ed9d938664cc346a65bc5c302b27258e138df90",
+      "bytes": 12077
+    },
+    {
+      "path": "exploratory/FAF-2026-02/pilot_runs.jsonl",
+      "sha256": "bc0f7dd93b0bc9f09806fc55bd073c0d576e4fd3c06b3413bc3d2b1555535b39",
+      "bytes": 158747
+    },
+    {
+      "path": "docs/FAF-2026-02/EXTERNAL_TIMESTAMP_PACKAGE.md",
+      "sha256": "fc345ac8182eaa62b1eb65e04545cd1b36d77bd241f66849765cf9ae62b21da1",
+      "bytes": 6722
+    },
+    {
+      "path": "docs/FAF-2026-02/PILOT_PROTOCOL.md",
+      "sha256": "93a67bfa13848de5fb6cb44d8f2cbc1d7256f32d3c3f01e32a270ab8ff974cd2",
+      "bytes": 4656
+    },
+    {
+      "path": "docs/FAF-2026-02/PREREGISTRATION.md",
+      "sha256": "50b381564f98f444f566c4f335e273d298692d5d12592b911528a684907144b4",
+      "bytes": 17813
+    },
+    {
+      "path": "docs/FAF-2026-02/PREREGISTRATION_DRAFT.md",
+      "sha256": "03cfd5148593dfa315654405020d30e536074a5147b3be9a7b2e81be95c210e3",
+      "bytes": 10283
+    }
+  ],
+  "n_artifact_files": 14,
+  "checkpoints_excluded": "*.pt omitted for size; their SHA-256 hashes are recorded inside the run records.",
+  "manifest_sha256": "a23dba54d18c859915093168a93b3a3dd9c2f632a53aa0e266ea6f5ff47f3b4c"
+}
