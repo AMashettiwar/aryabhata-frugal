@@ -1,8 +1,8 @@
 {
   "study_id": "FAF-2026-02",
-  "git_commit": "e8c99a0a6853d8390df5bcf5522ae550a106d7fc",
+  "git_commit": "931ee5cc87df387719422cb8dfc5998801ea2084",
   "git_branch": "claude/awesome-ramanujan-re4o6c",
-  "working_tree_clean": false,
+  "working_tree_clean": true,
   "pushed_to_remote": false,
   "push_note": "git push and the GitHub API both return HTTP 403 while reads return 200; see results/FAF-2026-02/external_access_check.json",
   "deliverables": [
@@ -119,22 +119,20 @@
     {
       "n": 5,
       "deliverable": "Exploratory pilot records",
-      "status": "missing",
-      "missing_files": [
-        "exploratory/FAF-2026-02/pilot_report.json"
-      ],
+      "status": "present",
+      "missing_files": [],
       "files": [
         {
           "path": "exploratory/FAF-2026-02/pilot_report.json",
-          "present": false,
-          "sha256": "",
-          "bytes": 0
+          "present": true,
+          "sha256": "0d4aefa4ea12b32a94b1f65b5ed9d938664cc346a65bc5c302b27258e138df90",
+          "bytes": 12077
         },
         {
           "path": "exploratory/FAF-2026-02/pilot_runs.jsonl",
           "present": true,
-          "sha256": "5da07952ddb559bbb8ca0ec3d4446a1df5b55736a71331ed5757a15317a28bef",
-          "bytes": 15960
+          "sha256": "bc0f7dd93b0bc9f09806fc55bd073c0d576e4fd3c06b3413bc3d2b1555535b39",
+          "bytes": 158747
         },
         {
           "path": "scripts/faf_2026_02_pilot.py",
@@ -147,22 +145,20 @@
     {
       "n": 6,
       "deliverable": "Power and feasibility report",
-      "status": "missing",
-      "missing_files": [
-        "results/FAF-2026-02/power_analysis.json"
-      ],
+      "status": "present",
+      "missing_files": [],
       "files": [
         {
           "path": "results/FAF-2026-02/power_analysis.json",
-          "present": false,
-          "sha256": "",
-          "bytes": 0
+          "present": true,
+          "sha256": "3eb804ea2f0a52615ee77885e6fef69aaaeaa827f7d396ecdd6481620ae18523",
+          "bytes": 3581
         },
         {
           "path": "foundry/experiments/faf_2026_02.py",
           "present": true,
-          "sha256": "6ed1b26cc9017e45f004b728216d6ba5596e6be73fbf7361a5d65f28963dbee9",
-          "bytes": 15778
+          "sha256": "3db83334962d261ffca934417f5a9ef3bb4333c5642aa70607fcebf62be4e724",
+          "bytes": 19776
         }
       ]
     },
@@ -175,31 +171,28 @@
         {
           "path": "docs/FAF-2026-02/PREREGISTRATION.md",
           "present": true,
-          "sha256": "5da9e132ca0ef7ae402e05528485b396ae6450c133f05e3c1ce32ab5fff057d6",
-          "bytes": 16230
+          "sha256": "50b381564f98f444f566c4f335e273d298692d5d12592b911528a684907144b4",
+          "bytes": 17813
         }
       ]
     },
     {
       "n": 8,
       "deliverable": "Freeze-gate report",
-      "status": "missing",
-      "missing_files": [
-        "results/FAF-2026-02/gate_table.json",
-        "results/FAF-2026-02/freeze.json"
-      ],
+      "status": "present",
+      "missing_files": [],
       "files": [
         {
           "path": "results/FAF-2026-02/gate_table.json",
-          "present": false,
-          "sha256": "",
-          "bytes": 0
+          "present": true,
+          "sha256": "ba327d9a08fea5fe9ac2e40b7c02a4bbaed147c4b147679582903ab991365c75",
+          "bytes": 3256
         },
         {
           "path": "results/FAF-2026-02/freeze.json",
-          "present": false,
-          "sha256": "",
-          "bytes": 0
+          "present": true,
+          "sha256": "e705d548340e5ec1c1afead5e9b5be1897a2b3aaa054aa055b64ef4e3df8dd64",
+          "bytes": 1331
         }
       ]
     },
@@ -218,30 +211,28 @@
         {
           "path": "results/FAF-2026-02/external_access_check.json",
           "present": true,
-          "sha256": "d7d908dac3a2ec4ab0c441652aeb9d2da24b843e226ff2c9f782b58ff2f7b1ca",
-          "bytes": 1530
+          "sha256": "129bede7846e1c23631731ee12b60e115381f6f96ebb6aae6e97367388f5dff0",
+          "bytes": 2591
         }
       ]
     },
     {
       "n": 10,
       "deliverable": "Complete quality-gate output",
-      "status": "missing",
-      "missing_files": [
-        "results/FAF-2026-02/verification.json"
-      ],
+      "status": "present",
+      "missing_files": [],
       "files": [
         {
           "path": "results/quality_gate.json",
           "present": true,
-          "sha256": "951e7aa70684ba66f3b0cdd443ae18c031074945fdec286797dad266f84e75a1",
+          "sha256": "491f9722efc5b01a0e33122118469abc788b3977b5a0053164f15206460a452d",
           "bytes": 2783
         },
         {
           "path": "results/FAF-2026-02/verification.json",
-          "present": false,
-          "sha256": "",
-          "bytes": 0
+          "present": true,
+          "sha256": "41a4df5cf16a778439a3ff871c912afd42836cf0a04765d5e2651e32adfe52d5",
+          "bytes": 6285
         }
       ]
     },
@@ -252,6 +243,18 @@
       "missing_files": [],
       "files": [
         {
+          "path": "archive/FAF-2026-02/MANIFEST.json",
+          "present": true,
+          "sha256": "3c67b2a7e73d0b43d71410eab677b80fa1ba42da2f058b6ef631c3572c1c2303",
+          "bytes": 4303
+        },
+        {
+          "path": "archive/FAF-2026-02/git/repo.bundle",
+          "present": true,
+          "sha256": "54422ddf4a7b6094f32f36b242538735bd2e31044b2119fba3a05581885e0111",
+          "bytes": 58287067
+        },
+        {
           "path": "results/pre_implementation/manifest.json",
           "present": true,
           "sha256": "d812f06b4ffedfec260e4053c0adbabaf72070e3fa4b0fe6a527e7f852ff2f02",
@@ -260,7 +263,7 @@
       ]
     }
   ],
-  "n_present": 7,
+  "n_present": 11,
   "n_total": 11,
   "deliverable_12": {
     "n": 12,
@@ -268,5 +271,5 @@
     "status": "present",
     "note": "this manifest; its own digest is manifest_sha256"
   },
-  "manifest_sha256": "e7300e49ad770074e47c11bdec1e562fed6f5d8089253de9bb07dc2a508881ee"
+  "manifest_sha256": "affe00d07518d6be5d06dffb638231023b2750068fdbcb289799a9b371785e9a"
 }
