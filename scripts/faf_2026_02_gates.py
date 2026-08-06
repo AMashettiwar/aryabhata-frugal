@@ -32,7 +32,7 @@ from foundry.provenance.hashing import hash_json
 PREREG = Path("docs/FAF-2026-02/PREREGISTRATION.md")
 
 
-def _pilot_inputs(pilot: dict[str, Any]) -> tuple[dict[str, float],
+def _pilot_inputs(pilot: dict[str, Any]) -> tuple[dict[str, float], dict[str, float],
                                                   dict[str, float], int]:
     """Standard deviations, per-run seconds and checkpoint size, as measured.
 
@@ -42,12 +42,14 @@ def _pilot_inputs(pilot: dict[str, Any]) -> tuple[dict[str, float],
     returned as NaN so the power analysis propagates the gap.
     """
     sd: dict[str, float] = {}
+    means: dict[str, float] = {}
     for name, v in pilot.get("variance", {}).items():
-        s = v.get("sd_pp")
+        s, m = v.get("sd_pp"), v.get("mean_pp")
         sd[name] = float("nan") if s is None else float(s)
+        means[name] = float("nan") if m is None else float(m)
     secs = {k: float(v.get("mean_seconds_per_run") or 0.0)
             for k, v in pilot.get("timing", {}).items()}
-    return sd, secs, _measured_checkpoint_bytes()
+    return sd, means, secs, _measured_checkpoint_bytes()
 
 
 def _measured_checkpoint_bytes(
@@ -77,9 +79,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     pilot = json.loads(pilot_path.read_text())
 
-    sd, secs, ckpt_bytes = _pilot_inputs(pilot)
+    sd, means, secs, ckpt_bytes = _pilot_inputs(pilot)
     power = power_analysis(plan, sd, secs, ckpt_bytes,
-                           plan.compute_budget_seconds, plan.storage_budget_bytes)
+                           plan.compute_budget_seconds,
+                           plan.storage_budget_bytes, mean_by_arch=means)
     power["source_pilot_report"] = str(pilot_path)
     power["source_pilot_sha256"] = pilot.get("report_sha256", "")
     power["budget_declared_in_commit_before_pilot_completed"] = (
@@ -115,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  pooled sd {power['pooled_sd_pp_used']:.3f} pp -> "
           f"{power['required_seeds_per_group']} seeds/group needed, "
           f"{power['affordable_seeds_within_budget']} affordable")
+    if not power["power_established"]:
+        print(f"  power NOT established: {power['why_power_not_established']}")
     print(f"  projected {power['projected_total_hours']:.1f} h vs budget "
           f"{plan.compute_budget_seconds / 3600:.1f} h")
     print()

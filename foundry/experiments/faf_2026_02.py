@@ -159,7 +159,12 @@ def required_seeds(sd_pp: float, effect_pp: float, alpha: float, n_tests: int,
         # finite seed count here would let a missing measurement read as
         # feasibility, so the requirement is infinite instead.
         return sys.maxsize
-    if effect_pp <= 0 or sd_pp <= 0:
+    if sd_pp == 0:
+        # Zero measured variance does not mean zero seeds are needed. It means
+        # the metric it was measured on had no room to vary. Treated as
+        # uninformative, like NaN, rather than as a spectacular result.
+        return sys.maxsize
+    if effect_pp <= 0 or sd_pp < 0:
         return 0
     from scipy import stats as sps
     z_alpha = float(sps.norm.ppf(1 - alpha / (2 * max(n_tests, 1))))
@@ -167,11 +172,18 @@ def required_seeds(sd_pp: float, effect_pp: float, alpha: float, n_tests: int,
     return max(2, math.ceil(2 * ((z_alpha + z_power) * sd_pp / effect_pp) ** 2))
 
 
+#: A proxy metric this close to its maximum has no room left to vary, so a
+#: standard deviation measured on it is compressed by the ceiling rather than
+#: by the architectures being stable. Expressed in percentage points.
+PROXY_SATURATION_PP = 99.0
+
+
 def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
                    seconds_per_run: dict[str, float],
                    bytes_per_checkpoint: int,
                    budget_seconds: float,
-                   budget_bytes: float) -> dict[str, Any]:
+                   budget_bytes: float,
+                   mean_by_arch: dict[str, float] | None = None) -> dict[str, Any]:
     """Binding feasibility calculation.
 
     ``sd_by_arch`` is the per-seed standard deviation of the primary metric in
@@ -192,6 +204,21 @@ def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
     n_needed = required_seeds(pooled_sd, plan.minimum_effect_pp, plan.alpha,
                               n_tests, plan.power_target)
 
+    # ── is the variance estimate usable at all? ────────────────────────
+    # The pilot may only score ``val_id``, so its standard deviation is a proxy
+    # for the primary metric's. A proxy pinned against its own ceiling carries
+    # no information about a metric whose validated baseline scores zero: the
+    # variance is small because the task is saturated, not because the
+    # architectures are stable. Certifying power from it would be the most
+    # favourable-looking error available here, so it is refused.
+    means = dict(mean_by_arch or {})
+    saturated = sorted(k for k, v in means.items()
+                       if not math.isnan(v) and v >= PROXY_SATURATION_PP)
+    proxy_saturated = bool(saturated)
+    degenerate_sd = (not math.isnan(pooled_sd)) and pooled_sd == 0.0
+    power_established = not (proxy_saturated or degenerate_sd or unestimated
+                             or math.isnan(pooled_sd))
+
     architectures = [plan.primary_architecture, plan.primary_comparator,
                      plan.parameter_matched_comparator,
                      plan.flop_matched_comparator, *plan.additional_baselines]
@@ -208,18 +235,50 @@ def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
     detectable_pp = ((z_alpha + z_power) * pooled_sd * math.sqrt(2 / affordable_seeds)
                      if affordable_seeds >= 2 else float("inf"))
 
-    feasible = (not unestimated
-                and not math.isnan(pooled_sd)
-                and n_needed <= affordable_seeds
-                and total_seconds <= budget_seconds
-                and total_bytes <= budget_bytes)
+    within_budget = (n_needed <= affordable_seeds
+                     and total_seconds <= budget_seconds
+                     and total_bytes <= budget_bytes)
+    feasible = power_established and within_budget
+
+    # Two different failures, kept distinct. A budget shortfall and an
+    # unusable variance estimate call for different responses, and collapsing
+    # them into one message would hide which one occurred.
+    if feasible:
+        verdict = "FEASIBLE"
+    elif not power_established:
+        verdict = "POWER NOT ESTABLISHED — PILOT VARIANCE ESTIMATE UNUSABLE"
+    else:
+        verdict = "FAF-2026-02 NOT FEASIBLE UNDER CURRENT COMPUTE BUDGET"
 
     return {
         "study_id": plan.study_id,
         "family_size": n_tests,
         "per_seed_sd_pp": sd_by_arch,
+        "mean_by_arch_pp": means,
         "pooled_sd_pp_used": pooled_sd,
         "architectures_with_unestimated_sd": unestimated,
+        "power_established": power_established,
+        "within_budget": within_budget,
+        "proxy_saturated": proxy_saturated,
+        "proxy_saturation_threshold_pp": PROXY_SATURATION_PP,
+        "architectures_at_proxy_ceiling": saturated,
+        "degenerate_zero_variance": degenerate_sd,
+        "why_power_not_established": (
+            "" if power_established else
+            ("The pilot may only score val_id, so its standard deviation is a "
+             "proxy for the primary metric's. Here that proxy sits at or above "
+             f"{PROXY_SATURATION_PP} pp for: {saturated}. A metric pinned "
+             "against its own ceiling has no room to vary, so the small "
+             "standard deviation reflects a saturated task rather than stable "
+             "architectures, and it cannot bound the variance of exact match "
+             "on test_ood_length — where the validated baseline scores 0.000. "
+             "Certifying power from it would be the most favourable-looking "
+             "error available, so it is refused."
+             if proxy_saturated else
+             ("Pooled standard deviation is exactly zero, which means the "
+              "metric had no room to vary, not that no seeds are needed."
+              if degenerate_sd else
+              f"Variance could not be estimated for: {unestimated}."))),
         "minimum_effect_pp": plan.minimum_effect_pp,
         "alpha": plan.alpha,
         "power_target": plan.power_target,
@@ -234,12 +293,19 @@ def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
         "affordable_seeds_within_budget": affordable_seeds,
         "detectable_effect_pp_at_affordable_seeds": detectable_pp,
         "feasible": feasible,
-        "verdict": ("FEASIBLE" if feasible else
-                    "FAF-2026-02 NOT FEASIBLE UNDER CURRENT COMPUTE BUDGET"),
+        "verdict": verdict,
         "note": ("The seed count is fixed by this calculation before the "
                  "confirmatory study starts. It is not reduced afterwards to "
                  "fit the budget; if the requirement exceeds the budget the "
                  "study does not run."),
+        "remedy_if_power_not_established": (
+            "" if power_established else
+            "Re-pilot on a validation split with headroom — one drawn to be "
+            "hard enough that architectures separate on it — or accept that "
+            "the seed count cannot be justified from a pilot that is "
+            "forbidden to touch the test split. Do not substitute the test "
+            "split to obtain a variance estimate; that would destroy the "
+            "confirmatory status the gate exists to protect."),
     }
 
 
@@ -330,10 +396,17 @@ class GateTable:
 
         f, h = cls._evidence(power_report)
         power_ok = bool(power and power.get("feasible"))
+        if power_ok:
+            reason = ""
+        elif not power:
+            reason = "power analysis has not run"
+        else:
+            reason = power.get("verdict", "")
+            detail = power.get("why_power_not_established", "")
+            if detail:
+                reason = f"{reason} — {detail}"
         gates.append(Gate("G5", "Power analysis passes", power_ok, True, f, h,
-                          "" if power_ok else
-                          (power.get("verdict", "") if power else
-                           "power analysis has not run")))
+                          reason))
 
         f, h = cls._evidence(freeze_path)
         freeze_ok = bool(freeze_path and Path(freeze_path).exists())

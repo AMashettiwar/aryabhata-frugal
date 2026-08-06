@@ -380,7 +380,11 @@ class TestPowerAnalysisIsBinding:
         assert not res["feasible"]
         assert archs[-1] in res["architectures_with_unestimated_sd"]
         assert math.isnan(res["pooled_sd_pp_used"])
-        assert "NOT FEASIBLE" in res["verdict"]
+        # An unmeasurable variance is a power failure, not a budget failure,
+        # and the verdict distinguishes them.
+        assert res["verdict"] == (
+            "POWER NOT ESTABLISHED — PILOT VARIANCE ESTIMATE UNUSABLE")
+        assert not res["power_established"]
 
     def test_pooled_sd_uses_the_worst_architecture_not_the_best(self):
         from foundry.experiments.faf_2026_02 import power_analysis
@@ -506,3 +510,103 @@ class TestRecordVerificationInputForms:
         report = verify_records(p)
         assert len(report.hash_mismatch) == 1
         assert len(report.valid) == 1
+
+
+class TestProxySaturationBlocksPower:
+    """A validation metric at its ceiling cannot justify a seed count.
+
+    The pilot may only score ``val_id``. If every architecture saturates it,
+    the measured standard deviation is small because the task ran out of
+    headroom, not because the architectures are stable — and it says nothing
+    about exact match on ``test_ood_length``, where the validated baseline
+    scores zero. Certifying power from that would look favourable and be wrong.
+    """
+
+    @staticmethod
+    def _archs(plan):
+        return [plan.primary_architecture, plan.primary_comparator,
+                plan.parameter_matched_comparator, plan.flop_matched_comparator,
+                *plan.additional_baselines]
+
+    def test_saturated_proxy_refuses_to_establish_power(self):
+        from foundry.experiments.faf_2026_02 import StudyPlan, power_analysis
+        plan = StudyPlan()
+        archs = self._archs(plan)
+        sd = dict.fromkeys(archs, 0.4)          # tiny, because it is at ceiling
+        means = dict.fromkeys(archs, 99.8)
+        secs = dict.fromkeys(archs, 10.0)
+
+        res = power_analysis(plan, sd, secs, 1024, 1e9, 1e12, mean_by_arch=means)
+        assert res["proxy_saturated"]
+        assert not res["power_established"]
+        assert not res["feasible"]
+        assert res["verdict"] == (
+            "POWER NOT ESTABLISHED — PILOT VARIANCE ESTIMATE UNUSABLE")
+        assert "ceiling" in res["why_power_not_established"]
+
+    def test_unsaturated_proxy_with_real_variance_can_establish_power(self):
+        from foundry.experiments.faf_2026_02 import StudyPlan, power_analysis
+        plan = StudyPlan()
+        archs = self._archs(plan)
+        sd = dict.fromkeys(archs, 2.0)
+        means = dict.fromkeys(archs, 60.0)      # plenty of headroom
+        secs = dict.fromkeys(archs, 10.0)
+
+        res = power_analysis(plan, sd, secs, 1024, 1e9, 1e12, mean_by_arch=means)
+        assert not res["proxy_saturated"]
+        assert res["power_established"]
+        assert res["feasible"]
+        assert res["verdict"] == "FEASIBLE"
+
+    def test_zero_variance_is_not_zero_seeds(self):
+        from foundry.experiments.faf_2026_02 import StudyPlan, power_analysis
+        plan = StudyPlan()
+        archs = self._archs(plan)
+        sd = dict.fromkeys(archs, 0.0)
+        means = dict.fromkeys(archs, 60.0)      # not saturated, but no variance
+        secs = dict.fromkeys(archs, 10.0)
+
+        res = power_analysis(plan, sd, secs, 1024, 1e9, 1e12, mean_by_arch=means)
+        assert res["degenerate_zero_variance"]
+        assert not res["power_established"]
+        assert not res["feasible"]
+        assert res["required_seeds_per_group"] > 8
+
+    def test_budget_failure_and_power_failure_are_distinguishable(self):
+        """Collapsing the two would hide which one actually happened."""
+        from foundry.experiments.faf_2026_02 import StudyPlan, power_analysis
+        plan = StudyPlan()
+        archs = self._archs(plan)
+        secs = dict.fromkeys(archs, 1000.0)
+
+        budget = power_analysis(
+            plan, dict.fromkeys(archs, 20.0), secs, 1024,
+            budget_seconds=60.0, budget_bytes=1e12,
+            mean_by_arch=dict.fromkeys(archs, 50.0))
+        assert budget["power_established"] and not budget["within_budget"]
+        assert budget["verdict"] == (
+            "FAF-2026-02 NOT FEASIBLE UNDER CURRENT COMPUTE BUDGET")
+
+        saturated = power_analysis(
+            plan, dict.fromkeys(archs, 0.4), secs, 1024,
+            budget_seconds=1e9, budget_bytes=1e12,
+            mean_by_arch=dict.fromkeys(archs, 100.0))
+        assert not saturated["power_established"]
+        assert saturated["verdict"] != budget["verdict"]
+
+    def test_gate_g5_reports_the_power_failure_reason(self, tmp_path):
+        import json
+
+        from foundry.experiments.faf_2026_02 import GateTable
+        p = tmp_path / "power.json"
+        p.write_text(json.dumps({
+            "feasible": False,
+            "verdict": "POWER NOT ESTABLISHED — PILOT VARIANCE ESTIMATE UNUSABLE",
+            "why_power_not_established": "proxy sits at the ceiling",
+        }))
+        table = GateTable.build(quality_gate_path=None, baseline_report=None,
+                                pilot_report=None, power_report=p,
+                                freeze_path=None)
+        g5 = next(g for g in table.gates if g.gate_id == "G5")
+        assert not g5.passed
+        assert "ceiling" in g5.reason
