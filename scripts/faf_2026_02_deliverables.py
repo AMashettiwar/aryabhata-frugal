@@ -63,6 +63,8 @@ DELIVERABLES: list[tuple[int, str, list[str]]] = [
         "results/FAF-2026-02/verification.json",
     ]),
     (11, "Updated repository archive", [
+        "archive/FAF-2026-02/MANIFEST.json",
+        "archive/FAF-2026-02/git/repo.bundle",
         "results/pre_implementation/manifest.json",
     ]),
 ]
