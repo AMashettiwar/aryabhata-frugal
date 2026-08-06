@@ -21,8 +21,8 @@ from typing import Any
 
 import torch
 
-from foundry.archspec.spec import ArchSpec
 from foundry.archspec.seq2seq_library import compile_encoder_decoder
+from foundry.archspec.spec import ArchSpec
 from foundry.benchmarks.scan import ScanSeq2Seq
 from foundry.benchmarks.seq2seq import EOS_ID, Seq2SeqSplit, score_sequences
 from foundry.provenance.hashing import hash_json
