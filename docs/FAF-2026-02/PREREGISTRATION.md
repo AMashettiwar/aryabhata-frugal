@@ -209,6 +209,26 @@ is a *proxy* for seed variance on `test_ood_length`. If test variance is larger
 the calculation states. This is recorded in `power_analysis.json` under
 `variance_measured_on` and must appear in any report of the result.
 
+**Saturation guard (blocking).** The proxy is only usable while it has
+headroom. If any architecture reaches `PROXY_SATURATION_PP = 99.0` pp on
+`val_id`, or the pooled standard deviation is exactly zero, `power_analysis`
+sets `power_established = False` and G5 **fails**. The reasoning: a standard
+deviation measured against a ceiling is small because the task ran out of room,
+not because the architectures are stable, so it cannot bound the variance of
+exact match on `test_ood_length` — where the validated baseline scores 0.000.
+Without this guard a saturated pilot would produce a tiny required seed count
+and a confident `FEASIBLE`, which is the most favourable-looking error
+available in this study and therefore the one most worth blocking.
+
+`power_established` is tracked separately from `within_budget` so a compute
+shortfall and an unusable variance estimate yield different verdicts rather
+than one message that hides which occurred.
+
+**Remedy if the guard fires.** Re-pilot on a validation split with headroom —
+one drawn to be hard enough that architectures separate on it. **Not** by
+substituting the test split to obtain a variance estimate; that would destroy
+the confirmatory status the gate exists to protect, and it is prohibited by §8.
+
 ## 10. Ablation requirements
 
 For any surviving hypothesis, all eight must be run: exact component removal;
@@ -305,6 +325,7 @@ quietly dropped.
 | `memory_transformer` dropped from baselines | Not in the runnable spec set; listing an architecture that is not run would misstate the family |
 | Added: 3000-step budget, compute budget, storage budget | Fixed in advance so they cannot be tuned to a result |
 | Added: floor-effect risk (§5), val-proxy power limitation (§9) | Both are real threats to this study's validity and are better recorded before results than discovered after |
+| Added: proxy-saturation guard (§9), blocking G5 | The pilot's learning-rate stage showed every architecture at 0.99–1.00 on `val_id`. Without the guard a saturated proxy would have produced a small seed count and a confident `FEASIBLE`. Added while the pilot was still running, before any variance figure existed |
 
 ---
 
