@@ -299,6 +299,7 @@ class RHSN(nn.Module):
             ponder = (n_updates + remainders).mean()
 
         logits = self.readout(acc_h, acc_e if self.n_levels >= 3 else None)
+        self._last_memory = (acc_h, mask)
         return ModelOutput(
             logits=logits,
             ponder_cost=ponder,
@@ -306,6 +307,23 @@ class RHSN(nn.Module):
             expected_depth=n_updates.mean().detach(),
             halting_trace=torch.stack(trace, dim=1) if trace else None,
         )
+
+    # ------------------------------------------------------------------
+    def encode(self, ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Per-token states and validity mask, for seq2seq use.
+
+        Returns the halting-weighted token states — the same tensor the
+        classification readout consumes — so the encoder a seq2seq comparison
+        tests is the one the classification benchmarks tested, not a variant.
+
+        The auxiliary ponder and consistency terms are still produced by
+        ``forward`` and must be added to a seq2seq loss by the caller; dropping
+        them here would silently train a different objective.
+        """
+        out = self.forward(ids)
+        memory, mask = self._last_memory
+        self._last_aux = (out.ponder_cost, out.consistency_loss, out.expected_depth)
+        return memory, mask
 
     # ------------------------------------------------------------------
     def _apply_step(self, step: _RefinementStep, h: torch.Tensor,

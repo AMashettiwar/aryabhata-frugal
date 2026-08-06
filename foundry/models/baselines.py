@@ -51,12 +51,17 @@ class Transformer(nn.Module):
         self.n_layers = n_layers
         init_weights(self)
 
-    def forward(self, ids: torch.Tensor,
-                force_steps: int | None = None) -> ModelOutput:
+    def encode(self, ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Per-token states and validity mask, for seq2seq use."""
         x, mask = self.embed(ids)
         for blk in self.blocks:
             x = blk(x, key_padding_mask=mask)
-        return ModelOutput.plain(self.readout(self.norm(x)), self.n_layers)
+        return self.norm(x), mask
+
+    def forward(self, ids: torch.Tensor,
+                force_steps: int | None = None) -> ModelOutput:
+        memory, _ = self.encode(ids)
+        return ModelOutput.plain(self.readout(memory), self.n_layers)
 
 
 class _SelectiveScan(nn.Module):
@@ -144,8 +149,8 @@ class SelectiveSSM(nn.Module):
         self.n_layers = n_layers
         init_weights(self)
 
-    def forward(self, ids: torch.Tensor,
-                force_steps: int | None = None) -> ModelOutput:
+    def encode(self, ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Per-token states and validity mask, for seq2seq use."""
         x, mask = self.embed(ids)
         m = mask.unsqueeze(-1).to(x.dtype)
         for i in range(self.n_layers):
@@ -154,7 +159,12 @@ class SelectiveSSM(nn.Module):
             y = self.fwd[i](u) + self.bwd[i](u.flip(1)).flip(1)
             x = x + self.out_proj[i](y * F.silu(z))
             x = x + self.ff[i](self.ff_norms[i](x))
-        return ModelOutput.plain(self.readout(self.norm(x)), self.n_layers)
+        return self.norm(x), mask
+
+    def forward(self, ids: torch.Tensor,
+                force_steps: int | None = None) -> ModelOutput:
+        memory, _ = self.encode(ids)
+        return ModelOutput.plain(self.readout(memory), self.n_layers)
 
 
 class MemoryTransformer(nn.Module):
@@ -176,8 +186,9 @@ class MemoryTransformer(nn.Module):
         self.n_memory, self.n_layers = n_memory, n_layers
         init_weights(self)
 
-    def forward(self, ids: torch.Tensor,
-                force_steps: int | None = None) -> ModelOutput:
+    def encode(self, ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Per-token states and validity mask. Memory slots are dropped
+        from the returned memory: they are a workspace, not source positions."""
         x, mask = self.embed(ids)
         B = x.shape[0]
         mem = self.memory.expand(B, -1, -1)
@@ -190,7 +201,12 @@ class MemoryTransformer(nn.Module):
         for blk in self.blocks:
             joint = blk(joint, key_padding_mask=joint_mask)
         out = joint[:, self.n_memory:]
-        return ModelOutput.plain(self.readout(self.norm(out)), self.n_layers)
+        return self.norm(out), mask
+
+    def forward(self, ids: torch.Tensor,
+                force_steps: int | None = None) -> ModelOutput:
+        memory, _ = self.encode(ids)
+        return ModelOutput.plain(self.readout(memory), self.n_layers)
 
 
 class TokenMixer(nn.Module):
@@ -221,8 +237,14 @@ class TokenMixer(nn.Module):
         self.n_layers = n_layers
         init_weights(self)
 
-    def forward(self, ids: torch.Tensor,
-                force_steps: int | None = None) -> ModelOutput:
+    def encode(self, ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Per-token states and validity mask.
+
+        Note the fixed-width constraint: the token-mixing MLP has one weight
+        per position, so every batch must be padded to ``max_len``. This is a
+        real architectural limitation, not a wrapper detail, and it is why
+        this model is the weakest seq2seq encoder in the suite.
+        """
         x, mask = self.embed(ids)
         N = x.shape[1]
         if self.max_len != N:
@@ -234,4 +256,9 @@ class TokenMixer(nn.Module):
             h = self.tok_norms[i](x * m).transpose(1, 2)
             x = x + self.tok_mix[i](h).transpose(1, 2)
             x = x + self.ch_mix[i](self.ch_norms[i](x))
-        return ModelOutput.plain(self.readout(self.norm(x)), self.n_layers)
+        return self.norm(x), mask
+
+    def forward(self, ids: torch.Tensor,
+                force_steps: int | None = None) -> ModelOutput:
+        memory, _ = self.encode(ids)
+        return ModelOutput.plain(self.readout(memory), self.n_layers)

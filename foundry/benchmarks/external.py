@@ -202,12 +202,14 @@ class ScanLengthSplit(ExternalBenchmarkAdapter):
         "accuracy is reported alongside but is not the headline metric, because "
         "it is generous on long sequences.")
     baseline_reproduction_check = (
-        "Before any comparison is trusted, a standard seq2seq baseline must "
-        "reproduce the qualitative published result on this split: near-ceiling "
-        "accuracy on the simple split and near-floor (published figures are "
-        "under ~20% exact match) on the length split. An adapter that shows a "
-        "vanilla baseline succeeding on the length split has a bug, not a "
-        "finding.")
+        "A standard transformer encoder-decoder, trained on the authors' simple "
+        "split and evaluated on its held-out test file, must reach near-ceiling "
+        "exact match (Lake & Baroni report ~99% for their best seq2seq on this "
+        "split). The same pipeline trained on the length split must land near "
+        "the floor on its test file (published figures are under ~20% exact "
+        "match). A pipeline that succeeds on the length split has a bug, not a "
+        "finding, and a pipeline that fails the simple split is not validated "
+        "and must not be used to interpret any architecture comparison.")
     sources = (
         ExternalSource(
             "scan_train_length.txt",
@@ -224,6 +226,11 @@ class ScanLengthSplit(ExternalBenchmarkAdapter):
             "https://raw.githubusercontent.com/brendenlake/SCAN/master/"
             "simple_split/tasks_train_simple.txt",
             "941bb8a088c5f53ceff12fde902dc008933cf0c4203cc672c47b5f79d73262dd"),
+        ExternalSource(
+            "scan_test_simple.txt",
+            "https://raw.githubusercontent.com/brendenlake/SCAN/master/"
+            "simple_split/tasks_test_simple.txt",
+            "1fe1c8f5a19d0dc40e41bab94278f45f66f3dc415a978bd29855a23440610fc6"),
     )
 
     @staticmethod

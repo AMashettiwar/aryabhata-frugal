@@ -1,0 +1,432 @@
+{
+  "purpose": "pipeline validation only; never a study metric",
+  "published_reference": {
+    "simple_split_best_seq2seq_exact_match": 0.99,
+    "length_split_best_seq2seq_exact_match": 0.138,
+    "length_split_typical_range": [
+      0.0,
+      0.2
+    ]
+  },
+  "thresholds": {
+    "simple_ceiling": 0.9,
+    "length_floor": 0.3
+  },
+  "spec": {
+    "name": "transformer_baseline",
+    "kind": "transformer",
+    "role": "baseline",
+    "dims": {
+      "d_model": 64,
+      "n_heads": 4,
+      "n_layers": 3,
+      "ff_mult": 4
+    },
+    "hparams": {},
+    "components": [],
+    "principle_ids": [],
+    "controls_for": null,
+    "removes_principle": null,
+    "description": "Standard pre-LN transformer encoder + the shared decoder.",
+    "spec_version": "1.0.0"
+  },
+  "dataset_integrity": {
+    "n_train_pairs": 16990,
+    "n_test_pairs": 3920,
+    "duplicate_train_pairs": 0,
+    "duplicate_test_pairs": 0,
+    "command_overlap_train_test": 0,
+    "action_sequence_overlap_train_test": 0,
+    "max_train_target_len": 22,
+    "min_test_target_len": 24,
+    "max_test_target_len": 48,
+    "length_split_disjoint": true,
+    "val_rows_also_in_train": 0,
+    "vocab": {
+      "size": 22,
+      "itos": [
+        "<pad>",
+        "<bos>",
+        "<eos>",
+        "after",
+        "and",
+        "around",
+        "jump",
+        "left",
+        "look",
+        "opposite",
+        "right",
+        "run",
+        "thrice",
+        "turn",
+        "twice",
+        "walk",
+        "I_JUMP",
+        "I_LOOK",
+        "I_RUN",
+        "I_TURN_LEFT",
+        "I_TURN_RIGHT",
+        "I_WALK"
+      ],
+      "n_source_tokens": 13,
+      "n_target_tokens": 6
+    },
+    "max_src_len": 9,
+    "max_tgt_len": 49,
+    "split_hashes": {
+      "train": "16b75af3419588308d38743cbd930c435f3aea8e29607f8ebae570bfd9afb369",
+      "val_id": "a9c5fc3c22f59b6c298531bdb6baead2bf03d9bd4c6e727474c9b0bfd4c08e11",
+      "test_ood_length": "c1016b75e246162466a1f5943331f3622cf9b03d4ef0aaff07d52c0a643a41c4",
+      "simple_train": "0cc44364da460ddca732d0780fd78cccc4dd1321f05742057866bd6bedf50e2c",
+      "simple_test": "dd1a918034113ce568247b9e7880a18b7260d3dc6a04a74c07cb0042de891fe5"
+    },
+    "dataset_sha256": "f3c948c249e63b85584c99c2a57af706d1365029897bc1572efb8c321d243940"
+  },
+  "training_config": {
+    "steps": 3000,
+    "batch_size": 64,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.1,
+    "grad_clip": 1.0,
+    "label_smoothing": 0.0,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "ponder_weight": 0.001,
+    "consistency_weight": 1.0,
+    "eval_every": 500,
+    "eval_batch": 256,
+    "val_generate_limit": 512,
+    "divergence_exact_match": 0.02,
+    "save_checkpoints": true,
+    "checkpoint_dir": "results/FAF-2026-02/checkpoints",
+    "decoder_layers": 2,
+    "device": "cpu",
+    "threads": 4
+  },
+  "lr_selection": {
+    "grid": [
+      0.001,
+      0.003
+    ],
+    "selection_metric": "val_id exact match (from train data)",
+    "scores": {
+      "0.001": 0.923828125,
+      "0.003": 0.99609375
+    },
+    "selected": 0.003,
+    "note": "no test split was consulted during selection"
+  },
+  "runs": [
+    {
+      "condition": "simple_split",
+      "seed": 0,
+      "status": "completed",
+      "exact_match": 0.9990435242652893,
+      "token_accuracy": 0.9999832271049983,
+      "nontermination": 0.0,
+      "invalid_token": 0.0,
+      "premature": 0.0002391200396232307,
+      "history": [
+        {
+          "step": 500,
+          "lr": 0.002959968818382814,
+          "train_loss": 0.11728765815496445,
+          "val_id_exact_match": 0.626953125,
+          "val_id_token_accuracy": 0.9220156839965147,
+          "val_id_teacher_forced_token_accuracy": 0.9680484587094305,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1000,
+          "lr": 0.0025306312662066346,
+          "train_loss": 0.030340146273374557,
+          "val_id_exact_match": 0.77734375,
+          "val_id_token_accuracy": 0.9559976764449608,
+          "val_id_teacher_forced_token_accuracy": 0.9824244020012716,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1500,
+          "lr": 0.001762190903570635,
+          "train_loss": 0.007271360140293837,
+          "val_id_exact_match": 0.9609375,
+          "val_id_token_accuracy": 0.9957885564914319,
+          "val_id_teacher_forced_token_accuracy": 0.9973125330042374,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2000,
+          "lr": 0.0009074833421865853,
+          "train_loss": 0.020844096317887306,
+          "val_id_exact_match": 0.99609375,
+          "val_id_token_accuracy": 0.9997095556200988,
+          "val_id_teacher_forced_token_accuracy": 0.9997195737521032,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2500,
+          "lr": 0.0002477282051048904,
+          "train_loss": 9.61002388066845e-06,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 3000,
+          "lr": 1.0153912847199464e-09,
+          "train_loss": 3.4970837532455334e-06,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        }
+      ],
+      "params": 293484,
+      "train_flops_per_step": 2750693376,
+      "inference_flops_per_example": 14326528,
+      "checkpoint_sha256": "a3285c86c4731e72c8ae4c16b3c2ec39d53c03bdaa16740e3cdb984fae788393",
+      "wall_time_s": 238.19432139396667,
+      "peak_rss_bytes": 909479936
+    },
+    {
+      "condition": "simple_split",
+      "seed": 1,
+      "status": "completed",
+      "exact_match": 0.9933046102523804,
+      "token_accuracy": 0.9996645420999665,
+      "nontermination": 0.0,
+      "invalid_token": 0.0,
+      "premature": 0.002391200279816985,
+      "history": [
+        {
+          "step": 500,
+          "lr": 0.002959968818382814,
+          "train_loss": 0.1488528847694397,
+          "val_id_exact_match": 0.4296875,
+          "val_id_token_accuracy": 0.8687191402846355,
+          "val_id_teacher_forced_token_accuracy": 0.9466968393210289,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1000,
+          "lr": 0.0025306312662066346,
+          "train_loss": 0.019864125177264214,
+          "val_id_exact_match": 0.87890625,
+          "val_id_token_accuracy": 0.9769096717978507,
+          "val_id_teacher_forced_token_accuracy": 0.9910963202690218,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1500,
+          "lr": 0.001762190903570635,
+          "train_loss": 0.02926899865269661,
+          "val_id_exact_match": 0.970703125,
+          "val_id_token_accuracy": 0.9985477781004938,
+          "val_id_teacher_forced_token_accuracy": 0.9979552008823767,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2000,
+          "lr": 0.0009074833421865853,
+          "train_loss": 0.0008116706158034503,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2500,
+          "lr": 0.0002477282051048904,
+          "train_loss": 0.00045312350266613066,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 3000,
+          "lr": 1.0153912847199464e-09,
+          "train_loss": 5.0425096560502425e-06,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        }
+      ],
+      "params": 293484,
+      "train_flops_per_step": 2750693376,
+      "inference_flops_per_example": 14326528,
+      "checkpoint_sha256": "4d5e4b87e8b9541bcf3501815382f72276c4223c762d9a7a0dc34b98e4e7c696",
+      "wall_time_s": 220.63387084007263,
+      "peak_rss_bytes": 909811712
+    },
+    {
+      "condition": "length_split",
+      "seed": 0,
+      "status": "completed",
+      "val_id_exact_match": 0.9988221526145935,
+      "exact_match": 0.0,
+      "token_accuracy": 0.6609323261589404,
+      "nontermination": 0.06428571790456772,
+      "invalid_token": 0.0,
+      "premature": 0.9357143044471741,
+      "wrong_content": 0.0,
+      "history": [
+        {
+          "step": 500,
+          "lr": 0.002959968818382814,
+          "train_loss": 0.16946850717067719,
+          "val_id_exact_match": 0.693359375,
+          "val_id_token_accuracy": 0.9379163335997869,
+          "val_id_teacher_forced_token_accuracy": 0.9526820929309903,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1000,
+          "lr": 0.0025306312662066346,
+          "train_loss": 0.02801109477877617,
+          "val_id_exact_match": 0.916015625,
+          "val_id_token_accuracy": 0.9853450572875033,
+          "val_id_teacher_forced_token_accuracy": 0.9891205162314174,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1500,
+          "lr": 0.001762190903570635,
+          "train_loss": 0.007790366653352976,
+          "val_id_exact_match": 0.955078125,
+          "val_id_token_accuracy": 0.991207034372502,
+          "val_id_teacher_forced_token_accuracy": 0.9939082592359215,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2000,
+          "lr": 0.0009074833421865853,
+          "train_loss": 0.007852149195969105,
+          "val_id_exact_match": 0.9765625,
+          "val_id_token_accuracy": 0.9962696509459099,
+          "val_id_teacher_forced_token_accuracy": 0.9969946789890078,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2500,
+          "lr": 0.0002477282051048904,
+          "train_loss": 0.0009022890590131283,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 3000,
+          "lr": 1.0153912847199464e-09,
+          "train_loss": 7.04992589817266e-06,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        }
+      ],
+      "params": 293484,
+      "train_flops_per_step": 2750693376,
+      "inference_flops_per_example": 14326528,
+      "checkpoint_sha256": "f02864e7da2cacef803d2761a5dc233ffc54c4199322edc1b2930c2f26ff4afe",
+      "wall_time_s": 190.14028978347778,
+      "peak_rss_bytes": 909811712
+    },
+    {
+      "condition": "length_split",
+      "seed": 1,
+      "status": "completed",
+      "val_id_exact_match": 1.0,
+      "exact_match": 0.0,
+      "token_accuracy": 0.7243377483443708,
+      "nontermination": 0.20867346227169037,
+      "invalid_token": 0.0,
+      "premature": 0.7913265228271484,
+      "wrong_content": 0.0,
+      "history": [
+        {
+          "step": 500,
+          "lr": 0.002959968818382814,
+          "train_loss": 0.0916251465678215,
+          "val_id_exact_match": 0.6953125,
+          "val_id_token_accuracy": 0.9400479616306955,
+          "val_id_teacher_forced_token_accuracy": 0.9537661322317907,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1000,
+          "lr": 0.0025306312662066346,
+          "train_loss": 0.03295028954744339,
+          "val_id_exact_match": 0.876953125,
+          "val_id_token_accuracy": 0.9789501731947775,
+          "val_id_teacher_forced_token_accuracy": 0.9832872412425028,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 1500,
+          "lr": 0.001762190903570635,
+          "train_loss": 0.023858046159148216,
+          "val_id_exact_match": 0.966796875,
+          "val_id_token_accuracy": 0.9986677324806821,
+          "val_id_teacher_forced_token_accuracy": 0.9959491470045976,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2000,
+          "lr": 0.0009074833421865853,
+          "train_loss": 0.00028997648041695356,
+          "val_id_exact_match": 0.9921875,
+          "val_id_token_accuracy": 0.9997335464961364,
+          "val_id_teacher_forced_token_accuracy": 0.9987654320987654,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 2500,
+          "lr": 0.0002477282051048904,
+          "train_loss": 2.1736979761044495e-05,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        },
+        {
+          "step": 3000,
+          "lr": 1.0153912847199464e-09,
+          "train_loss": 2.899434548453428e-06,
+          "val_id_exact_match": 1.0,
+          "val_id_token_accuracy": 1.0,
+          "val_id_teacher_forced_token_accuracy": 1.0,
+          "expected_depth": 0.0
+        }
+      ],
+      "params": 293484,
+      "train_flops_per_step": 2750693376,
+      "inference_flops_per_example": 14326528,
+      "checkpoint_sha256": "0c08fbf1acdb111ec068fb820cb3aaea7f342d956dc538a707a142d082a133de",
+      "wall_time_s": 205.51514530181885,
+      "peak_rss_bytes": 909901824
+    }
+  ],
+  "summary": {
+    "simple_split_exact_match": [
+      0.9990435242652893,
+      0.9933046102523804
+    ],
+    "length_split_exact_match": [
+      0.0,
+      0.0
+    ],
+    "ceiling_check_passed": true,
+    "floor_check_passed": true,
+    "pipeline_validated": true,
+    "total_wall_time_s": 984.9258484840393,
+    "interpretation": "Pipeline reproduces the published qualitative pattern: it learns SCAN in distribution and fails to generalise to longer targets."
+  },
+  "report_sha256": "52bc5acf4303c10b10d356ac6691919ab33be83eea622f49b2217e86eb9d54c8"
+}

@@ -1,0 +1,19 @@
+QUALITY GATE
+==================================================
+  [PASS] unit and integration tests              ================= 308 passed, 4 warnings in 149.65s (0:02:29) ==================
+  [PASS] test collection                         ========================= 308 tests collected in 3.24s =========================
+  [PASS] linter (configured ruleset)             All checks passed!
+  [PASS] type checker                            Success: no issues found in 39 source files
+  [PASS] import check                            38 modules import cleanly
+  [PASS] determinism tests                       ====================== 2 passed, 306 deselected in 3.50s =======================
+  [PASS] leakage tests                           ================= 7 passed, 301 deselected, 1 warning in 3.37s =================
+  [PASS] split-integrity tests                   ================= 8 passed, 300 deselected, 1 warning in 4.06s =================
+  [PASS] checkpoint-recovery tests               ====================== 4 passed, 304 deselected in 3.14s =======================
+  [PASS] artifact-hash tests                     ====================== 17 passed, 291 deselected in 3.11s ======================
+  [PASS] statistical-analysis tests              ====================== 16 passed, 292 deselected in 3.29s ======================
+  [PASS] preregistration-seal test               ====================== 5 passed, 303 deselected in 3.47s =======================
+  [PASS] run-record integrity                    0 valid, 0 tampered, 49 unsealed(legacy), 0 corrupt, 0 duplicate
+  [PASS] study freeze intact                     no freeze recorded yet (not blocking pre-seal)
+  [PASS] no unreviewed record crosses the blind  0 approved, 0 exposed to the architecture team
+==================================================
+GATE: PASS — eligible to begin confirmatory experimentation
