@@ -1,0 +1,520 @@
+{
+  "study_id": "FAF-2026-02",
+  "status": "EXPLORATORY \u2014 NOT SCIENTIFIC EVIDENCE",
+  "plan": {
+    "study_id": "FAF-2026-02",
+    "track": "B (source-neutral)",
+    "hypothesis": "Under matched parameter and inference-compute budgets, does an explicitly level-constrained hierarchical state architecture improve held-out compositional generalisation beyond weight-tied flat recursion?",
+    "primary_architecture": "rhsn",
+    "primary_comparator": "universal_transformer_param_matched",
+    "parameter_matched_comparator": "transformer_param_matched",
+    "flop_matched_comparator": "transformer_flop_matched",
+    "additional_baselines": [
+      "ssm",
+      "token_mixer"
+    ],
+    "primary_benchmark": "scan_length",
+    "primary_split": "test_ood_length",
+    "primary_metric": "exact_match_accuracy",
+    "replication_benchmark": "nested_reduction_10",
+    "train_steps": 3000,
+    "train_steps_justification": "results/FAF-2026-02/baseline_reproduction.json: simple-split exact match 0.9990/0.9933 at 3000 steps, at or above the published 0.99 ceiling.",
+    "minimum_effect_pp": 5.0,
+    "minimum_cliffs_delta": 0.474,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "statistical_test": "Welch two-sample t on per-seed values",
+    "ci_method": "bootstrap over seeds, 10000 resamples, percentile interval",
+    "correction": "Holm-Bonferroni across the declared confirmatory family",
+    "pilot_seeds": [
+      9000,
+      9001,
+      9002
+    ],
+    "confirmatory_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pilot_data_seed": 900017,
+    "confirmatory_data_seed": 20260202,
+    "pilot_dir": "exploratory/FAF-2026-02",
+    "results_dir": "results/FAF-2026-02",
+    "ablation_requirement": "For any surviving hypothesis: exact component removal, equal-parameter neutral replacement, equal-FLOP neutral replacement, structural randomisation, incorrect-structure control, strength sweep, predicted-failure test, interaction analysis.",
+    "replication_requirement": "The primary effect must hold in a second task family (NR-10) with the same corrected significance and effect thresholds.",
+    "failure_conditions": "Matrix incomplete, underpowered, any fatal protocol deviation, baseline pipeline not validated, or the effect failing either budget gate.",
+    "novelty_claim": "None. Weight-tied recursion and adaptive halting are reimplementations of the Universal Transformer and ACT; see docs/PRIOR_ART_MATRIX.md. What is tested is a conjunction at matched budget, not an invention."
+  },
+  "budget_match_report": {
+    "target_params_total_model": 274221,
+    "target_train_flops_per_step_total_model": 3708502016,
+    "probe_batch_size": 64,
+    "decoder_layers": 2,
+    "matched_over": "encoder + shared decoder (whole model)",
+    "matches": {
+      "transformer_param_matched": {
+        "knob": "d_model",
+        "value": 60,
+        "achieved": 302804,
+        "target": 274221,
+        "relative_error": 0.10423344674550819,
+        "within_tolerance": false,
+        "trace": [
+          [
+            4,
+            2308
+          ],
+          [
+            768,
+            47374892
+          ],
+          [
+            384,
+            11890988
+          ],
+          [
+            192,
+            2996396
+          ],
+          [
+            96,
+            760940
+          ],
+          [
+            48,
+            196172
+          ],
+          [
+            72,
+            432476
+          ],
+          [
+            60,
+            302804
+          ],
+          [
+            52,
+            229156
+          ],
+          [
+            56,
+            264700
+          ]
+        ]
+      },
+      "transformer_flop_matched": {
+        "knob": "d_model",
+        "value": 76,
+        "achieved": 4112550912,
+        "target": 3708502016,
+        "relative_error": 0.10895204971084475,
+        "within_tolerance": false,
+        "trace": [
+          [
+            4,
+            12960768
+          ],
+          [
+            768,
+            417063960576
+          ],
+          [
+            384,
+            104345468928
+          ],
+          [
+            192,
+            26126106624
+          ],
+          [
+            96,
+            6551396352
+          ],
+          [
+            48,
+            1647783936
+          ],
+          [
+            72,
+            3692611584
+          ],
+          [
+            84,
+            5020259328
+          ],
+          [
+            76,
+            4112550912
+          ]
+        ]
+      },
+      "universal_transformer_param_matched": {
+        "knob": "d_model",
+        "value": 80,
+        "achieved": 298125,
+        "target": 274221,
+        "relative_error": 0.0871705668056057,
+        "within_tolerance": false,
+        "trace": [
+          [
+            4,
+            1573
+          ],
+          [
+            768,
+            26110509
+          ],
+          [
+            384,
+            6567213
+          ],
+          [
+            192,
+            1661613
+          ],
+          [
+            96,
+            425325
+          ],
+          [
+            48,
+            111309
+          ],
+          [
+            72,
+            242973
+          ],
+          [
+            84,
+            327813
+          ],
+          [
+            76,
+            269845
+          ],
+          [
+            80,
+            298125
+          ]
+        ]
+      },
+      "ssm": {
+        "knob": "d_model",
+        "value": 60,
+        "achieved": 298316,
+        "target": 274221,
+        "relative_error": 0.08786708530710631,
+        "within_tolerance": false,
+        "trace": [
+          [
+            4,
+            2972
+          ],
+          [
+            768,
+            45141620
+          ],
+          [
+            384,
+            11364212
+          ],
+          [
+            192,
+            2880500
+          ],
+          [
+            96,
+            739892
+          ],
+          [
+            48,
+            194900
+          ],
+          [
+            72,
+            423620
+          ],
+          [
+            60,
+            298316
+          ],
+          [
+            52,
+            226940
+          ],
+          [
+            56,
+            261412
+          ]
+        ]
+      },
+      "token_mixer": {
+        "knob": "d_model",
+        "value": 64,
+        "achieved": 278312,
+        "target": 274221,
+        "relative_error": 0.014918624029523632,
+        "within_tolerance": true,
+        "trace": [
+          [
+            4,
+            3392
+          ],
+          [
+            768,
+            37926824
+          ],
+          [
+            384,
+            9526952
+          ],
+          [
+            192,
+            2404904
+          ],
+          [
+            96,
+            613352
+          ],
+          [
+            48,
+            159944
+          ],
+          [
+            72,
+            349784
+          ],
+          [
+            60,
+            245648
+          ],
+          [
+            64,
+            278312
+          ]
+        ]
+      }
+    },
+    "unmatched_within_tolerance": [
+      "ssm",
+      "transformer_flop_matched",
+      "transformer_param_matched",
+      "universal_transformer_param_matched"
+    ]
+  },
+  "dataset_integrity": {
+    "n_train_pairs": 16990,
+    "n_test_pairs": 3920,
+    "duplicate_train_pairs": 0,
+    "duplicate_test_pairs": 0,
+    "command_overlap_train_test": 0,
+    "action_sequence_overlap_train_test": 0,
+    "max_train_target_len": 22,
+    "min_test_target_len": 24,
+    "max_test_target_len": 48,
+    "length_split_disjoint": true,
+    "val_rows_also_in_train": 0,
+    "vocab": {
+      "size": 22,
+      "itos": [
+        "<pad>",
+        "<bos>",
+        "<eos>",
+        "after",
+        "and",
+        "around",
+        "jump",
+        "left",
+        "look",
+        "opposite",
+        "right",
+        "run",
+        "thrice",
+        "turn",
+        "twice",
+        "walk",
+        "I_JUMP",
+        "I_LOOK",
+        "I_RUN",
+        "I_TURN_LEFT",
+        "I_TURN_RIGHT",
+        "I_WALK"
+      ],
+      "n_source_tokens": 13,
+      "n_target_tokens": 6
+    },
+    "max_src_len": 9,
+    "max_tgt_len": 49,
+    "split_hashes": {
+      "train": "be26d7da9ea7945a1762017b02b97fb5191f11af267c4fb37fa1d7bda9a4e647",
+      "val_id": "b1519061527e343fd4badd05e8e7fd8bd17b1707ad3e89daab0badc47241c4a9",
+      "test_ood_length": "c1016b75e246162466a1f5943331f3622cf9b03d4ef0aaff07d52c0a643a41c4"
+    },
+    "dataset_sha256": "f3c948c249e63b85584c99c2a57af706d1365029897bc1572efb8c321d243940"
+  },
+  "eval_splits_permitted": [
+    "val_id"
+  ],
+  "train_steps": 3000,
+  "train_steps_matches_plan": true,
+  "lr_grid": [
+    0.001,
+    0.003
+  ],
+  "lr_selection": {
+    "rhsn": {
+      "scores": {
+        "0.001": 0.9921875,
+        "0.003": 0.99609375
+      },
+      "selected": 0.003
+    },
+    "universal_transformer_param_matched": {
+      "scores": {
+        "0.001": 1.0,
+        "0.003": 1.0
+      },
+      "selected": 0.001
+    },
+    "transformer_param_matched": {
+      "scores": {
+        "0.001": 0.99609375,
+        "0.003": 0.99609375
+      },
+      "selected": 0.001
+    },
+    "transformer_flop_matched": {
+      "scores": {
+        "0.001": 1.0,
+        "0.003": 1.0
+      },
+      "selected": 0.001
+    },
+    "ssm": {
+      "scores": {
+        "0.001": 1.0,
+        "0.003": 1.0
+      },
+      "selected": 0.001
+    },
+    "token_mixer": {
+      "scores": {
+        "0.001": 0.99609375,
+        "0.003": 1.0
+      },
+      "selected": 0.003
+    }
+  },
+  "variance": {
+    "rhsn": {
+      "val_exact_match_pp": [
+        99.609375,
+        99.609375,
+        100.0
+      ],
+      "mean_pp": 99.73958333333333,
+      "sd_pp": 0.22552744890219756,
+      "n_seeds": 3
+    },
+    "universal_transformer_param_matched": {
+      "val_exact_match_pp": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "mean_pp": 100.0,
+      "sd_pp": 0.0,
+      "n_seeds": 3
+    },
+    "transformer_param_matched": {
+      "val_exact_match_pp": [
+        99.609375,
+        100.0,
+        100.0
+      ],
+      "mean_pp": 99.86979166666667,
+      "sd_pp": 0.22552744890219756,
+      "n_seeds": 3
+    },
+    "transformer_flop_matched": {
+      "val_exact_match_pp": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "mean_pp": 100.0,
+      "sd_pp": 0.0,
+      "n_seeds": 3
+    },
+    "ssm": {
+      "val_exact_match_pp": [
+        100.0,
+        100.0,
+        99.609375
+      ],
+      "mean_pp": 99.86979166666667,
+      "sd_pp": 0.22552744890219756,
+      "n_seeds": 3
+    },
+    "token_mixer": {
+      "val_exact_match_pp": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "mean_pp": 100.0,
+      "sd_pp": 0.0,
+      "n_seeds": 3
+    }
+  },
+  "timing": {
+    "rhsn": {
+      "mean_seconds_per_run": 164.19372606277466,
+      "peak_rss_bytes": 1682280448,
+      "train_flops_per_step": 3708502016
+    },
+    "universal_transformer_param_matched": {
+      "mean_seconds_per_run": 172.31861249605814,
+      "peak_rss_bytes": 1682280448,
+      "train_flops_per_step": 4555448320
+    },
+    "transformer_param_matched": {
+      "mean_seconds_per_run": 171.28752716382346,
+      "peak_rss_bytes": 1682280448,
+      "train_flops_per_step": 2568453120
+    },
+    "transformer_flop_matched": {
+      "mean_seconds_per_run": 194.29935550689697,
+      "peak_rss_bytes": 1682280448,
+      "train_flops_per_step": 4112550912
+    },
+    "ssm": {
+      "mean_seconds_per_run": 336.36488461494446,
+      "peak_rss_bytes": 1682280448,
+      "train_flops_per_step": 2724756480
+    },
+    "token_mixer": {
+      "mean_seconds_per_run": 142.27904971440634,
+      "peak_rss_bytes": 1682280448,
+      "train_flops_per_step": 2725920768
+    }
+  },
+  "failures": [],
+  "completed": true,
+  "total_wall_time_s": 6005.578856706619,
+  "trains": {
+    "rhsn": true,
+    "universal_transformer_param_matched": true,
+    "transformer_param_matched": true,
+    "transformer_flop_matched": true,
+    "ssm": true,
+    "token_mixer": true
+  },
+  "numerical_failures": 0,
+  "report_sha256": "1b84445d912e121cc0ae8316d460f7d3f0a7c4741f9c9beee2473efd4035dc22"
+}
