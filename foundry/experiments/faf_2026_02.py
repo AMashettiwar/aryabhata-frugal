@@ -61,6 +61,18 @@ class StudyPlan:
     primary_metric: str = "exact_match_accuracy"
     replication_benchmark: str = "nested_reduction_10"
 
+    #: Fixed by the *baseline reproduction*, before any proposal run: 3000 steps
+    #: is where the validated pipeline reaches the published ceiling on the
+    #: simple split (0.999 exact match). Every architecture gets exactly this
+    #: budget. It is recorded here so it cannot be adjusted afterwards to suit a
+    #: result, and the pilot runs at the same budget so its variance estimate
+    #: describes the confirmatory setting rather than a cheaper one.
+    train_steps: int = 3000
+    train_steps_justification: str = (
+        "results/FAF-2026-02/baseline_reproduction.json: simple-split exact "
+        "match 0.9990/0.9933 at 3000 steps, at or above the published 0.99 "
+        "ceiling.")
+
     minimum_effect_pp: float = 5.0
     minimum_cliffs_delta: float = 0.474
     alpha: float = 0.05
@@ -74,6 +86,16 @@ class StudyPlan:
     confirmatory_seeds: tuple[int, ...] = tuple(range(8))
     pilot_data_seed: int = 900017
     confirmatory_data_seed: int = 20260202
+
+    #: Declared before the power calculation is run, so the calculation cannot
+    #: be made to succeed by widening the budget after seeing it. 12 hours of
+    #: wall time on the 4-core machine this study runs on, and 8 GiB of
+    #: checkpoint storage. If the required seed count does not fit inside this,
+    #: the study does not run — the budget is not raised and the seed count is
+    #: not lowered.
+    compute_budget_seconds: float = 12 * 3600.0
+    storage_budget_bytes: float = 8 * 1024 ** 3
+    budget_declared_before_power_analysis: bool = True
 
     pilot_dir: Path = field(default_factory=lambda: Path("exploratory/FAF-2026-02"))
     results_dir: Path = field(default_factory=lambda: Path("results/FAF-2026-02"))

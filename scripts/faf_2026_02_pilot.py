@@ -41,7 +41,9 @@ LR_GRID = (1e-3, 3e-3)
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--steps", type=int, default=1200)
+    # Default is the plan's declared confirmatory budget, so the pilot's
+    # variance estimate describes the setting the study will actually run in.
+    ap.add_argument("--steps", type=int, default=StudyPlan.train_steps)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=3)
     args = ap.parse_args(argv)
@@ -77,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
         "budget_match_report": match_report,
         "dataset_integrity": bench.integrity_report(splits),
         "eval_splits_permitted": eval_splits,
+        "train_steps": args.steps,
+        "train_steps_matches_plan": args.steps == plan.train_steps,
         "lr_grid": list(LR_GRID),
         "lr_selection": {},
         "variance": {},
