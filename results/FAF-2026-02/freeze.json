@@ -1,0 +1,20 @@
+{
+  "study_id": "FAF-2026-02",
+  "created_at": "2026-08-06T03:02:08+00:00",
+  "preregistration_path": "docs/FAF-2026-02/PREREGISTRATION.md",
+  "hashes": {
+    "analysis_implementation": "a37748fd4096ea684ab9ba4dba238299d80766572a503e7f9c882aa7707a15fb",
+    "architecture_specs": "3f4ebcf36d0604efedfc4cd9c92a9da61d30f0277af36f3b8893ccc0aa50c868",
+    "benchmark_generators": "e3d2ee2a10673f44738d7cabb0f4f411603414c27972dac3e1aa9928ee24364c",
+    "dataset_splits": "d78de110b118ca868fb08aaf856ed37d279e797d9b2783ace65a308ffa7bca4b",
+    "environment_lockfile": "8956f3f59f29633ac72f2b794e4b21024a10f18cca983a877ae0914471c4f63c",
+    "git_commit": "5e1cbd0a0bf42666867dfcf5e5d760118651265b",
+    "git_tree_clean": "4b528465fee637e66453152c87e8ea3e0517e1be555f7b3becd5c24d8d83202a",
+    "model_implementation": "039ce5871e138845bd969eb0bd7a6260caaf5656329b2a8110b2e65e0b7794f3",
+    "preregistration": "50b381564f98f444f566c4f335e273d298692d5d12592b911528a684907144b4",
+    "principle_registry": "928e4753a463bac21275e09d5dd05526f81cfb3afc805fe26df49e1b3a415079",
+    "runner_implementation": "7f7467768027fe7c617db02739c5c57826136dee090f980f05776a49d7b486d0",
+    "study_config": "eca31179f42dd00a7254b629d79e92b7130ad12e65bb104e354a561375280f3f"
+  },
+  "note": "Local attestation only. Not externally timestamped; see gate G7."
+}

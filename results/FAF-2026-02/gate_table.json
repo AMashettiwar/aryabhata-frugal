@@ -1,0 +1,75 @@
+{
+  "study_id": "FAF-2026-02",
+  "gates": [
+    {
+      "gate_id": "G1",
+      "requirement": "Code quality gate passes",
+      "passed": true,
+      "blocking": true,
+      "evidence_file": "results/quality_gate.json",
+      "evidence_sha256": "951e7aa70684ba66f3b0cdd443ae18c031074945fdec286797dad266f84e75a1",
+      "reason": ""
+    },
+    {
+      "gate_id": "G2",
+      "requirement": "Benchmark adapter validated",
+      "passed": true,
+      "blocking": true,
+      "evidence_file": "results/FAF-2026-02/baseline_reproduction.json",
+      "evidence_sha256": "bb8a6e3414f2d33c322055dd5614ca311e34078443f089c587b948ef2c77bfc6",
+      "reason": ""
+    },
+    {
+      "gate_id": "G3",
+      "requirement": "Baseline reproduction succeeds",
+      "passed": true,
+      "blocking": true,
+      "evidence_file": "results/FAF-2026-02/baseline_reproduction.json",
+      "evidence_sha256": "bb8a6e3414f2d33c322055dd5614ca311e34078443f089c587b948ef2c77bfc6",
+      "reason": ""
+    },
+    {
+      "gate_id": "G4",
+      "requirement": "Pilot completed",
+      "passed": true,
+      "blocking": true,
+      "evidence_file": "exploratory/FAF-2026-02/pilot_report.json",
+      "evidence_sha256": "0d4aefa4ea12b32a94b1f65b5ed9d938664cc346a65bc5c302b27258e138df90",
+      "reason": ""
+    },
+    {
+      "gate_id": "G5",
+      "requirement": "Power analysis passes",
+      "passed": false,
+      "blocking": true,
+      "evidence_file": "results/FAF-2026-02/power_analysis.json",
+      "evidence_sha256": "3eb804ea2f0a52615ee77885e6fef69aaaeaa827f7d396ecdd6481620ae18523",
+      "reason": "POWER NOT ESTABLISHED \u2014 PILOT VARIANCE ESTIMATE UNUSABLE \u2014 The pilot may only score val_id, so its standard deviation is a proxy for the primary metric's. Here that proxy sits at or above 99.0 pp for: ['rhsn', 'ssm', 'token_mixer', 'transformer_flop_matched', 'transformer_param_matched', 'universal_transformer_param_matched']. A metric pinned against its own ceiling has no room to vary, so the small standard deviation reflects a saturated task rather than stable architectures, and it cannot bound the variance of exact match on test_ood_length \u2014 where the validated baseline scores 0.000. Certifying power from it would be the most favourable-looking error available, so it is refused."
+    },
+    {
+      "gate_id": "G6",
+      "requirement": "Final configuration frozen",
+      "passed": true,
+      "blocking": true,
+      "evidence_file": "results/FAF-2026-02/freeze.json",
+      "evidence_sha256": "e705d548340e5ec1c1afead5e9b5be1897a2b3aaa054aa055b64ef4e3df8dd64",
+      "reason": ""
+    },
+    {
+      "gate_id": "G7",
+      "requirement": "External timestamp obtained",
+      "passed": false,
+      "blocking": true,
+      "evidence_file": "",
+      "evidence_sha256": "",
+      "reason": "git push and the GitHub API both return HTTP 403 in this environment; write access is unavailable. The freeze is locally attested only and must not be described as independently verified. See docs/FAF-2026-02/EXTERNAL_TIMESTAMP_PACKAGE.md."
+    }
+  ],
+  "all_blocking_passed": false,
+  "may_start_confirmatory": false,
+  "unmet_blocking_gates": [
+    "G5",
+    "G7"
+  ],
+  "table_sha256": "2de2da20ae711d742592128349e40915021702f58257f329200dabfb65bd96e3"
+}

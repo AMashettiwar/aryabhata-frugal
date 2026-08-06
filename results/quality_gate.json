@@ -5,13 +5,13 @@
     {
       "name": "unit and integration tests",
       "passed": true,
-      "detail": "================= 308 passed, 4 warnings in 149.65s (0:02:29) ==================",
+      "detail": "================== 359 passed, 5 warnings in 71.70s (0:01:11) ==================",
       "blocking": true
     },
     {
       "name": "test collection",
       "passed": true,
-      "detail": "========================= 308 tests collected in 3.24s =========================",
+      "detail": "========================= 359 tests collected in 2.41s =========================",
       "blocking": true
     },
     {
@@ -23,55 +23,55 @@
     {
       "name": "type checker",
       "passed": true,
-      "detail": "Success: no issues found in 39 source files",
+      "detail": "Success: no issues found in 45 source files",
       "blocking": true
     },
     {
       "name": "import check",
       "passed": true,
-      "detail": "38 modules import cleanly",
+      "detail": "44 modules import cleanly",
       "blocking": true
     },
     {
       "name": "determinism tests",
       "passed": true,
-      "detail": "====================== 2 passed, 306 deselected in 3.50s =======================",
+      "detail": "================= 3 passed, 356 deselected, 1 warning in 8.38s =================",
       "blocking": true
     },
     {
       "name": "leakage tests",
       "passed": true,
-      "detail": "================= 7 passed, 301 deselected, 1 warning in 3.37s =================",
+      "detail": "================ 8 passed, 351 deselected, 2 warnings in 5.27s =================",
       "blocking": true
     },
     {
       "name": "split-integrity tests",
       "passed": true,
-      "detail": "================= 8 passed, 300 deselected, 1 warning in 4.06s =================",
+      "detail": "=============== 12 passed, 347 deselected, 2 warnings in 10.01s ================",
       "blocking": true
     },
     {
       "name": "checkpoint-recovery tests",
       "passed": true,
-      "detail": "====================== 4 passed, 304 deselected in 3.14s =======================",
+      "detail": "====================== 5 passed, 354 deselected in 2.42s =======================",
       "blocking": true
     },
     {
       "name": "artifact-hash tests",
       "passed": true,
-      "detail": "====================== 17 passed, 291 deselected in 3.11s ======================",
+      "detail": "====================== 18 passed, 341 deselected in 2.44s ======================",
       "blocking": true
     },
     {
       "name": "statistical-analysis tests",
       "passed": true,
-      "detail": "====================== 16 passed, 292 deselected in 3.29s ======================",
+      "detail": "====================== 17 passed, 342 deselected in 2.62s ======================",
       "blocking": true
     },
     {
       "name": "preregistration-seal test",
       "passed": true,
-      "detail": "====================== 5 passed, 303 deselected in 3.47s =======================",
+      "detail": "====================== 5 passed, 354 deselected in 2.49s =======================",
       "blocking": true
     },
     {
