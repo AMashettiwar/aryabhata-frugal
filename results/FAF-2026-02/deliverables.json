@@ -1,0 +1,272 @@
+{
+  "study_id": "FAF-2026-02",
+  "git_commit": "e8c99a0a6853d8390df5bcf5522ae550a106d7fc",
+  "git_branch": "claude/awesome-ramanujan-re4o6c",
+  "working_tree_clean": false,
+  "pushed_to_remote": false,
+  "push_note": "git push and the GitHub API both return HTTP 403 while reads return 200; see results/FAF-2026-02/external_access_check.json",
+  "deliverables": [
+    {
+      "n": 1,
+      "deliverable": "Sequence-to-sequence framework",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "foundry/benchmarks/seq2seq.py",
+          "present": true,
+          "sha256": "8e97a6d06d4b5070cd75ed99f9356cf58226e5173d620c82dd2b24b52c3a6acf",
+          "bytes": 10475
+        },
+        {
+          "path": "foundry/models/decoder.py",
+          "present": true,
+          "sha256": "6bf565243df56f7bfff83fdeaa85fd220ee6511a0db76107d4ecb1692c06b2b3",
+          "bytes": 8825
+        },
+        {
+          "path": "foundry/experiments/seq2seq_runner.py",
+          "present": true,
+          "sha256": "baf56be8ee8e78e0d5f06b14591a69724dc5a7d821f8f9d3453d67a6e783e4cf",
+          "bytes": 13449
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "deliverable": "SCAN adapter",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "foundry/benchmarks/scan.py",
+          "present": true,
+          "sha256": "0f51c41dbe9895e85452333b3adb2adca94c75afc790289848e8cde42ba8a91d",
+          "bytes": 7391
+        },
+        {
+          "path": "foundry/benchmarks/external.py",
+          "present": true,
+          "sha256": "26213cfd743e4a26a2fa61857c08def67eaba35a69b6f89415fc8a0e80a1ea35",
+          "bytes": 12913
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "deliverable": "Compatible model decoders",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "foundry/models/decoder.py",
+          "present": true,
+          "sha256": "6bf565243df56f7bfff83fdeaa85fd220ee6511a0db76107d4ecb1692c06b2b3",
+          "bytes": 8825
+        },
+        {
+          "path": "foundry/models/baselines.py",
+          "present": true,
+          "sha256": "92dc8dbf7106cc7bf9af35e90bd9a78c33e8be5381e3435ceb98f0926338e1de",
+          "bytes": 12010
+        },
+        {
+          "path": "foundry/models/rhsn.py",
+          "present": true,
+          "sha256": "700dee21b48cddac51bbf434886ff70756b65652359ae9c894f83eed4710d450",
+          "bytes": 16364
+        },
+        {
+          "path": "foundry/archspec/seq2seq_library.py",
+          "present": true,
+          "sha256": "e73510420cb65b2306d22d5b59c97a1e574d13fe52f7b52c87c67d8f7b239c44",
+          "bytes": 8990
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "deliverable": "Baseline reproduction report",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "results/FAF-2026-02/baseline_reproduction.json",
+          "present": true,
+          "sha256": "bb8a6e3414f2d33c322055dd5614ca311e34078443f089c587b948ef2c77bfc6",
+          "bytes": 13782
+        },
+        {
+          "path": "results/FAF-2026-02/baseline_failure_examples.json",
+          "present": true,
+          "sha256": "9980de11e88c744c20c7c6785cee43cbbde947c1b13143db3565cd3252b1320a",
+          "bytes": 31181
+        },
+        {
+          "path": "scripts/scan_baseline_reproduction.py",
+          "present": true,
+          "sha256": "325dd9ea979a527ee7e4e38711927bd2ca8b72e98a90de5b11ca9141d64459c0",
+          "bytes": 10583
+        },
+        {
+          "path": "scripts/scan_failure_examples.py",
+          "present": true,
+          "sha256": "b91831b25f4942c269632377f410b472611c62dd1b9508b0d599c1464a2f8cf3",
+          "bytes": 7670
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "deliverable": "Exploratory pilot records",
+      "status": "missing",
+      "missing_files": [
+        "exploratory/FAF-2026-02/pilot_report.json"
+      ],
+      "files": [
+        {
+          "path": "exploratory/FAF-2026-02/pilot_report.json",
+          "present": false,
+          "sha256": "",
+          "bytes": 0
+        },
+        {
+          "path": "exploratory/FAF-2026-02/pilot_runs.jsonl",
+          "present": true,
+          "sha256": "5da07952ddb559bbb8ca0ec3d4446a1df5b55736a71331ed5757a15317a28bef",
+          "bytes": 15960
+        },
+        {
+          "path": "scripts/faf_2026_02_pilot.py",
+          "present": true,
+          "sha256": "4dda12eac95973665a9f8cba08ac6c7ba213a9328c3b325cccd1d0f26bcc853a",
+          "bytes": 7595
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "deliverable": "Power and feasibility report",
+      "status": "missing",
+      "missing_files": [
+        "results/FAF-2026-02/power_analysis.json"
+      ],
+      "files": [
+        {
+          "path": "results/FAF-2026-02/power_analysis.json",
+          "present": false,
+          "sha256": "",
+          "bytes": 0
+        },
+        {
+          "path": "foundry/experiments/faf_2026_02.py",
+          "present": true,
+          "sha256": "6ed1b26cc9017e45f004b728216d6ba5596e6be73fbf7361a5d65f28963dbee9",
+          "bytes": 15778
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "deliverable": "Final FAF-2026-02 preregistration candidate",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "docs/FAF-2026-02/PREREGISTRATION.md",
+          "present": true,
+          "sha256": "5da9e132ca0ef7ae402e05528485b396ae6450c133f05e3c1ce32ab5fff057d6",
+          "bytes": 16230
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "deliverable": "Freeze-gate report",
+      "status": "missing",
+      "missing_files": [
+        "results/FAF-2026-02/gate_table.json",
+        "results/FAF-2026-02/freeze.json"
+      ],
+      "files": [
+        {
+          "path": "results/FAF-2026-02/gate_table.json",
+          "present": false,
+          "sha256": "",
+          "bytes": 0
+        },
+        {
+          "path": "results/FAF-2026-02/freeze.json",
+          "present": false,
+          "sha256": "",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "deliverable": "External-timestamp package",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "docs/FAF-2026-02/EXTERNAL_TIMESTAMP_PACKAGE.md",
+          "present": true,
+          "sha256": "fc345ac8182eaa62b1eb65e04545cd1b36d77bd241f66849765cf9ae62b21da1",
+          "bytes": 6722
+        },
+        {
+          "path": "results/FAF-2026-02/external_access_check.json",
+          "present": true,
+          "sha256": "d7d908dac3a2ec4ab0c441652aeb9d2da24b843e226ff2c9f782b58ff2f7b1ca",
+          "bytes": 1530
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "deliverable": "Complete quality-gate output",
+      "status": "missing",
+      "missing_files": [
+        "results/FAF-2026-02/verification.json"
+      ],
+      "files": [
+        {
+          "path": "results/quality_gate.json",
+          "present": true,
+          "sha256": "951e7aa70684ba66f3b0cdd443ae18c031074945fdec286797dad266f84e75a1",
+          "bytes": 2783
+        },
+        {
+          "path": "results/FAF-2026-02/verification.json",
+          "present": false,
+          "sha256": "",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "deliverable": "Updated repository archive",
+      "status": "present",
+      "missing_files": [],
+      "files": [
+        {
+          "path": "results/pre_implementation/manifest.json",
+          "present": true,
+          "sha256": "d812f06b4ffedfec260e4053c0adbabaf72070e3fa4b0fe6a527e7f852ff2f02",
+          "bytes": 17884
+        }
+      ]
+    }
+  ],
+  "n_present": 7,
+  "n_total": 11,
+  "deliverable_12": {
+    "n": 12,
+    "deliverable": "SHA-256 hashes for every delivered artifact",
+    "status": "present",
+    "note": "this manifest; its own digest is manifest_sha256"
+  },
+  "manifest_sha256": "e7300e49ad770074e47c11bdec1e562fed6f5d8089253de9bb07dc2a508881ee"
+}
