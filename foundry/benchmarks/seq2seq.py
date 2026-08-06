@@ -234,6 +234,12 @@ def score_sequences(predicted: torch.Tensor, split: Seq2SeqSplit,
     and a per-item correctness vector for paired statistics.
     """
     n = len(split)
+    if predicted.shape[0] != n:
+        # Scoring a partial decode against a full split would silently divide by
+        # the wrong denominator and report an accuracy that means nothing.
+        raise ValueError(
+            f"predicted has {predicted.shape[0]} rows but split {split.name!r} "
+            f"has {n}; score the split these predictions came from")
     legal = torch.zeros(max(int(predicted.max()) + 1,
                            int(split.tgt_out.max()) + 1, N_SPECIAL),
                         dtype=torch.bool)

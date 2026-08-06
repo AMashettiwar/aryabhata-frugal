@@ -1,0 +1,27 @@
+{
+  "purpose": "Evidence for gate G7. Records what was attempted and what happened, so the open gate is a measurement rather than an assertion.",
+  "checked_at_utc": "2026-08-06T01:27:38Z",
+  "repository": "AMashettiwar/aryabhata-frugal",
+  "branch": "claude/awesome-ramanujan-re4o6c",
+  "attempts": [
+    {
+      "method": "git push -u origin claude/awesome-ramanujan-re4o6c",
+      "result": "HTTP 403",
+      "detail": "fatal: unable to access 'https://github.com/AMashettiwar/aryabhata-frugal/': The requested URL returned error: 403"
+    },
+    {
+      "method": "GitHub API POST /repos/{owner}/{repo}/git/refs (mcp__github__push_files)",
+      "result": "HTTP 403",
+      "detail": "Resource not accessible by integration"
+    },
+    {
+      "method": "GitHub API GET /user (mcp__github__get_me)",
+      "result": "HTTP 200",
+      "detail": "authenticated as AMashettiwar; read path works"
+    }
+  ],
+  "diagnosis": "Reads succeed and writes fail, so this is an authorization limit rather than a network fault. Retrying does not change an authorization decision, and no retry schedule is proposed.",
+  "consequence": "Gate G7 remains open and blocking. The FAF-2026-02 freeze is a local attestation only and must not be described as independently verified or externally timestamped.",
+  "how_to_close": "docs/FAF-2026-02/EXTERNAL_TIMESTAMP_PACKAGE.md",
+  "local_recovery_if_environment_is_lost": "archive/FAF-2026-01/git/repo.bundle carries the full history; the working branch is recoverable from the local clone only."
+}
