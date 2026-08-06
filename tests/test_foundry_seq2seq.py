@@ -467,3 +467,42 @@ class TestDeclaredBudgets:
                 found = True
         assert found, "no --steps argument found in the pilot driver"
         assert StudyPlan().train_steps == 3000
+
+
+class TestRecordVerificationInputForms:
+    """A single path is the common call, and it used to fail obscurely."""
+
+    def _store(self, tmp_path):
+        from foundry.provenance.records import RecordStore
+        store = RecordStore(tmp_path / "runs.jsonl")
+        store.append({"job_key": "t|x|0", "spec_name": "x", "seed": 0,
+                      "metrics": {"a": 1.0}})
+        store.append({"job_key": "t|y|1", "spec_name": "y", "seed": 1,
+                      "metrics": {"a": 2.0}})
+        return tmp_path / "runs.jsonl"
+
+    def test_accepts_a_single_path_a_string_and_a_list(self, tmp_path):
+        from pathlib import Path
+
+        from foundry.provenance.records import verify_records
+        p = self._store(tmp_path)
+        for arg in (p, str(p), [p], [Path(str(p))]):
+            report = verify_records(arg)
+            assert len(report.valid) == 2
+            assert not report.hash_mismatch
+            assert not report.unsealed
+
+    def test_a_tampered_record_is_reported_as_mismatch_not_valid(self, tmp_path):
+        import json
+
+        from foundry.provenance.records import verify_records
+        p = self._store(tmp_path)
+        lines = p.read_text().splitlines()
+        rec = json.loads(lines[0])
+        rec["metrics"]["a"] = 99.0          # edit the payload, keep the seal
+        lines[0] = json.dumps(rec)
+        p.write_text("\n".join(lines) + "\n")
+
+        report = verify_records(p)
+        assert len(report.hash_mismatch) == 1
+        assert len(report.valid) == 1

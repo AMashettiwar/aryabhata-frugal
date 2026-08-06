@@ -152,8 +152,15 @@ class RecordStore:
         return digest
 
 
-def verify_records(paths: Iterable[Path | str]) -> IntegrityReport:
-    """Recompute every record's hash and classify what does not verify."""
+def verify_records(paths: Iterable[Path | str] | Path | str) -> IntegrityReport:
+    """Recompute every record's hash and classify what does not verify.
+
+    Accepts one path or many. A bare ``Path`` is iterable-ish enough to reach
+    the loop and then fail deep inside with an unhelpful ``TypeError``, so the
+    single-path case is normalised here instead.
+    """
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
     valid: list[dict[str, Any]] = []
     mismatch: list[dict[str, Any]] = []
     unsealed: list[dict[str, Any]] = []
