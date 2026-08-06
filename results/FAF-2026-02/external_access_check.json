@@ -18,10 +18,23 @@
       "method": "GitHub API GET /user (mcp__github__get_me)",
       "result": "HTTP 200",
       "detail": "authenticated as AMashettiwar; read path works"
+    },
+    {
+      "method": "curl -H 'Authorization: Bearer $GITHUB_TOKEN' https://api.github.com/repos/AMashettiwar/aryabhata-frugal",
+      "result": "HTTP 403",
+      "detail": "GITHUB_TOKEN and GH_TOKEN are both set but empty, so the request carried an empty bearer. permissions object came back empty."
     }
   ],
   "diagnosis": "Reads succeed and writes fail, so this is an authorization limit rather than a network fault. Retrying does not change an authorization decision, and no retry schedule is proposed.",
   "consequence": "Gate G7 remains open and blocking. The FAF-2026-02 freeze is a local attestation only and must not be described as independently verified or externally timestamped.",
   "how_to_close": "docs/FAF-2026-02/EXTERNAL_TIMESTAMP_PACKAGE.md",
-  "local_recovery_if_environment_is_lost": "archive/FAF-2026-01/git/repo.bundle carries the full history; the working branch is recoverable from the local clone only."
+  "local_recovery_if_environment_is_lost": "archive/FAF-2026-01/git/repo.bundle carries the full history; the working branch is recoverable from the local clone only.",
+  "root_cause": "No write credential exists in this environment. GITHUB_TOKEN and GH_TOKEN are present but empty, and git push authenticates through the agent proxy's integration identity, which holds read scope only. This is why API reads succeed through the MCP credential path while every write returns 403. Retrying cannot change it; a credential must be granted.",
+  "attempts_this_session": 4,
+  "rechecked_at_utc": "2026-08-06T02:03:51Z",
+  "unpushed_commits": 29,
+  "how_to_unblock": [
+    "Grant the GitHub App write access to AMashettiwar/aryabhata-frugal at https://claude.ai/admin-settings/claude-in-slack, then push from this session.",
+    "Or run: git push -u origin claude/awesome-ramanujan-re4o6c from an authenticated checkout."
+  ]
 }
