@@ -29,6 +29,7 @@ __all__ = [
 
 import json
 import math
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -153,6 +154,11 @@ def required_seeds(sd_pp: float, effect_pp: float, alpha: float, n_tests: int,
     relative to a t-based calculation at these sample sizes. Uses the
     Holm family size as a Bonferroni bound on the first rejection.
     """
+    if math.isnan(sd_pp) or math.isnan(effect_pp):
+        # An unmeasured standard deviation is not a small one. Returning a
+        # finite seed count here would let a missing measurement read as
+        # feasibility, so the requirement is infinite instead.
+        return sys.maxsize
     if effect_pp <= 0 or sd_pp <= 0:
         return 0
     from scipy import stats as sps
@@ -174,7 +180,15 @@ def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
     """
     family = plan.confirmatory_family()
     n_tests = len(family)
-    pooled_sd = max(sd_by_arch.values()) if sd_by_arch else float("nan")
+    # NaN propagates deliberately: if any architecture's variance could not be
+    # estimated, the pooled figure is unknown, not the max of the ones that
+    # happened to work. ``max`` would silently ignore the gap.
+    values = list(sd_by_arch.values())
+    if not values or any(math.isnan(v) for v in values):
+        pooled_sd = float("nan")
+    else:
+        pooled_sd = max(values)
+    unestimated = sorted(k for k, v in sd_by_arch.items() if math.isnan(v))
     n_needed = required_seeds(pooled_sd, plan.minimum_effect_pp, plan.alpha,
                               n_tests, plan.power_target)
 
@@ -194,7 +208,9 @@ def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
     detectable_pp = ((z_alpha + z_power) * pooled_sd * math.sqrt(2 / affordable_seeds)
                      if affordable_seeds >= 2 else float("inf"))
 
-    feasible = (n_needed <= affordable_seeds
+    feasible = (not unestimated
+                and not math.isnan(pooled_sd)
+                and n_needed <= affordable_seeds
                 and total_seconds <= budget_seconds
                 and total_bytes <= budget_bytes)
 
@@ -203,6 +219,7 @@ def power_analysis(plan: StudyPlan, sd_by_arch: dict[str, float],
         "family_size": n_tests,
         "per_seed_sd_pp": sd_by_arch,
         "pooled_sd_pp_used": pooled_sd,
+        "architectures_with_unestimated_sd": unestimated,
         "minimum_effect_pp": plan.minimum_effect_pp,
         "alpha": plan.alpha,
         "power_target": plan.power_target,

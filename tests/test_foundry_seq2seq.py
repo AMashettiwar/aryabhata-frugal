@@ -348,3 +348,122 @@ class TestFreezeGateEnforcement:
         assert ts.blocking
         assert not ts.passed
         assert "403" in ts.reason or "write access" in ts.reason.lower()
+
+
+class TestPowerAnalysisIsBinding:
+    """The feasibility calculation must not be satisfiable by omission.
+
+    Each test here corresponds to a way the seed count could be quietly made to
+    look affordable: dropping an architecture whose variance failed to estimate,
+    treating a missing measurement as a small one, or widening the budget after
+    the fact.
+    """
+
+    @staticmethod
+    def _plan():
+        from foundry.experiments.faf_2026_02 import StudyPlan
+        return StudyPlan()
+
+    def test_unestimated_variance_is_not_treated_as_small(self):
+        import math
+
+        from foundry.experiments.faf_2026_02 import power_analysis
+        plan = self._plan()
+        archs = [plan.primary_architecture, plan.primary_comparator,
+                 plan.parameter_matched_comparator, plan.flop_matched_comparator,
+                 *plan.additional_baselines]
+        sd = dict.fromkeys(archs, 1.0)
+        sd[archs[-1]] = float("nan")          # one architecture failed to estimate
+        secs = dict.fromkeys(archs, 10.0)
+
+        res = power_analysis(plan, sd, secs, 1024, 1e9, 1e12)
+        assert not res["feasible"]
+        assert archs[-1] in res["architectures_with_unestimated_sd"]
+        assert math.isnan(res["pooled_sd_pp_used"])
+        assert "NOT FEASIBLE" in res["verdict"]
+
+    def test_pooled_sd_uses_the_worst_architecture_not_the_best(self):
+        from foundry.experiments.faf_2026_02 import power_analysis
+        plan = self._plan()
+        archs = [plan.primary_architecture, plan.primary_comparator,
+                 plan.parameter_matched_comparator, plan.flop_matched_comparator,
+                 *plan.additional_baselines]
+        sd = dict.fromkeys(archs, 1.0)
+        sd[archs[0]] = 9.0
+        secs = dict.fromkeys(archs, 1.0)
+        res = power_analysis(plan, sd, secs, 1024, 1e9, 1e12)
+        assert res["pooled_sd_pp_used"] == 9.0
+
+    def test_a_budget_too_small_is_reported_infeasible(self):
+        from foundry.experiments.faf_2026_02 import power_analysis
+        plan = self._plan()
+        archs = [plan.primary_architecture, plan.primary_comparator,
+                 plan.parameter_matched_comparator, plan.flop_matched_comparator,
+                 *plan.additional_baselines]
+        sd = dict.fromkeys(archs, 20.0)          # large variance -> many seeds
+        secs = dict.fromkeys(archs, 1000.0)
+        res = power_analysis(plan, sd, secs, 1024, budget_seconds=60.0,
+                             budget_bytes=1e12)
+        assert not res["feasible"]
+        assert res["verdict"] == (
+            "FAF-2026-02 NOT FEASIBLE UNDER CURRENT COMPUTE BUDGET")
+
+    def test_required_seeds_grows_with_variance(self):
+        from foundry.experiments.faf_2026_02 import required_seeds
+        low = required_seeds(2.0, 5.0, 0.05, 5)
+        high = required_seeds(8.0, 5.0, 0.05, 5)
+        assert high > low >= 2
+
+    def test_required_seeds_is_unbounded_when_variance_is_unknown(self):
+        import sys
+
+        from foundry.experiments.faf_2026_02 import required_seeds
+        assert required_seeds(float("nan"), 5.0, 0.05, 5) == sys.maxsize
+
+    def test_holm_family_size_matches_the_comparators_actually_run(self):
+        plan = self._plan()
+        family = plan.confirmatory_family()
+        assert len(family) == 5
+        assert all(a == plan.primary_architecture for a, _ in family)
+        assert plan.primary_comparator in [c for _, c in family]
+
+
+class TestDeclaredBudgets:
+    """Budgets are configuration, fixed ahead of the result they gate."""
+
+    def test_training_step_budget_is_declared_and_shared(self):
+        from foundry.experiments.faf_2026_02 import StudyPlan
+        plan = StudyPlan()
+        assert plan.train_steps == 3000
+        assert "baseline_reproduction" in plan.train_steps_justification
+
+    def test_compute_and_storage_budgets_are_declared(self):
+        from foundry.experiments.faf_2026_02 import StudyPlan
+        plan = StudyPlan()
+        assert plan.compute_budget_seconds > 0
+        assert plan.storage_budget_bytes > 0
+        assert plan.budget_declared_before_power_analysis
+
+    def test_pilot_defaults_to_the_confirmatory_step_budget(self):
+        """A pilot run cheaper than the study would understate seed variance."""
+        import ast
+        import pathlib
+
+        from foundry.experiments.faf_2026_02 import StudyPlan
+        src = pathlib.Path("scripts/faf_2026_02_pilot.py").read_text()
+        tree = ast.parse(src)
+        found = False
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "add_argument"
+                    and node.args
+                    and getattr(node.args[0], "value", None) == "--steps"):
+                default = next(k.value for k in node.keywords if k.arg == "default")
+                # default=StudyPlan.train_steps, not a hard-coded cheaper number
+                assert isinstance(default, ast.Attribute), (
+                    "pilot --steps default must reference StudyPlan.train_steps")
+                assert default.attr == "train_steps"
+                found = True
+        assert found, "no --steps argument found in the pilot driver"
+        assert StudyPlan().train_steps == 3000
